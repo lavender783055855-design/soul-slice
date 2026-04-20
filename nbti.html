@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NBTI 牛逼类型指标</title>
+<meta name="description" content="NBTI — Niu Bi Type Indicator — MBTI测你是什么人，NBTI测你觉得自己有多牛逼">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F5F0F7;
+    --bg-card: #FFFFFF;
+    --bg-warm: #EDE3F0;
+    --bg-tag: #E8DFF0;
+    --accent: #7B5598;
+    --accent-light: #9B7BB5;
+    --accent-warm: #B08FCC;
+    --accent-soft: #CEBDDE;
+    --text-primary: #2C2C2C;
+    --text-secondary: #605868;
+    --text-tertiary: #928A9E;
+    --text-light: #B2AAB8;
+    --border: #E4DDE8;
+    --border-light: #EDE8F0;
+    --shadow-sm: 0 1px 3px rgba(60,40,80,0.04);
+    --shadow-md: 0 4px 20px rgba(60,40,80,0.06);
+    --shadow-lg: 0 8px 40px rgba(60,40,80,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23CEBDDE' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  /* ===== Screen System ===== */
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== Back Button ===== */
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ========================================
+     LANDING SCREEN
+     ======================================== */
+  .landing-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 76px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .landing-logo-sub {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 8px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .landing-desc {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .landing-tagline {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 56px;
+    font-style: italic;
+  }
+
+  .landing-meta {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+  .meta-item { text-align: center; }
+  .meta-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .meta-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .btn-start {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px 32px;
+    background: #4A3560;
+    border: none;
+    border-radius: 100px;
+    color: #F5F0F7;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-start:active { transform: translateY(0); }
+
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ========================================
+     QUESTION SCREEN
+     ======================================== */
+  .q-screen {
+    justify-content: flex-start;
+    padding-top: 48px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .progress-idx {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+  }
+  .progress-pct {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .progress-track {
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .q-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-sm);
+    animation: cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-emoji { font-size: 36px; margin-bottom: 20px; }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-opt {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .q-opt:hover {
+    background: var(--bg-warm);
+    border-color: var(--accent-soft);
+    color: var(--text-primary);
+    transform: translateX(4px);
+  }
+  .q-opt:active { transform: translateX(2px); }
+  .q-opt.selected {
+    background: var(--bg-warm);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .q-opt-idx {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .q-opt:hover .q-opt-idx { opacity: 1; }
+
+  /* ========================================
+     LOADING SCREEN
+     ======================================== */
+  .load-screen { text-align: center; }
+
+  .load-indicator {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .load-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+  .load-dot:nth-child(1) { top: 0; left: 20px; animation-delay: 0s; }
+  .load-dot:nth-child(2) { top: 20px; right: 0; animation-delay: 0.2s; }
+  .load-dot:nth-child(3) { bottom: 0; left: 20px; animation-delay: 0.4s; }
+  .load-dot:nth-child(4) { top: 20px; left: 0; animation-delay: 0.6s; }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; background: var(--accent-soft); }
+    50% { transform: scale(1.5); opacity: 1; background: var(--accent); }
+  }
+
+  .load-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .load-sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+  .load-steps {
+    text-align: left;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .load-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    opacity: 0;
+    animation: stepIn 0.4s ease forwards;
+  }
+  .load-step .icon {
+    color: var(--accent);
+    font-size: 11px;
+  }
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========================================
+     RESULT SCREEN
+     ======================================== */
+  .r-screen {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .r-label {
+    display: inline-flex;
+    padding: 5px 14px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    animation: resultIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  @keyframes resultIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .r-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    animation: gentleBob 3s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .r-code {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+    opacity: 0.85;
+    text-indent: 12px;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .r-divider {
+    width: 32px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 24px;
+  }
+  .r-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: left;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Dimensions */
+  .r-dims { width: 100%; margin-bottom: 28px; }
+  .dim-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dim-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    width: 56px;
+    text-align: right;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+  .dim-track {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tag);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .dim-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0;
+  }
+  .dim-val {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    width: 28px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* Tags */
+  .r-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .r-tag {
+    padding: 5px 14px;
+    background: var(--bg-tag);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  /* Quote */
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-tertiary);
+    padding: 20px 24px;
+    border-left: 2px solid var(--accent-soft);
+    margin-bottom: 28px;
+    text-align: left;
+    line-height: 1.9;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Compatibility */
+  .r-compat {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+  }
+  .compat-card {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .compat-label {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .compat-emoji { font-size: 28px; margin-bottom: 6px; }
+  .compat-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* Actions */
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .act-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+  .act-btn.primary {
+    background: #4A3560;
+    color: #F5F0F7;
+  }
+  .act-btn.secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .act-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .act-btn:active { transform: translateY(0); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text-primary);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--bg);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+    opacity: 0.6;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 56px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 28px; }
+    .r-word { font-size: 40px; letter-spacing: 8px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<a class="back-btn" href="index.html" title="返回首页">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 第二弹</div>
+    <div class="landing-logo">NBTI</div>
+    <div class="landing-logo-sub">牛逼类型指标</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      Niu Bi Type Indicator<br>
+      MBTI 测你是什么人<br>
+      NBTI 测你有多牛逼
+    </div>
+    <div class="landing-tagline">"每个人都有自己的牛逼方式，只是你还没被鉴定"</div>
+    <div class="landing-meta">
+      <div class="meta-item">
+        <div class="meta-num">10</div>
+        <div class="meta-label">灵魂拷问</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">16</div>
+        <div class="meta-label">牛逼人格</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">4</div>
+        <div class="meta-label">核心维度</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startTest()">开始鉴定</button>
+    <div class="landing-note">本测试纯属娱乐 · 不代表你真的很牛逼（也可能代表）</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen q-screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-idx" id="progress-idx">01 / 10</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-emoji" id="q-emoji"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-indicator">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+    <div class="load-title">正在量化你的牛逼浓度</div>
+    <div class="load-sub">鉴定中，请稳住</div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的 NBTI 鉴定结果</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-compat" id="r-compat"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  NBTI — Niu Bi Type Indicator
+  
+  四维框架（碰瓷MBTI的 E/I N/S T/F J/P）：
+  
+  N — 嘴硬力 (Narrative)：嘴上牛逼 vs 默默牛逼
+      高N = 嘴炮型，低N = 闷骚型
+  B — 胆量值 (Boldness)：敢干 vs 只敢想
+      高B = 莽夫型，低B = 键盘侠型
+  T — 自信度 (Trust-in-self)：蜜汁自信 vs 清醒自卑
+      高T = 觉得自己是天选之人，低T = 知道自己几斤几两
+  I — 独行力 (Independence)：一个人牛逼 vs 团队中牛逼
+      高I = 独狼，低I = 社牛核心
+*/
+
+const questions = [
+  {
+    emoji: "🎤",
+    text: "朋友聚会上有人问「你最近在忙什么」，你会？",
+    options: [
+      { text: "详细讲述自己的宏伟计划，越说越兴奋，听众已走", scores: { N: 3, T: 2 } },
+      { text: "「没啥，随便搞搞」——其实已经搞了个大项目", scores: { N: -2, B: 1, I: 2 } },
+      { text: "不等别人问，主动拉群开始安利自己的新动态", scores: { N: 3, B: 2, I: -2 } },
+      { text: "「在上班」然后迅速转移话题到八卦上", scores: { N: -1, T: -2 } }
+    ]
+  },
+  {
+    emoji: "💡",
+    text: "你突然冒出一个「绝对能改变世界」的想法，接下来你会？",
+    options: [
+      { text: "当晚就开始做，管它成不成，干了再说", scores: { B: 3, T: 2, I: 2 } },
+      { text: "发朋友圈：「有个大胆的想法💡」然后等点赞", scores: { N: 3, B: -1, T: 1 } },
+      { text: "花两个月做详细调研和方案，然后……放弃了", scores: { N: -1, B: -2, T: -1 } },
+      { text: "拉三个朋友喝酒，聊到凌晨四点，然后第二天全忘了", scores: { N: 2, B: 1, I: -2 } }
+    ]
+  },
+  {
+    emoji: "🏋️",
+    text: "遇到一个明显超出你能力范围的挑战，你的第一反应是？",
+    options: [
+      { text: "「这有什么难的」——说完之后开始偷偷问AI", scores: { N: 2, T: 3, B: 1 } },
+      { text: "默默接下来，不声不响地硬磕到搞定", scores: { N: -2, B: 2, I: 3 } },
+      { text: "先在群里放话「看我的」，给自己制造骑虎难下的压力", scores: { N: 3, B: 2, I: -1 } },
+      { text: "理性评估后选择战略性放弃，这叫认清自己", scores: { T: -3, B: -2, N: -1 } }
+    ]
+  },
+  {
+    emoji: "🎯",
+    text: "你觉得自己最大的优点是什么？",
+    options: [
+      { text: "脸皮够厚，敢开口就赢了一半", scores: { N: 3, B: 2, T: 1 } },
+      { text: "执行力强，别人还在说的时候我已经做完了", scores: { B: 3, I: 2, N: -1 } },
+      { text: "直觉准，我说行的事情最后都行了", scores: { T: 3, I: 1 } },
+      { text: "会做人，关键时刻总有人帮我", scores: { I: -3, N: 1, B: 1 } }
+    ]
+  },
+  {
+    emoji: "🍳",
+    text: "如果明天要你上台给500人做演讲，你会？",
+    options: [
+      { text: "太好了，我准备了25年的段子终于有地方讲了", scores: { N: 3, B: 3, T: 2 } },
+      { text: "紧张到失眠，但上台后发现自己意外地能讲", scores: { N: -1, B: 1, T: 1 } },
+      { text: "找个借口推掉，但回家后疯狂后悔", scores: { B: -3, T: -2, N: -1 } },
+      { text: "拉两个朋友一起上，把演讲变成群口相声", scores: { I: -3, N: 2, B: 1 } }
+    ]
+  },
+  {
+    emoji: "💸",
+    text: "有人说「你这个方案不靠谱」，你的反应是？",
+    options: [
+      { text: "「你不懂，这叫超前」——然后继续按自己的来", scores: { T: 3, N: 2, I: 2 } },
+      { text: "表面微笑点头，内心已经在构思反驳的万字长文", scores: { N: 1, T: 1, I: 1 } },
+      { text: "认真听完意见，修改方案——但核心思路不变", scores: { B: 1, T: 1, N: -1 } },
+      { text: "当场就怀疑人生了，晚上emo到三点", scores: { T: -3, N: -2, B: -1 } }
+    ]
+  },
+  {
+    emoji: "🌍",
+    text: "如果可以选择一种超能力，你选？",
+    options: [
+      { text: "读心术——知道别人在想什么，好更高效地装逼", scores: { N: 3, I: -1, T: 1 } },
+      { text: "时间暂停——用来偷偷干完所有事然后假装毫不费力", scores: { I: 3, B: 2, N: -2 } },
+      { text: "永远不紧张——这样我就能在任何场合发挥超常", scores: { B: 3, T: 2, N: 1 } },
+      { text: "预知未来——这样每个选择都是对的，我就是版本答案", scores: { T: 3, I: 1 } }
+    ]
+  },
+  {
+    emoji: "🎮",
+    text: "你在社交平台上的人设更接近？",
+    options: [
+      { text: "精心打造的成功人士日常——虽然昨晚吃的泡面", scores: { N: 3, T: 2, I: -1 } },
+      { text: "从来不发，但朋友圈里的评论区都是我的主场", scores: { N: 1, I: 1, B: -1 } },
+      { text: "真实到让人害怕——凌晨发emo，白天发沙雕图", scores: { B: 2, N: 1, T: -1 } },
+      { text: "低调专业人士范，偶尔放一张获奖/成果截图", scores: { I: 2, N: -2, T: 1 } }
+    ]
+  },
+  {
+    emoji: "🚀",
+    text: "你人生中最「牛逼」的时刻是什么类型的？",
+    options: [
+      { text: "众人面前的高光时刻——答辩/演出/发言惊艳全场", scores: { N: 3, B: 2, I: -2 } },
+      { text: "独自完成了一件别人觉得不可能的事", scores: { I: 3, B: 2, T: 2 } },
+      { text: "靠嘴说服了一个完全不同意的人", scores: { N: 3, T: 2, B: 1 } },
+      { text: "在所有人都放弃的时候坚持到了最后", scores: { B: 3, T: 1, I: 2 } }
+    ]
+  },
+  {
+    emoji: "🔮",
+    text: "最后一题。你觉得「牛逼」这个词的本质是？",
+    options: [
+      { text: "别人说你牛逼，那才是真牛逼——所以我需要观众", scores: { N: 3, I: -3, T: 1 } },
+      { text: "自己觉得自己牛逼就够了，不需要别人认证", scores: { T: 3, I: 3, N: -2 } },
+      { text: "做到了别人做不到的事，这叫牛逼——靠结果说话", scores: { B: 3, T: 1, N: -1 } },
+      { text: "牛逼就是一种状态，跟成就无关——敢活就是牛逼", scores: { B: 2, T: 2, N: 1 } }
+    ]
+  }
+];
+
+// ===== 16 NBTI TYPES =====
+// 4维组合：N(+/-)  B(+/-)  T(+/-)  I(+/-)
+// 高=+ 低=-
+const resultTypes = {
+  "NBTI": {
+    icon: "👑", code: "NBTI", name: "全属性牛逼战神",
+    word: "GOAT",
+    label: "六边形战神", rare: "TOP 0.3%",
+    desc: "GOAT——Greatest Of All Time，史上最强，说的就是你。你是那种「嘴上说牛逼、敢做到牛逼、自己也觉得牛逼、而且一个人就能牛逼」的人。别人的四维图有长有短，你的是一个饱满的正方形。你不是没有弱点，你的弱点是：太牛逼了导致别人不敢跟你做朋友。你的人生就像开了作弊器，不是因为真的开了，而是你把「自信」这个buff叠满了。",
+    dims: { N: 92, B: 95, T: 90, I: 88 },
+    tags: ["#四维战神", "#buff叠满", "#传说中的六边形战士", "#真·牛逼"],
+    quote: "「我不是觉得自己很牛逼——我是知道自己很牛逼。区别在于，前者需要验证，后者不需要。」",
+    bestMatch: { icon: "🎭", name: "社交核弹" },
+    worstMatch: { icon: "🫠", name: "清醒废物" }
+  },
+  "NBTi": {
+    icon: "🎤", code: "NBTi", name: "社交核弹",
+    word: "BANG",
+    label: "炸场体质", rare: "TOP 1.5%",
+    desc: "BANG！你就是那种走进房间自带音效的人——一出场，全场炸裂。敢说、敢做、蜜汁自信，而且偏偏你还特别需要观众。你的牛逼需要在人群中绽放，独处的时候能量下降50%。你是饭局上的话题中心、项目组里的精神领袖、朋友圈里永远有人回复的那个人。你的核心竞争力不是能力，是气场——以及脸皮厚度。",
+    dims: { N: 90, B: 85, T: 88, I: 25 },
+    tags: ["#自带BGM", "#话题中心", "#气场碾压", "#社牛之王"],
+    quote: "「我不是要出风头，我只是站在这里，风头就来找我了。」",
+    bestMatch: { icon: "🫥", name: "幕后大佬" },
+    worstMatch: { icon: "🫠", name: "清醒废物" }
+  },
+  "NBtI": {
+    icon: "🦊", code: "NBtI", name: "嘴硬独狼",
+    word: "WOLF",
+    label: "清醒嘴硬", rare: "TOP 2.0%",
+    desc: "WOLF，独狼本狼。你又能说又敢干，喜欢一个人行动，但心里其实清楚自己几斤几两。你的牛逼是一种「清醒的吹」——你知道自己在吹，但你也知道自己能吹到位。不需要蜜汁自信就能搞事情，因为靠的不是信念，而是实操。嘴上说着「小意思」，心里想着「卧槽好难」，但最后还是搞定了。",
+    dims: { N: 85, B: 88, T: 30, I: 82 },
+    tags: ["#清醒的嘴硬", "#表面轻松内心惊涛", "#独狼行动派", "#实力撑场"],
+    quote: "「别人问我紧不紧张，我说不紧张。我撒谎了，但这个谎我圆得住。」",
+    bestMatch: { icon: "🧊", name: "低调杀手" },
+    worstMatch: { icon: "🧸", name: "团宠吉祥物" }
+  },
+  "NBti": {
+    icon: "🎭", code: "NBti", name: "团队发动机",
+    word: "BUFF",
+    label: "鼓动大师", rare: "TOP 2.2%",
+    desc: "你就是团队的行走BUFF——游戏里的增益光环，站你旁边的人自动变强。你是那种能说会道又敢冲的人，但需要团队才能释放最大能量。你是天生的鼓动者——明明心里也没底，但你一开口，全组人都信了。你的牛逼不在于你一个人有多强，而在于你能让一群人都觉得「我们组很强」。你是职场PUA的反面——你PUA的方向是让大家都更自信。",
+    dims: { N: 88, B: 82, T: 28, I: 20 },
+    tags: ["#团队发动机", "#鼓动大师", "#共情领导者", "#嘴上牛逼的暖男"],
+    quote: "「我不确定我们能赢，但如果我先说一句'稳了'，我们就真的稳了。」",
+    bestMatch: { icon: "🧊", name: "低调杀手" },
+    worstMatch: { icon: "💀", name: "键盘军师" }
+  },
+  "NbTI": {
+    icon: "🦚", code: "NbTI", name: "嘴炮之王",
+    word: "TALK",
+    label: "理论首富", rare: "TOP 1.0%",
+    desc: "Talk is cheap——但你把talk做成了奢侈品。你拥有NBTI体系中最强的嘴——能说、自信、独来独往，唯一的问题是……你不太敢干。你的才华体现在朋友圈/微博/群聊里，你是意见领袖、是段子手、是预言家，但到了执行层面你会突然变安静。你不是懒，你是把所有行动力都用在「说」上面了。你的嘴是你最牛逼的武器，也是你最大的舒适区。",
+    dims: { N: 95, B: 15, T: 88, I: 85 },
+    tags: ["#嘴强王者", "#意见领袖", "#理论天才", "#说做比100:1"],
+    quote: "「如果牛逼可以靠嘴实现，我已经是宇宙首富了。」",
+    bestMatch: { icon: "🔥", name: "莽夫行动派" },
+    worstMatch: { icon: "🧊", name: "低调杀手" }
+  },
+  "NbTi": {
+    icon: "🎪", code: "NbTi", name: "人群中的孔雀",
+    word: "SHOW",
+    label: "表演型选手", rare: "TOP 2.5%",
+    desc: "It's show time——你的人生就是一场永不落幕的表演。你超级能说、蜜汁自信，而且特别享受在人群中的感觉——但如果需要真的动手干……你会优先选择「动嘴」。你是酒桌上最亮的星、朋友圈里获赞最多的人、团队汇报时PPT做得最好看的那个。你的牛逼是展示型的，观赏性极强，实战嘛……看队友发挥。",
+    dims: { N: 92, B: 18, T: 85, I: 22 },
+    tags: ["#表演型牛逼", "#PPT之王", "#酒桌明星", "#观赏性满分"],
+    quote: "「我的PPT做得比项目本身好看，这难道不也是一种能力吗？」",
+    bestMatch: { icon: "🦊", name: "嘴硬独狼" },
+    worstMatch: { icon: "🐂", name: "沉默推土机" }
+  },
+  "NbtI": {
+    icon: "💀", code: "NbtI", name: "键盘军师",
+    word: "WIKI",
+    label: "嘴上CEO", rare: "TOP 1.8%",
+    desc: "你是朋友圈里的人形Wikipedia——什么都知道，什么都能分析，就是不太动手。你有话要说、一个人思考、知道自己几斤几两，但就是不太敢真的冲。你是互联网上最犀利的评论家，是朋友中的「人生导师」，你帮每个人分析了人生方向——除了你自己的。你的牛逼存在于文字里、建议里、分析里，而不是行动里。你不是不行，你是在等一个「值得你出手」的机会——虽然这个机会一直没来。",
+    dims: { N: 88, B: 12, T: 25, I: 80 },
+    tags: ["#键盘侠", "#人生导师（别人的）", "#嘴上CEO", "#分析师"],
+    quote: "「我不是不做，我是在等最佳时机。什么时候是最佳时机？等我想好了告诉你。」",
+    bestMatch: { icon: "🔥", name: "莽夫行动派" },
+    worstMatch: { icon: "👑", name: "全属性战神" }
+  },
+  "Nbti": {
+    icon: "🧸", code: "Nbti", name: "团宠吉祥物",
+    word: "BABY",
+    label: "被全组宠着", rare: "TOP 3.0%",
+    desc: "Oh baby baby——全组的宝贝说的就是你。你能说会道，但不太敢干也不太自信，而且特别依赖群体。听起来像是四维全低？不——你的牛逼方式是「让别人来牛逼」。你是团队里最会暖场的人，朋友圈里最会捧场的人。你让每个人都觉得自己很牛逼，然后大家一起把你捧成了团宠。你的能力不是单打独斗，而是让所有人都想护着你。",
+    dims: { N: 82, B: 15, T: 22, I: 18 },
+    tags: ["#团宠", "#暖场担当", "#被护着的天选", "#治愈系"],
+    quote: "「我可能不是最牛逼的那个人，但牛逼的人都愿意带我一起玩。」",
+    bestMatch: { icon: "👑", name: "全属性战神" },
+    worstMatch: { icon: "💀", name: "键盘军师" }
+  },
+  "nBTI": {
+    icon: "🧊", code: "nBTI", name: "低调杀手",
+    word: "KING",
+    label: "闷声发大财", rare: "TOP 0.8%",
+    desc: "隐形的KING——王不需要说「我是王」，因为所有人都已经知道了。你是NBTI体系中最危险的存在——不爱说、敢干、自信、独来独往。你是那种默默把事情做完，然后别人才惊呼「卧槽是你做的？」的人。你不需要掌声不需要认可，你做事是因为你觉得该做。你的朋友圈可能半年不更新一条，但你的银行卡余额和项目经历会替你说话。真正的闷声发大财。",
+    dims: { N: 10, B: 95, T: 90, I: 92 },
+    tags: ["#闷声发大财", "#沉默收割机", "#扫地僧", "#结果说话"],
+    quote: "「不需要告诉别人我有多牛逼。如果需要告诉，那说明还不够牛逼。」",
+    bestMatch: { icon: "🎤", name: "社交核弹" },
+    worstMatch: { icon: "🦚", name: "嘴炮之王" }
+  },
+  "nBTi": {
+    icon: "🐂", code: "nBTi", name: "沉默推土机",
+    word: "TANK",
+    label: "做完再说", rare: "TOP 1.2%",
+    desc: "你是团队的TANK——游戏里扛住所有伤害往前推的那个位置。你不爱说话，但超级敢干、超级自信，而且在团队中才能发挥最大价值。你是那个「什么都不说但什么都做了」的人。开会的时候你一言不发，但会后你已经把方案落地了。你不需要嘴上的牛逼来证明自己，你的代码/方案/结果会替你说话。存在感不来自声量，而来自重量。",
+    dims: { N: 12, B: 92, T: 85, I: 25 },
+    tags: ["#沉默推土机", "#做完再说", "#团队支柱", "#稳如磐石"],
+    quote: "「你们聊，我先把这个做了。」——说完已经搞定了三件事。",
+    bestMatch: { icon: "🦚", name: "嘴炮之王" },
+    worstMatch: { icon: "💀", name: "键盘军师" }
+  },
+  "nBtI": {
+    icon: "🔥", code: "nBtI", name: "莽夫行动派",
+    word: "YOLO",
+    label: "莽就完了", rare: "TOP 1.5%",
+    desc: "YOLO——You Only Live Once，人生只活一次，所以莽就完了。你不爱说、知道自己可能不行、但还是敢干、而且就要自己干。你是NBTI体系中最让人敬佩的类型——明明心里没底，还是义无反顾地冲。你不是蜜汁自信，你是蜜汁勇敢。你的牛逼不在于结果多好，而在于别人都不敢开始的时候你已经在路上了。你会失败，但你失败的方式都比别人成功的方式好看。",
+    dims: { N: 15, B: 95, T: 25, I: 88 },
+    tags: ["#莽就完了", "#明知不可为而为之", "#行动天赋", "#失败也帅"],
+    quote: "「我不知道这条路对不对，但我走了。你们在路口讨论的时候，我已经走了三公里了。」",
+    bestMatch: { icon: "🦚", name: "嘴炮之王" },
+    worstMatch: { icon: "🫠", name: "清醒废物" }
+  },
+  "nBti": {
+    icon: "🐕", code: "nBti", name: "闷头拱卒",
+    word: "ROCK",
+    label: "最靠谱的人", rare: "TOP 2.8%",
+    desc: "Solid as a ROCK——稳如磐石，说的就是你。你不爱说，心里也清楚自己不是最牛的，但你就是愿意干，而且在团队里干得最多。你是每个项目组都不能没有的人——不是因为你多有才，而是因为你最靠谱。你不会出风头不会抢功，但如果少了你整个项目就塌了。你的牛逼是细水长流的那种，需要时间才能被看见。",
+    dims: { N: 15, B: 85, T: 20, I: 22 },
+    tags: ["#闷头苦干", "#最靠谱的人", "#项目基石", "#默默发光"],
+    quote: "「让牛逼的人去牛逼吧，我先把手头这个做完。」",
+    bestMatch: { icon: "🎪", name: "人群中的孔雀" },
+    worstMatch: { icon: "🦚", name: "嘴炮之王" }
+  },
+  "nBtI_alt": {
+    icon: "🫥", code: "nTI", name: "幕后大佬",
+    word: "HIDE",
+    label: "隐藏大佬", rare: "TOP 2.0%",
+    desc: "HIDE——藏起来的大佬才是最可怕的大佬。你不爱说话、不太敢冒险、但蜜汁自信而且独来独往。你是那种「我知道我很强但我不需要让你知道」的人。你在自己的世界里构建了一套完整的价值体系，别人的评价对你来说只是噪音。你的牛逼是内向的——不是为了展示给谁看，而是你发自内心觉得自己的判断/品味/选择都是对的。",
+    dims: { N: 12, B: 20, T: 92, I: 88 },
+    tags: ["#隐藏boss", "#内心戏丰富", "#精神世界自洽", "#高冷大佬"],
+    quote: "「我不需要告诉世界我是谁。我知道我是谁，这就够了。」",
+    bestMatch: { icon: "🎤", name: "社交核弹" },
+    worstMatch: { icon: "🧸", name: "团宠吉祥物" }
+  },
+  "ntTi": {
+    icon: "🌙", code: "ntTi", name: "蜜汁自信宅",
+    word: "VIBE",
+    label: "安静的坚定", rare: "TOP 3.2%",
+    desc: "纯VIBE——你就是那种不用说话也自带氛围感的人。你不爱说、不太敢干、但蜜汁自信，而且喜欢在群体中寻找归属感。你是那种在群聊里偶尔丢一句金句然后全群膜拜的人。不需要站到台前，只需要在关键时刻说一句「我觉得应该这样」就能扭转局面。你的自信是安静的那种——不喧哗，但很坚定。",
+    dims: { N: 18, B: 15, T: 88, I: 25 },
+    tags: ["#群聊金句王", "#关键时刻发言人", "#宅家自信", "#安静的坚定"],
+    quote: "「我不经常说话，但我说的每一句话，大家都会认真听。」",
+    bestMatch: { icon: "🎭", name: "团队发动机" },
+    worstMatch: { icon: "🔥", name: "莽夫行动派" }
+  },
+  "ntI": {
+    icon: "🐺", code: "ntI", name: "孤独清醒者",
+    word: "SOLO",
+    label: "看透不说破", rare: "TOP 2.5%",
+    desc: "永远SOLO模式——一个人就是一支队伍，而且你根本不需要队伍。你不爱说、不敢冲、也没有蜜汁自信，但你就是喜欢一个人待着。你是NBTI体系中最「清醒」的类型——你看透了一切，知道大部分「牛逼」都是表演，所以你选择了退出这个游戏。你不是不牛逼，你只是不想参与「谁更牛逼」的比赛。你的牛逼在于：你是唯一一个不需要证明自己牛逼的人。",
+    dims: { N: 10, B: 18, T: 22, I: 90 },
+    tags: ["#看透一切", "#退出比赛", "#独处高手", "#不参与即牛逼"],
+    quote: "「你们比谁更牛逼的时候，我在看书。不是装的，是真的在看。」",
+    bestMatch: { icon: "🧸", name: "团宠吉祥物" },
+    worstMatch: { icon: "👑", name: "全属性战神" }
+  },
+  "nti": {
+    icon: "🫠", code: "nti", name: "清醒废物",
+    word: "ZERO",
+    label: "大彻大悟", rare: "TOP 1.0%",
+    desc: "ZERO——归零。不是因为没有，而是因为看透了「有」也没什么意思。你不爱说、不敢干、知道自己几斤几两、也不太独立。听起来很惨？不——你是NBTI体系中最接近「大彻大悟」的类型。你已经超越了「想牛逼」这个阶段，进入了「牛不牛逼有什么用」的哲学境界。你是互联网上最真实的人，你的自嘲比任何人的炫耀都更有力量。在一个人人都在演牛逼的世界里，敢承认自己是废物——本身就是最牛逼的事。",
+    dims: { N: 8, B: 10, T: 12, I: 18 },
+    tags: ["#大彻大悟", "#最真实的人", "#自嘲之王", "#废物即牛逼"],
+    quote: "「别人在比谁更牛逼的时候，我已经接受了自己是个废物。这种坦然，不也是一种牛逼吗？」",
+    bestMatch: { icon: "👑", name: "全属性战神" },
+    worstMatch: { icon: "🎤", name: "社交核弹" }
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+let scores = { N: 0, B: 0, T: 0, I: 0 };
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { N: 0, B: 0, T: 0, I: 0 };
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('q-options').innerHTML = q.options.map((opt, i) =>
+    `<button class="q-opt" onclick="selectOption(${i})">
+      ${opt.text}
+      <span class="q-opt-idx">${labels[i]}</span>
+    </button>`
+  ).join('');
+
+  const pct = Math.round((currentQ / questions.length) * 100);
+  const num = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('progress-idx').textContent = `${num} / ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  for (const [dim, val] of Object.entries(q.options[idx].scores)) {
+    scores[dim] = (scores[dim] || 0) + val;
+  }
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add('selected');
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+function showLoading() {
+  showScreen('screen-loading');
+  const steps = [
+    { text: "扫描嘴硬频率", delay: 400 },
+    { text: "量化莽力指数", delay: 900 },
+    { text: "检测蜜汁自信浓度", delay: 1400 },
+    { text: "评估独狼系数", delay: 1900 },
+    { text: "合成牛逼人格", delay: 2400 },
+  ];
+  const container = document.getElementById('load-steps');
+  container.innerHTML = '';
+  steps.forEach(step => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'load-step';
+      div.innerHTML = `<span class="icon">◆</span> ${step.text}`;
+      container.appendChild(div);
+    }, step.delay);
+  });
+  setTimeout(calcResult, 3200);
+}
+
+function calcResult() {
+  // Determine high/low for each dimension
+  const N = scores.N > 0 ? 'N' : 'n';
+  const B = scores.B > 0 ? 'B' : 'b';
+  const T = scores.T > 0 ? 'T' : 't';
+  const I = scores.I > 0 ? 'I' : 'i';
+  const code = N + B + T + I;
+
+  // Map to result types
+  const typeMap = {
+    'NBTI': 'NBTI',
+    'NBTi': 'NBTi',
+    'NBtI': 'NBtI',
+    'NBti': 'NBti',
+    'NbTI': 'NbTI',
+    'NbTi': 'NbTi',
+    'NbtI': 'NbtI',
+    'Nbti': 'Nbti',
+    'nBTI': 'nBTI',
+    'nBTi': 'nBTi',
+    'nBtI': 'nBtI',
+    'nBti': 'nBti',
+    'nBtI_alt': 'nBtI_alt',
+    'nbtI': 'ntI',
+    'nbTI': 'nBtI_alt',
+    'nbTi': 'ntTi',
+    'nbti': 'nti',
+    'nbtI_2': 'ntI',
+  };
+
+  let resultKey = typeMap[code];
+
+  // Fallback logic for unmapped combinations
+  if (!resultKey || !resultTypes[resultKey]) {
+    // Find closest match based on most extreme dimensions
+    const dimArr = [
+      { dim: 'N', val: scores.N },
+      { dim: 'B', val: scores.B },
+      { dim: 'T', val: scores.T },
+      { dim: 'I', val: scores.I }
+    ].sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
+
+    const strongest = dimArr[0];
+    const second = dimArr[1];
+
+    // Map based on two strongest dimensions
+    if (strongest.dim === 'N' && strongest.val > 0) {
+      resultKey = second.val > 0 ? (second.dim === 'B' ? 'NBTI' : 'NbTI') : 'NbtI';
+    } else if (strongest.dim === 'B' && strongest.val > 0) {
+      resultKey = second.val > 0 ? 'nBTI' : 'nBtI';
+    } else if (strongest.dim === 'T' && strongest.val > 0) {
+      resultKey = second.dim === 'N' && second.val > 0 ? 'NbTI' : 'nBtI_alt';
+    } else if (strongest.dim === 'I' && strongest.val > 0) {
+      resultKey = scores.B > 0 ? 'nBtI' : 'ntI';
+    } else {
+      // All negative or zero - that's nti territory
+      resultKey = 'nti';
+    }
+  }
+
+  const result = resultTypes[resultKey] || resultTypes['nti'];
+  showScreen('screen-result');
+  renderResult(result);
+  launchConfetti();
+}
+
+function renderResult(r) {
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = r.code;
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { N: '嘴硬力', B: '胆量值', T: '自信度', I: '独行力' };
+  const dimColors = {
+    N: '#7B5598', B: '#9B7BB5', T: '#B08FCC', I: '#6B4580'
+  };
+
+  document.getElementById('r-dims').innerHTML = Object.entries(r.dims).map(([dim, val]) => `
+    <div class="dim-row">
+      <span class="dim-label">${dimLabels[dim]}</span>
+      <div class="dim-track">
+        <div class="dim-fill" style="background: ${dimColors[dim]}" data-w="${val}%"></div>
+      </div>
+      <span class="dim-val">${val}</span>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.dim-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('r-tags').innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  document.getElementById('r-compat').innerHTML = `
+    <div class="compat-card">
+      <div class="compat-label">最佳搭子</div>
+      <div class="compat-emoji">${r.bestMatch.icon}</div>
+      <div class="compat-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="compat-card">
+      <div class="compat-label">天生对手</div>
+      <div class="compat-emoji">${r.worstMatch.icon}</div>
+      <div class="compat-name">${r.worstMatch.name}</div>
+    </div>
+  `;
+}
+
+function launchConfetti() {
+  const colors = ['#B08FCC', '#CEBDDE', '#9B7BB5', '#7B5598', '#E4DDE8'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'NBTI 牛逼类型指标',
+      text: `我的牛逼人格是：${document.getElementById('r-code').textContent} ${document.getElementById('r-name').textContent}！来测测你有多牛逼 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\nNBTI 牛逼类型指标 — 来测测你有多牛逼';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Init number animation
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.ceil(target / 25);
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  });
+  document.querySelectorAll('.meta-num').forEach(el => {
+    el.dataset.target = el.textContent;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

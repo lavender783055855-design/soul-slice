@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>班味浓度鉴定</title>
+<meta name="description" content="班味浓度鉴定 — 12道题测出你的打工魂属于哪种班味物种">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F7F5F0;
+    --bg-card: #FFFFFF;
+    --bg-warm: #F0ECE3;
+    --bg-tag: #EDE9E0;
+    --accent: #8B7355;
+    --accent-light: #A89279;
+    --accent-warm: #C4A87C;
+    --accent-soft: #D4C5A9;
+    --text-primary: #2C2C2C;
+    --text-secondary: #6B6560;
+    --text-tertiary: #9E9892;
+    --text-light: #B8B2AA;
+    --border: #E8E4DD;
+    --border-light: #F0ECE6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  /* ===== Background Texture ===== */
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c5a9' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ===== Container ===== */
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  /* ===== Screen System ===== */
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ========================================
+     LANDING SCREEN
+     ======================================== */
+
+  .landing-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .landing-logo-sub {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 8px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .landing-desc {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .landing-tagline {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 56px;
+    font-style: italic;
+  }
+
+  .landing-meta {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+  .meta-item {
+    text-align: center;
+  }
+  .meta-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .meta-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .btn-start {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px 32px;
+    background: var(--text-primary);
+    border: none;
+    border-radius: 100px;
+    color: var(--bg);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-start:active {
+    transform: translateY(0);
+  }
+
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ========================================
+     QUESTION SCREEN
+     ======================================== */
+
+  .q-screen {
+    justify-content: flex-start;
+    padding-top: 48px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .progress-idx {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+  }
+  .progress-pct {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .progress-track {
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .q-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-sm);
+    animation: cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-emoji {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-opt {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .q-opt:hover {
+    background: var(--bg-warm);
+    border-color: var(--accent-soft);
+    color: var(--text-primary);
+    transform: translateX(4px);
+  }
+  .q-opt:active {
+    transform: translateX(2px);
+  }
+  .q-opt.selected {
+    background: var(--bg-warm);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .q-opt-idx {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .q-opt:hover .q-opt-idx {
+    opacity: 1;
+  }
+
+  /* ========================================
+     LOADING SCREEN
+     ======================================== */
+
+  .load-screen {
+    text-align: center;
+  }
+
+  .load-indicator {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .load-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+  .load-dot:nth-child(1) { top: 0; left: 20px; animation-delay: 0s; }
+  .load-dot:nth-child(2) { top: 20px; right: 0; animation-delay: 0.2s; }
+  .load-dot:nth-child(3) { bottom: 0; left: 20px; animation-delay: 0.4s; }
+  .load-dot:nth-child(4) { top: 20px; left: 0; animation-delay: 0.6s; }
+
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; background: var(--accent-soft); }
+    50% { transform: scale(1.5); opacity: 1; background: var(--accent); }
+  }
+
+  .load-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .load-sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  .load-steps {
+    text-align: left;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .load-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    opacity: 0;
+    animation: stepIn 0.4s ease forwards;
+  }
+  .load-step .icon {
+    color: var(--accent);
+    font-size: 11px;
+  }
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========================================
+     RESULT SCREEN
+     ======================================== */
+
+  .r-screen {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .r-label {
+    display: inline-flex;
+    padding: 5px 14px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    animation: resultIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  @keyframes resultIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .r-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    animation: gentleBob 3s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .r-code {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    opacity: 0.4;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .r-name {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    letter-spacing: 4px;
+  }
+
+  .r-rarity {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+  }
+
+  .r-divider {
+    width: 32px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 24px;
+  }
+
+  .r-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: left;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Dimension Bars */
+  .r-dims {
+    width: 100%;
+    margin-bottom: 28px;
+  }
+  .dim-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dim-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    width: 56px;
+    text-align: right;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+  .dim-track {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tag);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .dim-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0;
+  }
+  .dim-val {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    width: 28px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* Tags */
+  .r-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .r-tag {
+    padding: 5px 14px;
+    background: var(--bg-tag);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  /* Quote */
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-tertiary);
+    padding: 20px 24px;
+    border-left: 2px solid var(--accent-soft);
+    margin-bottom: 28px;
+    text-align: left;
+    line-height: 1.9;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Compatibility */
+  .r-compat {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+  .compat-card {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .compat-label {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .compat-emoji {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+  .compat-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* ===== Action Buttons ===== */
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .act-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+  .act-btn.primary {
+    background: var(--text-primary);
+    color: var(--bg);
+  }
+  .act-btn.secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .act-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .act-btn:active {
+    transform: translateY(0);
+  }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text-primary);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--bg);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== Confetti — subtle version ===== */
+  .confetti-piece {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+    opacity: 0.6;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 36px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 11px; }
+    .app { padding: 0 20px; }
+  }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<a href="index.html" title="返回首页" style="position:fixed;top:20px;left:20px;z-index:50;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #F0ECE6;box-shadow:0 1px 3px rgba(0,0,0,0.04);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#6B6560;text-decoration:none;transition:all 0.2s ease;">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 经典篇</div>
+    <div class="landing-logo">班味浓度鉴定</div>
+    <div class="landing-logo-sub">你的班味有多重</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      MBTI 测的是你的性格<br>
+      这个测的是你的命
+    </div>
+    <div class="landing-tagline">"每个打工人都有自己的班味物种"</div>
+    <div class="landing-meta">
+      <div class="meta-item">
+        <div class="meta-num">12</div>
+        <div class="meta-label">灵魂拷问</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">16</div>
+        <div class="meta-label">班味物种</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">5</div>
+        <div class="meta-label">鉴定维度</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startTest()">开始鉴定</button>
+    <div class="landing-note">本测试纯属娱乐 · 但可能过于真实</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen q-screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-idx" id="progress-idx">01 / 12</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-emoji" id="q-emoji"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-indicator">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+    <div class="load-title">正在解析你的班味 DNA</div>
+    <div class="load-sub">鉴定中，请稍候</div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的班味鉴定结果</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-compat" id="r-compat"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== QUESTION DATA =====
+const questions = [
+  {
+    emoji: "⏰",
+    text: "周一早上闹钟响了，你的第一个念头是？",
+    options: [
+      { text: "「还有5分钟」然后睡到迟到", scores: { M: 3, J: 2 } },
+      { text: "「又是美好的一天」——骗自己起来", scores: { N: 2, G: 2 } },
+      { text: "计算今天要开几个会，决定带不带脑子去上班", scores: { G: 3, N: 1 } },
+      { text: "看一眼工作群有没有人@你，再决定要不要活", scores: { N: 3, T: 2 } }
+    ]
+  },
+  {
+    emoji: "🍜",
+    text: "中午吃饭的时候，你通常在做什么？",
+    options: [
+      { text: "不吃了，这份PPT中午之前要交", scores: { G: 3, N: 2 } },
+      { text: "边吃边刷手机，这是一天中最快乐的20分钟", scores: { M: 2, T: 1 } },
+      { text: "和同事吐槽领导，饭是情绪的载体", scores: { J: 2, T: 2 } },
+      { text: "算今天是这个月第几天，离发工资还有几天", scores: { T: 3, J: 1 } }
+    ]
+  },
+  {
+    emoji: "💬",
+    text: "领导在群里说「大家辛苦了」，你的内心OS是？",
+    options: [
+      { text: "辛苦了≠涨工资，无效安慰拒绝接收", scores: { J: 3, T: 1 } },
+      { text: "秒回「不辛苦！应该的！」——活在讨好型打工里", scores: { G: 3, N: 2 } },
+      { text: "看到消息3小时后点个赞，以示「已阅」", scores: { M: 3, J: 1 } },
+      { text: "截图发朋友圈配文「以梦为马不负韶华」——反串嘲讽", scores: { J: 2, M: 2 } }
+    ]
+  },
+  {
+    emoji: "🏃",
+    text: "下班后最想做的第一件事是？",
+    options: [
+      { text: "在工位多坐10分钟，缓冲一下班味", scores: { N: 3, G: 1 } },
+      { text: "冲出办公室，一秒都不想多待", scores: { T: 3, J: 1 } },
+      { text: "下班？你的意思是换个地方继续干活？", scores: { G: 3, N: 2 } },
+      { text: "打开外卖app，用消费短暂麻痹自己", scores: { M: 2, J: 2 } }
+    ]
+  },
+  {
+    emoji: "📱",
+    text: "周末在家收到工作消息，你的反应是？",
+    options: [
+      { text: "假装没看到（其实看了8遍）", scores: { M: 2, N: 3 } },
+      { text: "秒回，反正也没在做什么重要的事", scores: { G: 3, N: 1 } },
+      { text: "回一个「收到」但内心已经写好了离职信", scores: { T: 3, N: 2 } },
+      { text: "把手机扔到沙发另一头，用物理隔离保护精神健康", scores: { J: 2, M: 2 } }
+    ]
+  },
+  {
+    emoji: "🎭",
+    text: "同事问你「在吗？」的时候，你觉得…",
+    options: [
+      { text: "完蛋，是要甩锅给我吗", scores: { N: 3, G: 1 } },
+      { text: "看情况，如果是八卦就在，如果是活儿就不在", scores: { M: 3, J: 1 } },
+      { text: "「在的亲」——条件反射式回复，已经不走脑子了", scores: { G: 2, J: 2 } },
+      { text: "在不在取决于我今天的精神状态是否足以承接新的暴击", scores: { N: 2, T: 2 } }
+    ]
+  },
+  {
+    emoji: "🪞",
+    text: "你觉得「上班」这个行为本质上是什么？",
+    options: [
+      { text: "出卖时间和灵魂的等价交换", scores: { T: 3, J: 2 } },
+      { text: "一种大型角色扮演——演一个靠谱的成年人", scores: { J: 3, M: 1 } },
+      { text: "社会化圈养，有空调有WiFi其实也还行", scores: { M: 3, G: 1 } },
+      { text: "自我消耗系统，燃烧自己照亮KPI", scores: { N: 3, G: 2 } }
+    ]
+  },
+  {
+    emoji: "🧠",
+    text: "你的「精神状态」目前处于什么level？",
+    options: [
+      { text: "表面岁月静好，内心已经在山顶大喊了", scores: { N: 3, J: 2 } },
+      { text: "已经不装了，在工位上公开发呆", scores: { J: 3, M: 2 } },
+      { text: "每天对着电脑微笑，同事以为我很快乐——其实是在摸鱼", scores: { M: 3, J: 1 } },
+      { text: "精神状态稳定输出中，稳定地在输出焦虑", scores: { N: 2, T: 2 } }
+    ]
+  },
+  {
+    emoji: "💰",
+    text: "如果明天突然不用上班了（比如中了彩票），你会？",
+    options: [
+      { text: "先睡三天，然后思考人生的意义（大概率继续睡）", scores: { M: 3, T: 2 } },
+      { text: "第一时间写一封华丽的离职信，一个字都不想少", scores: { T: 3, J: 2 } },
+      { text: "可能会空虚？毕竟我除了上班啥也不会", scores: { G: 3, N: 2 } },
+      { text: "假装正常上班一段时间，观察谁是真朋友", scores: { J: 3, N: 1 } }
+    ]
+  },
+  {
+    emoji: "☕",
+    text: "你的工位上最能代表你的物件是什么？",
+    options: [
+      { text: "一杯冷掉的咖啡——就像我冷掉的热情", scores: { N: 2, T: 2 } },
+      { text: "一堆零食——摸鱼时的精神支柱", scores: { M: 3, J: 1 } },
+      { text: "一个没来得及换的日历——停在上个月", scores: { J: 3, M: 1 } },
+      { text: "什么都没有——干净得像我对这份工作的感情", scores: { T: 3, J: 1 } }
+    ]
+  },
+  {
+    emoji: "🌊",
+    text: "如果班味是一种味道，你觉得你的班味闻起来像？",
+    options: [
+      { text: "冷气混合打印机墨粉——标准写字楼味", scores: { G: 2, N: 2 } },
+      { text: "泡面味——加班太晚只能将就", scores: { G: 3, T: 1 } },
+      { text: "消毒水味——每天在精神上被消毒处理", scores: { N: 3, J: 1 } },
+      { text: "什么都闻不到了——嗅觉已经被上班麻痹", scores: { J: 3, M: 2 } }
+    ]
+  },
+  {
+    emoji: "🔮",
+    text: "最后一题。如果可以选择，你的理想生活状态是？",
+    options: [
+      { text: "有钱但必须上班 VS 没钱但永远不用上班——我选后者", scores: { T: 3, M: 2 } },
+      { text: "做一份不像上班的工作，摸鱼即正义", scores: { M: 3, G: 1 } },
+      { text: "其实现在也行，只是想少加点班、多赚点钱", scores: { G: 2, N: 2 } },
+      { text: "想不出来，想象力已经被格子间吞噬了", scores: { N: 3, J: 2 } }
+    ]
+  }
+];
+
+// ===== 16 RESULT TYPES =====
+const resultTypes = {
+  "MOYU": {
+    icon: "🐟", code: "MOYU", name: "精密摸鱼家",
+    rarity: "TOP 3.7%",
+    desc: "恭喜你，你已经进化到了摸鱼的最高形态——让领导觉得你很忙，让同事觉得你很拼，但实际上你今天的有效工作时间不超过47分钟。你的摸鱼不是懒，是一种高度发达的生存智慧。你能在打开Excel的同时刷完三个短视频，在假装看文档的时候读完一本小说。你不是不努力，你只是把努力用在了更重要的地方——保护自己的精神健康。",
+    dims: { M: 95, N: 25, G: 20, J: 72, T: 60 },
+    tags: ["#摸鱼冠军", "#假装很忙", "#高效划水", "#精神自由"],
+    quote: "「我的摸鱼，不是对工作的背叛，而是对生活的忠诚。」",
+    bestMatch: { icon: "🛋️", name: "佛系躺平僧" },
+    worstMatch: { icon: "⚡", name: "卷王永动机" }
+  },
+  "NEIHE": {
+    icon: "🌀", code: "NEIHE", name: "八核内耗处理器",
+    rarity: "TOP 2.1%",
+    desc: "你的大脑有8个核心，其中7个在内耗，还有1个在想今晚吃什么。发出去的每条消息你都会反复检查三遍措辞，做完的每个方案你都觉得领导在暗示不满意。你比任何人都努力——努力地消耗自己。别人下班后放松，你下班后开始复盘今天哪句话说错了。你不是玻璃心，你是精密仪器，只是灵敏度调得太高了。",
+    dims: { M: 20, N: 96, G: 55, J: 40, T: 50 },
+    tags: ["#精神CPU过载", "#反复纠结", "#想太多", "#高敏感体质"],
+    quote: "「我不是在加班，我是在脑子里加班。明明已经下班三小时了。」",
+    bestMatch: { icon: "🐟", name: "究极摸鱼王" },
+    worstMatch: { icon: "🌀", name: "另一个内耗机" }
+  },
+  "GONGJV": {
+    icon: "🔧", code: "GONGJV", name: "人形瑞士军刀",
+    rarity: "TOP 4.5%",
+    desc: "什么都会、什么都做、什么锅都背。你就是团队里那个「有事找XX」的XX。不是因为你能力最强，而是因为你最好说话。你的日程表永远是满的，但没有一件是为自己安排的。你已经分不清到底是在工作还是在做善事了。你不需要个人简介，你的简介就是：「在的。」",
+    dims: { M: 15, N: 65, G: 97, J: 30, T: 40 },
+    tags: ["#人形瑞士军刀", "#有事找我", "#不会拒绝", "#鞠躬尽瘁"],
+    quote: "「我不是工具人，我是全能型人才。区别在于……好吧其实没区别。」",
+    bestMatch: { icon: "🫥", name: "透明打工幽灵" },
+    worstMatch: { icon: "👑", name: "甩锅艺术家" }
+  },
+  "FAFENG": {
+    icon: "🤡", code: "FAFENG", name: "职场发疯艺术家",
+    rarity: "TOP 1.8%",
+    desc: "你的情绪管理方式不是克制，而是直接表演出来。别人在工位默默崩溃，你已经开始用emoji在群里直播自己的精神状态了。你的朋友圈是一部打工人的精神病历——昨天「感恩遇见」，今天「我要辞职」，明天「又是元气满满的一天」。这不是人格分裂，这是当代打工人的标配：用发疯对抗班味，用抽象维持清醒。",
+    dims: { M: 55, N: 50, G: 30, J: 97, T: 65 },
+    tags: ["#公开发疯", "#精神状态预警", "#情绪表演家", "#抽象大师"],
+    quote: "「如果不能打败班味，就成为班味本身。然后把它变成一场行为艺术。」",
+    bestMatch: { icon: "🧟", name: "班味僵尸" },
+    worstMatch: { icon: "🔧", name: "万能工具人" }
+  },
+  "TAOLI": {
+    icon: "🚀", code: "TAOLI", name: "灵魂已提离职",
+    rarity: "TOP 2.8%",
+    desc: "人还在工位上，心已经到了大理/鹤岗/世界尽头。你已经把离职信写了12个版本，每个版本都很华丽，但你一个都没发出去。你的存款支撑不了你的梦想，但你的梦想也容不下你的现实。你不是不敢辞职，你只是在等一个足够体面的理由——比如中彩票。在那之前，你选择精神上先走一步。",
+    dims: { M: 55, N: 45, G: 25, J: 60, T: 97 },
+    tags: ["#精神离职", "#心在远方", "#12版离职信", "#等中彩票"],
+    quote: "「我的灵魂已经提交了离职申请，肉体还在等审批。」",
+    bestMatch: { icon: "🤡", name: "精神状态表演者" },
+    worstMatch: { icon: "⚡", name: "卷王永动机" }
+  },
+  "JUANWANG": {
+    icon: "⚡", code: "JUANWANG", name: "内卷永动机",
+    rarity: "TOP 1.2%",
+    desc: "你已经不是在上班了，你是在修行。别人的KPI是工作指标，你的KPI是人生使命。你没有周末，因为你觉得周末是「自我提升的黄金时间」。你不理解为什么同事要摸鱼——你真的不理解，这不是凡尔赛，你是真的不理解。你是老板最爱的员工，也是同事最怕的存在。你的班味不是味道，是一种气场。",
+    dims: { M: 5, N: 40, G: 90, J: 15, T: 5 },
+    tags: ["#永不停歇", "#KPI信仰者", "#卷中之卷", "#下一个CEO"],
+    quote: "「什么叫内卷？我这叫上进。什么叫摸鱼？那叫浪费生命。」",
+    bestMatch: { icon: "🔧", name: "万能工具人" },
+    worstMatch: { icon: "🐟", name: "究极摸鱼王" }
+  },
+  "TANGPING": {
+    icon: "🛋️", code: "TANGPING", name: "最低功耗运行者",
+    rarity: "TOP 3.3%",
+    desc: "你已经参透了职场的本质——别太认真，认真你就输了。你从不焦虑，因为你已经对自己没有期待了。领导表扬你不开心，批评你也不难过，因为你知道这一切终将过去，就像你的工作热情一样。你不是躺平，你是在用最小的能耗维持系统运转。如果打工是一场游戏，你选择了旁观者模式。",
+    dims: { M: 80, N: 10, G: 30, J: 55, T: 70 },
+    tags: ["#佛系本佛", "#万事皆可", "#低能耗运转", "#旁观者模式"],
+    quote: "「反正都要上班，那就让心跳慢一点，呼吸浅一点，存在感弱一点。」",
+    bestMatch: { icon: "🐟", name: "究极摸鱼王" },
+    worstMatch: { icon: "⚡", name: "卷王永动机" }
+  },
+  "JIANGSHI": {
+    icon: "🧟", code: "JIANGSHI", name: "上班和活着已合并",
+    rarity: "TOP 2.5%",
+    desc: "你已经分不清自己是在上班还是在活着了。你的生活由上班和准备上班组成，周末也在不自觉地用工作邮件开头写私人消息。你不是不想有生活，你是已经忘了生活是什么样的了。你的班味已经不是洗得掉的程度，它已经成为你DNA的一部分。别人说你没有personality，但你有——你的personality就是professional。",
+    dims: { M: 25, N: 75, G: 80, J: 50, T: 30 },
+    tags: ["#班味入骨", "#无缝上班", "#周末也在想工作", "#已被同化"],
+    quote: "「我没有下班，我只是在不同的地方继续上班。」",
+    bestMatch: { icon: "🤡", name: "精神状态表演者" },
+    worstMatch: { icon: "🏖️", name: "数字游牧民" }
+  },
+  "TOUMING": {
+    icon: "🫥", code: "TOUMING", name: "工位上的绿萝",
+    rarity: "TOP 4.0%",
+    desc: "你在公司的存在感约等于办公室的绿萝——大家知道你在，但平时不会注意到你。你从不在会上发言，从不主动加班，从不在群里抢红包（好吧这个会的）。你的班味是淡的，因为你把自己最小化了。这不是胆小，这是最高级的职场生存术：不被看见，就不会被加活儿。",
+    dims: { M: 70, N: 50, G: 40, J: 20, T: 55 },
+    tags: ["#隐身状态", "#边缘人", "#人形绿萝", "#不被看见即安全"],
+    quote: "「开会的时候我在想：如果我现在消失了，他们多久才会发现？」",
+    bestMatch: { icon: "🔧", name: "万能工具人" },
+    worstMatch: { icon: "🤡", name: "精神状态表演者" }
+  },
+  "SHUAIGUO": {
+    icon: "👑", code: "SHUAIGUO", name: "优雅甩锅运动员",
+    rarity: "TOP 3.1%",
+    desc: "你最擅长的技能不是写代码也不是做方案，而是在问题出现的时候，用最优雅的姿势把锅传递给下一个人。你不是坏人，你只是比别人更懂职场的游戏规则。你的邮件永远带着5个人的CC，你的方案永远有「经XX确认」的备注。你不是在推卸责任，你是在「合理分配风险」。",
+    dims: { M: 65, N: 15, G: 20, J: 70, T: 50 },
+    tags: ["#优雅甩锅", "#CC专家", "#风险分配", "#职场老油条"],
+    quote: "「这个事情当时是XX那边确认的，我这边只负责执行。」——万能免责金句",
+    bestMatch: { icon: "🫥", name: "透明打工幽灵" },
+    worstMatch: { icon: "🔧", name: "万能工具人" }
+  },
+  "HUIYI": {
+    icon: "📅", code: "HUIYI", name: "会议永久居民",
+    rarity: "TOP 3.8%",
+    desc: "你的一天由三部分组成：开会、准备开会、以及为下一个会做会前会。你已经失去了连续工作30分钟以上的能力，因为你的日历上每隔30分钟就有一个格子被占满了。你怀疑自己的工作就是「在会上听别人讨论你该做什么」。你的班味闻起来像会议室那种说不出的闷——既有空调味，又有时间被浪费的味道。",
+    dims: { M: 40, N: 60, G: 75, J: 45, T: 55 },
+    tags: ["#会议缠身", "#日历全满", "#会前会后", "#时间黑洞"],
+    quote: "「让我看看日历……周三下午3:17到3:22有5分钟空闲，那个时间我可以上个厕所。」",
+    bestMatch: { icon: "🛋️", name: "佛系躺平僧" },
+    worstMatch: { icon: "⚡", name: "卷王永动机" }
+  },
+  "YOUMU": {
+    icon: "🏖️", code: "YOUMU", name: "人在工位心在马尔代夫",
+    rarity: "TOP 2.9%",
+    desc: "你人在格子间，心在巴厘岛。你关注了83个「自由职业」「远程办公」「数字游牧」的账号，收藏了46篇「如何靠自媒体月入过万」的教程。你的副业计划已经做到了2027年，但你的主业还是每天准时打卡。你不是不行动，你只是在等「万事俱备」。但你心里清楚，你等的不是东风，是勇气。",
+    dims: { M: 60, N: 40, G: 25, J: 55, T: 90 },
+    tags: ["#梦在远方", "#副业幻想家", "#收藏家", "#精神游牧"],
+    quote: "「我的收藏夹里有通往自由的一百条路，但我今天还是选择了通往公司的那条。」",
+    bestMatch: { icon: "🚀", name: "精神离职先驱" },
+    worstMatch: { icon: "🧟", name: "班味僵尸" }
+  },
+  "MOSHOU": {
+    icon: "🎮", code: "MOSHOU", name: "赛博精密摸鱼家",
+    rarity: "TOP 2.0%",
+    desc: "你把摸鱼发展成了一门精密科学。你会写脚本自动回复消息，你知道哪些网站不会被公司防火墙拦截，你的浏览器永远分屏——左边是工作文档，右边是你真正在看的东西。你不满足于传统的发呆式摸鱼，你追求的是「高科技摸鱼」。你的班味是虚拟的，因为你已经把灵魂上传到了赛博空间。",
+    dims: { M: 97, N: 20, G: 15, J: 65, T: 55 },
+    tags: ["#科技摸鱼", "#分屏大师", "#脚本人生", "#赛博游魂"],
+    quote: "「如果摸鱼需要技术含量，那我就是这个领域的CTO。」",
+    bestMatch: { icon: "👑", name: "甩锅艺术家" },
+    worstMatch: { icon: "⚡", name: "卷王永动机" }
+  },
+  "ZHENCHUAN": {
+    icon: "🧸", code: "ZHENCHUAN", name: "面具焊脸上班族",
+    rarity: "TOP 3.5%",
+    desc: "你每天最大的工作量不是完成任务，而是假装自己很正常。假装热爱工作、假装关心团建、假装理解老板的「战略思考」、假装周报真的反映了你这一周做了什么。你的演技比专业演员还好，因为你每天都在即兴表演。你不是虚伪，你是在一个需要你虚伪的系统里努力生存。",
+    dims: { M: 45, N: 70, G: 55, J: 75, T: 50 },
+    tags: ["#职场影帝", "#即兴表演", "#假装热爱", "#生存演技"],
+    quote: "「没有人知道我上班时的微笑代表什么。包括我自己。」",
+    bestMatch: { icon: "🌀", name: "超频内耗机" },
+    worstMatch: { icon: "🤡", name: "精神状态表演者" }
+  },
+  "DIANZAN": {
+    icon: "👍", code: "DIANZAN", name: "已读不回终结者",
+    rarity: "TOP 1.5%",
+    desc: "你回复消息的速度取决于发消息的人能给你带来什么后果。老板的秒回，同事的看心情，HR的既读不回。你已经把「已读」变成了一种权力的宣示——我看见了，但我选择不回应。你的班味体现在社交层面：你在职场中构建了一套完整的「已读不回」体系，精准到让人怀疑你是不是在用算法决定回谁的消息。",
+    dims: { M: 75, N: 35, G: 30, J: 80, T: 60 },
+    tags: ["#已读不回", "#选择性回复", "#社交断舍离", "#消息过滤器"],
+    quote: "「你的消息我看到了。至于回不回，让我先评估一下ROI。」",
+    bestMatch: { icon: "👑", name: "甩锅艺术家" },
+    worstMatch: { icon: "🔧", name: "万能工具人" }
+  },
+  "DAXIAN": {
+    icon: "🌙", code: "DAXIAN", name: "夜间哲学家",
+    rarity: "TOP 2.6%",
+    desc: "白天的你是一个合格的打工人——面无表情、高效冷静、按时完成任务。但一到深夜，你就开始质疑人生、刷前任的社交动态、思考宇宙的终极意义。你的班味在夜间会发生化学反应，从「淡淡的疲惫」变成「浓浓的存在主义危机」。你不是失眠，你是灵魂在下班后开始了它真正的工作。",
+    dims: { M: 40, N: 85, G: 35, J: 60, T: 70 },
+    tags: ["#深夜emo", "#白天机器人", "#夜间哲学家", "#灵魂夜班"],
+    quote: "「凌晨三点，我终于弄明白了——我不是讨厌上班，我是讨厌我的人生需要靠上班来定义。」",
+    bestMatch: { icon: "🧸", name: "假装正常人" },
+    worstMatch: { icon: "⚡", name: "卷王永动机" }
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+let scores = { M: 0, N: 0, G: 0, J: 0, T: 0 };
+
+// ===== SCREENS =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+// ===== START =====
+function startTest() {
+  currentQ = 0;
+  scores = { M: 0, N: 0, G: 0, J: 0, T: 0 };
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+// ===== RENDER QUESTION =====
+function renderQuestion() {
+  const q = questions[currentQ];
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('q-options').innerHTML = q.options.map((opt, i) =>
+    `<button class="q-opt" onclick="selectOption(${i})">
+      ${opt.text}
+      <span class="q-opt-idx">${labels[i]}</span>
+    </button>`
+  ).join('');
+
+  const pct = Math.round((currentQ / questions.length) * 100);
+  const num = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('progress-idx').textContent = `${num} / ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+}
+
+// ===== SELECT =====
+function selectOption(idx) {
+  const q = questions[currentQ];
+  for (const [dim, val] of Object.entries(q.options[idx].scores)) {
+    scores[dim] += val;
+  }
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add('selected');
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+// ===== LOADING =====
+function showLoading() {
+  showScreen('screen-loading');
+  const steps = [
+    { text: "扫描班味频谱", delay: 500 },
+    { text: "分析摸鱼模式", delay: 1100 },
+    { text: "测量内耗电压", delay: 1700 },
+    { text: "评估精神状态", delay: 2300 },
+    { text: "生成鉴定报告", delay: 2900 },
+  ];
+  const container = document.getElementById('load-steps');
+  container.innerHTML = '';
+  steps.forEach(step => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'load-step';
+      div.innerHTML = `<span class="icon">◆</span> ${step.text}`;
+      container.appendChild(div);
+    }, step.delay);
+  });
+  setTimeout(calcResult, 3600);
+}
+
+// ===== CALCULATE =====
+function calcResult() {
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const [top1, top2] = [sorted[0][0], sorted[1][0]];
+  const typeMap = {
+    'M_J': 'MOYU', 'M_T': 'MOSHOU', 'M_N': 'TANGPING', 'M_G': 'DIANZAN',
+    'N_G': 'JIANGSHI', 'N_J': 'NEIHE', 'N_T': 'DAXIAN', 'N_M': 'ZHENCHUAN',
+    'G_N': 'GONGJV', 'G_M': 'HUIYI', 'G_J': 'ZHENCHUAN', 'G_T': 'GONGJV',
+    'J_M': 'FAFENG', 'J_T': 'FAFENG', 'J_N': 'ZHENCHUAN', 'J_G': 'SHUAIGUO',
+    'T_J': 'TAOLI', 'T_M': 'YOUMU', 'T_N': 'TAOLI', 'T_G': 'YOUMU'
+  };
+  const result = resultTypes[typeMap[`${top1}_${top2}`] || 'FAFENG'];
+  showScreen('screen-result');
+  renderResult(result);
+  launchConfetti();
+}
+
+// ===== RENDER RESULT =====
+function renderResult(r) {
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = r.code;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `◆ ${r.rarity}`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { M: '摸鱼力', N: '内耗值', G: '工具人', J: '精神态', T: '逃离欲' };
+  const dimColors = {
+    M: '#8B7355', N: '#A89279', G: '#C4A87C', J: '#9E8E76', T: '#B5A08A'
+  };
+
+  document.getElementById('r-dims').innerHTML = Object.entries(r.dims).map(([dim, val]) => `
+    <div class="dim-row">
+      <span class="dim-label">${dimLabels[dim]}</span>
+      <div class="dim-track">
+        <div class="dim-fill" style="background: ${dimColors[dim]}" data-w="${val}%"></div>
+      </div>
+      <span class="dim-val">${val}</span>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.dim-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('r-tags').innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  document.getElementById('r-compat').innerHTML = `
+    <div class="compat-card">
+      <div class="compat-label">最佳搭子</div>
+      <div class="compat-emoji">${r.bestMatch.icon}</div>
+      <div class="compat-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="compat-card">
+      <div class="compat-label">天生对手</div>
+      <div class="compat-emoji">${r.worstMatch.icon}</div>
+      <div class="compat-name">${r.worstMatch.name}</div>
+    </div>
+  `;
+}
+
+// ===== CONFETTI (subtle) =====
+function launchConfetti() {
+  const colors = ['#C4A87C', '#D4C5A9', '#A89279', '#8B7355', '#E8E4DD'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+// ===== ACTIONS =====
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '班味浓度鉴定',
+      text: `我的班味物种是：${document.getElementById('r-code').textContent} ${document.getElementById('r-name').textContent}！来测测你的 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n班味浓度鉴定 — 来测测你的班味有多重';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.ceil(target / 25);
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  });
+  document.querySelectorAll('.meta-num').forEach(el => {
+    el.dataset.target = el.textContent;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

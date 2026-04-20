@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>关起门来 — 居家真面目鉴定</title>
+<meta name="description" content="关起门来 — 门一关你就不是你了。10道题揭开你在家「不为人知」的隐藏习惯">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F0F5F3;
+    --bg-card: #FFFFFF;
+    --bg-warm: #E3F0EB;
+    --bg-tag: #DFF0E8;
+    --accent: #4A8B6F;
+    --accent-light: #6BA68A;
+    --accent-warm: #8FC4A8;
+    --accent-soft: #BDD8CB;
+    --text-primary: #2C2C2C;
+    --text-secondary: #586860;
+    --text-tertiary: #8A9E92;
+    --text-light: #AAB8B0;
+    --border: #DDE8E2;
+    --border-light: #E8F0EC;
+    --shadow-sm: 0 1px 3px rgba(40,80,60,0.04);
+    --shadow-md: 0 4px 20px rgba(40,80,60,0.06);
+    --shadow-lg: 0 8px 40px rgba(40,80,60,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23BDD8CB' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ===== LANDING ===== */
+  .landing-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .landing-logo-sub {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 8px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .landing-desc {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .landing-tagline {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 56px;
+    font-style: italic;
+  }
+
+  .landing-meta {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+  .meta-item { text-align: center; }
+  .meta-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .meta-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .btn-start {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px 32px;
+    background: #2D6B50;
+    border: none;
+    border-radius: 100px;
+    color: #F0F5F3;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-start:active { transform: translateY(0); }
+
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== QUESTION ===== */
+  .q-screen {
+    justify-content: flex-start;
+    padding-top: 48px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .progress-idx {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+  }
+  .progress-pct {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .progress-track {
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .q-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-sm);
+    animation: cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-emoji { font-size: 36px; margin-bottom: 20px; }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-opt {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .q-opt:hover {
+    background: var(--bg-warm);
+    border-color: var(--accent-soft);
+    color: var(--text-primary);
+    transform: translateX(4px);
+  }
+  .q-opt:active { transform: translateX(2px); }
+  .q-opt.selected {
+    background: var(--bg-warm);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .q-opt-idx {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .q-opt:hover .q-opt-idx { opacity: 1; }
+
+  /* ===== LOADING ===== */
+  .load-screen { text-align: center; }
+
+  .load-indicator {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .load-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+  .load-dot:nth-child(1) { top: 0; left: 20px; animation-delay: 0s; }
+  .load-dot:nth-child(2) { top: 20px; right: 0; animation-delay: 0.2s; }
+  .load-dot:nth-child(3) { bottom: 0; left: 20px; animation-delay: 0.4s; }
+  .load-dot:nth-child(4) { top: 20px; left: 0; animation-delay: 0.6s; }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; background: var(--accent-soft); }
+    50% { transform: scale(1.5); opacity: 1; background: var(--accent); }
+  }
+
+  .load-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .load-sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+  .load-steps {
+    text-align: left;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .load-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    opacity: 0;
+    animation: stepIn 0.4s ease forwards;
+  }
+  .load-step .icon {
+    color: var(--accent);
+    font-size: 11px;
+  }
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESULT ===== */
+  .r-screen {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .r-label {
+    display: inline-flex;
+    padding: 5px 14px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    animation: resultIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  @keyframes resultIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .r-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    animation: gentleBob 3s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .r-code {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+    opacity: 0.85;
+    text-indent: 12px;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .r-divider {
+    width: 32px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 24px;
+  }
+  .r-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: left;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+  }
+
+  .r-dims { width: 100%; margin-bottom: 28px; }
+  .dim-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dim-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    width: 56px;
+    text-align: right;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+  .dim-track {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tag);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .dim-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0;
+  }
+  .dim-val {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    width: 28px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .r-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .r-tag {
+    padding: 5px 14px;
+    background: var(--bg-tag);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-tertiary);
+    padding: 20px 24px;
+    border-left: 2px solid var(--accent-soft);
+    margin-bottom: 28px;
+    text-align: left;
+    line-height: 1.9;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .r-compat {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+  }
+  .compat-card {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .compat-label {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .compat-emoji { font-size: 28px; margin-bottom: 6px; }
+  .compat-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .act-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+  .act-btn.primary {
+    background: #2D6B50;
+    color: #F0F5F3;
+  }
+  .act-btn.secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .act-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .act-btn:active { transform: translateY(0); }
+
+  .toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text-primary);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--bg);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .confetti-piece {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+    opacity: 0.6;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 44px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 11px; }
+    .r-word { font-size: 36px; letter-spacing: 4px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<a class="back-btn" href="index.html" title="返回首页">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 第三弹</div>
+    <div class="landing-logo">关起门来</div>
+    <div class="landing-logo-sub">居家真面目鉴定</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      门一关，你就不是你了。<br>
+      出门是体面人<br>
+      回家是……另一个物种
+    </div>
+    <div class="landing-tagline">"门一关，面具一摘，你才是真正的你"</div>
+    <div class="landing-meta">
+      <div class="meta-item">
+        <div class="meta-num">10</div>
+        <div class="meta-label">灵魂拷问</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">12</div>
+        <div class="meta-label">居家物种</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">4</div>
+        <div class="meta-label">隐藏维度</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startTest()">开始鉴定</button>
+    <div class="landing-note">本测试纯属娱乐 · 但可能过于真实 · 建议关上门再做</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen q-screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-idx" id="progress-idx">01 / 10</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-emoji" id="q-emoji"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-indicator">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+    <div class="load-title">正在扫描你的居家真面目</div>
+    <div class="load-sub">别紧张，只有你自己能看到结果（大概）</div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的居家真面目</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-compat" id="r-compat"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  关起门来 — 居家真面目鉴定
+  
+  四维框架：
+  S — Slob 邋遢值：在家有多放飞自我（卫生/仪表）
+  H — Hoard 囤积力：囤东西/舍不得扔的程度
+  H2— Hedonist 享乐度：独处时追求感官享受的程度
+  I — Introvert 封闭值：关门后有多抗拒社交/外出
+*/
+
+const questions = [
+  {
+    emoji: "🚪",
+    text: "到家后，你做的第一件事是？",
+    options: [
+      { text: "鞋一踢、包一甩、瘫在沙发上——从进门到躺平不超过8秒", scores: { S: 3, H2: 1 } },
+      { text: "换居家服、洗手、把钥匙放固定位置——仪式感不能少", scores: { S: -2, I: 1 } },
+      { text: "打开所有外卖/快递，像拆圣诞礼物一样，虽然里面只有垃圾袋", scores: { H: 2, H2: 2 } },
+      { text: "先确认门锁了没，然后关掉所有社交app的通知——世界再见", scores: { I: 3, S: 1 } }
+    ]
+  },
+  {
+    emoji: "🛋️",
+    text: "你的沙发/床的真实状态是？",
+    options: [
+      { text: "上面永远有一层「考古」——衣服、零食袋、遥控器、充电线", scores: { S: 3, H: 2 } },
+      { text: "虽然有点乱但我知道每样东西在哪，这叫「有序的混沌」", scores: { S: 1, H: 1 } },
+      { text: "铺满了靠枕、毯子和各种舒适装备——这是我的享乐窝", scores: { H2: 3, S: 1 } },
+      { text: "挺整洁的，但上面有我七天没洗的睡衣（闻了闻，还行）", scores: { S: 2, I: 1 } }
+    ]
+  },
+  {
+    emoji: "📱",
+    text: "周末在家，朋友突然来电话说「下楼，我来接你出去玩」，你？",
+    options: [
+      { text: "假装信号不好：「喂？喂？听不清——」然后挂了", scores: { I: 3, H2: 1 } },
+      { text: "看了看自己的状态（三天没洗头），婉拒：「今天不太方便」", scores: { S: 2, I: 2 } },
+      { text: "行吧，但内心已经开始倒计时几点能回家", scores: { I: 1, H2: 1 } },
+      { text: "太好了！终于有理由出门——我已经在家待到快发霉了", scores: { I: -3, S: -1 } }
+    ]
+  },
+  {
+    emoji: "🍕",
+    text: "一个人在家吃饭的真实画面是？",
+    options: [
+      { text: "外卖盒直接当碗，筷子用完不洗先放旁边——反正明天还用", scores: { S: 3, H2: 1, H: 1 } },
+      { text: "煮了碗面，端到沙发上，边看剧边吃，汤滴到衣服上也无所谓", scores: { S: 2, H2: 2 } },
+      { text: "认真做饭、摆盘、拍照——虽然只有自己吃，仪式感必须有", scores: { S: -2, H2: 3, I: 1 } },
+      { text: "饿了才想起来要吃饭，随便对付一口，有时候一天就吃一顿", scores: { I: 2, S: 1 } }
+    ]
+  },
+  {
+    emoji: "🗑️",
+    text: "你家里那些「留着总有一天会用到」的东西，现状如何？",
+    options: [
+      { text: "三年前的快递箱、不知道哪来的塑料袋、去年的台历——都还在", scores: { H: 3, S: 2 } },
+      { text: "偶尔清理一下，但清理完发现扔的还没新买的多", scores: { H: 2, H2: 1 } },
+      { text: "定期断舍离，扔的时候很爽，然后又买回来一模一样的", scores: { H: 1, H2: 2 } },
+      { text: "我没什么多余的东西……好吧，那个抽屉除外", scores: { H: -1, S: -1 } }
+    ]
+  },
+  {
+    emoji: "🛁",
+    text: "关于洗澡这件事，你在家的真实频率是？",
+    options: [
+      { text: "如果明天不出门——那就明天再说", scores: { S: 3, I: 2 } },
+      { text: "每天都洗，但洗澡时间从「10分钟」变成「刷一小时手机+洗5分钟」", scores: { H2: 3, S: 0 } },
+      { text: "一有空就泡澡/做面膜/护肤——这是我的独处SPA", scores: { H2: 3, S: -2, I: 1 } },
+      { text: "正常频率，但一个人在家时会边洗边唱歌/自言自语", scores: { I: 1, H2: 1 } }
+    ]
+  },
+  {
+    emoji: "🕐",
+    text: "凌晨1点，你还没睡，你在干什么？",
+    options: [
+      { text: "刷短视频/追剧到停不下来——「再看一个就睡」（已经说了47次）", scores: { H2: 3, I: 1 } },
+      { text: "在某个角落发呆，思考一些「为什么宇宙会存在」级别的问题", scores: { I: 3, H2: 1 } },
+      { text: "深夜购物车大清洗——清醒的时候买不下手，现在下单毫不犹豫", scores: { H: 3, H2: 2 } },
+      { text: "终于找到动力打扫卫生了——白天瘫着，凌晨突然想搞卫生", scores: { S: -1, I: 2, H2: 1 } }
+    ]
+  },
+  {
+    emoji: "🧦",
+    text: "关于你和衣服的关系，以下哪个最准确？",
+    options: [
+      { text: "有一件「多功能万能居家服」穿了一周了，因为它不脏（心理上）", scores: { S: 3, I: 1 } },
+      { text: "衣柜是满的，「椅子」上也是满的——椅子是我的第二衣柜", scores: { S: 2, H: 2 } },
+      { text: "一个人在家穿的舒适度远大于体面度——拖鞋是核心装备", scores: { H2: 2, S: 1, I: 1 } },
+      { text: "进门就换成睡衣，出门前精心打扮——里外判若两人", scores: { I: 2, S: 1, H2: 1 } }
+    ]
+  },
+  {
+    emoji: "🐾",
+    text: "你在家有什么「怪癖」是绝对不能让别人知道的？",
+    options: [
+      { text: "对着宠物/植物/玩偶说话，而且会替它们回答自己", scores: { I: 3, H2: 2 } },
+      { text: "站在冰箱前发呆5分钟，什么都不拿，关上门，5分钟后再来", scores: { H2: 2, I: 2, S: 1 } },
+      { text: "收集一些「客人来了必须藏起来」的东西——但我就是喜欢", scores: { H: 3, I: 2 } },
+      { text: "对着镜子练表情/自言自语/假装在接受采访", scores: { H2: 2, I: 1 } }
+    ]
+  },
+  {
+    emoji: "🏠",
+    text: "最后一题。如果你的家会说话，它会怎么形容你？",
+    options: [
+      { text: "「TA在外面是个正常人，回来就原形毕露了，但我已经习惯了」", scores: { S: 3, I: 2, H2: 1 } },
+      { text: "「TA把我当博物馆，什么都不舍得扔，我快装不下了」", scores: { H: 3, S: 1 } },
+      { text: "「TA把我变成了五星级享乐基地，说实话我也挺舒服的」", scores: { H2: 3, S: -1 } },
+      { text: "「TA把门关上之后就再也不想开了，我们俩组成了一个密封的世界」", scores: { I: 3, H2: 1, S: 1 } }
+    ]
+  }
+];
+
+// ===== 12 SHHI TYPES =====
+const resultTypes = {
+  "FULL": {
+    icon: "👑", code: "SHHI", name: "究极居家生物",
+    word: "原形毕露",
+    label: "回家即野生", rare: "TOP 0.5%",
+    desc: "出了门你是文明社会的一员，回到家你就彻底回归原始状态了。你的居家模式是四维全开：邋遢、囤物、享乐、封闭，样样拉满。你把家变成了一个不受社会规范约束的平行世界。在这里，你不需要形象管理，不需要社交礼仪，不需要整洁有序。你是你自己最真实的版本——虽然这个版本可能会吓到外卖员。",
+    dims: { S: 92, H: 88, H2: 90, I: 95 },
+    tags: ["#回家即退化", "#四维全开", "#门内野人", "#真实到可怕"],
+    quote: "「出门前照镜子的我和刚到家的我，如果在街上碰到，会互相报警。」",
+    bestMatch: { icon: "🧹", name: "反差精英" },
+    worstMatch: { icon: "🧸", name: "筑巢大师" }
+  },
+  "SLOB": {
+    icon: "🦥", code: "SHi", name: "快乐邋遢星人",
+    word: "乱中有序",
+    label: "乱得有灵魂", rare: "TOP 1.2%",
+    desc: "你的家就像一件行为艺术作品：到处都是东西，但你觉得这不叫乱，叫「有生活气息」。外卖盒是装饰品，椅子上的衣服是软装，床头的零食是紧急物资。你舍不得扔东西不是因为节俭，而是每样东西都有它的「故事」——虽然这个故事通常是「忘了扔了」。你对整洁的追求停留在「客人来之前收拾一下」。",
+    dims: { S: 90, H: 82, H2: 45, I: 40 },
+    tags: ["#创意型脏乱", "#每样东西都有故事", "#客人恐惧症", "#找东西靠缘分"],
+    quote: "「我不是不爱干净，我只是觉得这些东西摆在外面比较有安全感。」",
+    bestMatch: { icon: "🏖️", name: "快乐废宅" },
+    worstMatch: { icon: "🧹", name: "反差精英" }
+  },
+  "CAVE": {
+    icon: "🕳️", code: "SiHI", name: "社恐洞穴人",
+    word: "人形蚕蛹",
+    label: "裹着被子与世隔绝", rare: "TOP 1.0%",
+    desc: "你把自己裹在家里，像蚕蛹一样与世隔绝，而且裹得非常舒服。你的邋遢和封闭值双高：不出门所以不需要洗头，不见人所以不需要整理。你已经把「宅」修炼到了哲学高度——不是懒得出门，是出门会打断你和自己相处的时间。你对着冰箱发呆、和植物对话、凌晨思考宇宙的意义——这些都是你的精神修行。",
+    dims: { S: 78, H: 30, H2: 55, I: 95 },
+    tags: ["#人形蚕蛹", "#门锁即结界", "#和植物做朋友", "#社恐满级"],
+    quote: "「我没有在家待着，我在进行长期的个人灵性修炼。恰好修炼场地是我家。」",
+    bestMatch: { icon: "🎤", name: "深夜DJ" },
+    worstMatch: { icon: "🛍️", name: "深夜剁手王" }
+  },
+  "NEST": {
+    icon: "🧸", code: "hHI", name: "筑巢大师",
+    word: "窝居帝",
+    label: "把家变成五星窝", rare: "TOP 2.0%",
+    desc: "别人回家是「回家」，你回家是「回窝」。你是享乐和封闭双高的类型：把大量精力花在让家变舒服上，然后再也不想出门。你的家里永远有最蓬松的毯子、最舒服的睡衣、最好的香薰。你不邋遢，因为你的享乐标准要求你的窝必须是高品质的舒适。你不是社恐，你只是觉得世界上没有比你的床更好的地方。",
+    dims: { S: 25, H: 50, H2: 92, I: 85 },
+    tags: ["#筑巢专家", "#舒适度满级", "#毯子收集者", "#家是最好的地方"],
+    quote: "「我花了很多精力让家变得很舒服，然后发现自己再也没有理由出门了。」",
+    bestMatch: { icon: "🛍️", name: "深夜剁手王" },
+    worstMatch: { icon: "🕳️", name: "社恐洞穴人" }
+  },
+  "SHOP": {
+    icon: "🛍️", code: "hHi", name: "深夜剁手王",
+    word: "尾款战神",
+    label: "购物车永远清不空", rare: "TOP 1.5%",
+    desc: "你的购物车是你的第二个「家」。你是囤积力拉满的享乐型：不一定邋遢，但你的家里永远有拆不完的快递和用不完的东西。你深夜下单的速度比白天做决策快10倍，买的时候觉得「这个一定用得上」，到了之后就扔在角落。你不是喜欢东西本身，你是享受「拥有新东西」的那个瞬间——清空购物车的快感堪比发工资。",
+    dims: { S: 35, H: 95, H2: 80, I: 30 },
+    tags: ["#快递成山", "#凌晨下单达人", "#拆快递治愈系", "#拥有≠使用"],
+    quote: "「我清醒的时候买不下手的东西，凌晨两点买起来毫不犹豫。这不是冲动，这是真我。」",
+    bestMatch: { icon: "🧸", name: "筑巢大师" },
+    worstMatch: { icon: "🧘", name: "独处大师" }
+  },
+  "DJ": {
+    icon: "🎤", code: "sHI", name: "深夜DJ",
+    word: "野生歌手",
+    label: "一个人的演唱会", rare: "TOP 1.8%",
+    desc: "你的家就是你的私人舞台。你不邋遢、不怎么囤东西，但你的享乐和封闭值很高：你一个人在家的时候会做出一堆「绝对不能被别人看到」的事——对着镜子练表情、边洗澡边开演唱会、和玩偶开会、假装在接受采访。你的内心世界比外部世界精彩一万倍，只是这个世界只在门关上之后才上演。",
+    dims: { S: 20, H: 25, H2: 88, I: 90 },
+    tags: ["#浴室歌手", "#一人乐队", "#自导自演", "#镜子是最好的观众"],
+    quote: "「我不是在自言自语，我是在进行一场没有观众的TED演讲。」",
+    bestMatch: { icon: "🕳️", name: "社恐洞穴人" },
+    worstMatch: { icon: "🦥", name: "快乐邋遢星人" }
+  },
+  "CHILL": {
+    icon: "🏖️", code: "Shi", name: "快乐废宅",
+    word: "躺平教主",
+    label: "躺平の艺术", rare: "TOP 2.5%",
+    desc: "你把「放松」变成了一种生活哲学。你的邋遢值高但不极端，享乐值也高但不精致。你是那种「差不多就行」的居家态度：饭可以随便吃、衣服可以随便穿、但躺在沙发上追剧的快乐不能少。你不焦虑、不囤物、不社恐——你只是单纯地享受「什么都不做」的幸福。在一个人人都在努力的时代，你的废是一种行为艺术。",
+    dims: { S: 70, H: 30, H2: 75, I: 40 },
+    tags: ["#差不多先生", "#平躺哲学", "#佛系居家", "#快乐才是正义"],
+    quote: "「别人追求精致生活，我追求的是：让生活不需要追求。」",
+    bestMatch: { icon: "🦥", name: "快乐邋遢星人" },
+    worstMatch: { icon: "🏃", name: "假装正常人" }
+  },
+  "FLIP": {
+    icon: "🧹", code: "sihi", name: "反差精英",
+    word: "白天精英",
+    label: "内外判若两人", rare: "TOP 3.0%",
+    desc: "你是居家鉴定中反差最大的类型：在外面光鲜亮丽、井井有条，回到家……也基本正常，但会做一些绝对不能让同事知道的事。你的四维都不高，但你的核心特质是「里外反差」——比如出门精致妆容回家素面朝天、公司正襟危坐回家葛优瘫、白天优雅回复邮件深夜抠脚看段子。你是所有类型中「最正常」的，但正常本身就是最大的伪装。",
+    dims: { S: 35, H: 20, H2: 40, I: 30 },
+    tags: ["#里外反差", "#白天精英夜晚废人", "#最正常的不正常", "#伪装达人"],
+    quote: "「如果把我在公司和在家的状态做成对比图，评论区一定会问这是同一个人吗。」",
+    bestMatch: { icon: "👑", name: "究极居家生物" },
+    worstMatch: { icon: "🏖️", name: "快乐废宅" }
+  },
+  "MONK": {
+    icon: "🧘", code: "siHI", name: "独处大师",
+    word: "闭关修炼",
+    label: "一个人的圆满", rare: "TOP 1.5%",
+    desc: "你不邋遢、不囤物、不追求感官享乐，但你的封闭值极高。你享受独处，但不是因为社恐，而是因为你在独处中找到了某种精神满足。你可能在家冥想、读书、写日记、或者只是静静地看着窗外。你的家不乱，因为你追求的是内心的秩序。你是所有类型中最「高级」的——因为你已经不需要任何外部刺激来填满独处的时间了。",
+    dims: { S: 15, H: 10, H2: 30, I: 95 },
+    tags: ["#独处修行", "#精神满足", "#不需要刺激", "#内心丰富"],
+    quote: "「别人觉得一个人待着很无聊。我觉得两个人待着才无聊——因为要说话。」",
+    bestMatch: { icon: "🕳️", name: "社恐洞穴人" },
+    worstMatch: { icon: "🛍️", name: "深夜剁手王" }
+  },
+  "RUN": {
+    icon: "🏃", code: "sihi_out", name: "假装正常人",
+    word: "面具焊脸",
+    label: "门外满分门内及格", rare: "TOP 3.5%",
+    desc: "你是所有类型中最接近「正常人」的存在——四维都低，在家的状态和在外面差别不大。但这真的是你吗？还是你连在家都不敢完全放松？你可能是那种「有人突然来访也完全不慌」的人，这说明你要么真的很自律，要么……你的面具已经焊在脸上摘不下来了。别怕，试着在家放飞一次自我吧。",
+    dims: { S: 15, H: 15, H2: 20, I: 15 },
+    tags: ["#里外一致", "#可能太自律了", "#面具长脸上了", "#需要学会放飞"],
+    quote: "「朋友说突然来我家，我说'来啊随时'——因为我家随时都能见人。这正常吗？」",
+    bestMatch: { icon: "🧹", name: "反差精英" },
+    worstMatch: { icon: "👑", name: "究极居家生物" }
+  },
+  "HOARD": {
+    icon: "📦", code: "sHhi", name: "时空囤积者",
+    word: "舍不得",
+    label: "每件东西都有感情", rare: "TOP 2.0%",
+    desc: "你的核心特质就一个字：囤。你不一定邋遢，不一定社恐，但你的家里永远有用不完的东西——而且你对每一样都有感情。三年前的机票、前任送的杯子、用了一半的护手霜、不知道什么时候买的收纳盒（来收纳其他收纳盒的）。你不是买不起新的，你只是觉得扔掉旧的，就像扔掉了一段记忆。断舍离？你只有断不了、舍不得、离不开。",
+    dims: { S: 40, H: 95, H2: 35, I: 40 },
+    tags: ["#万物皆可囤", "#收纳盒套收纳盒", "#每样东西都有感情", "#物理记忆体"],
+    quote: "「我不是舍不得扔，我是舍不得和它经历的那段时光。好吧，有些纯粹就是忘了扔。」",
+    bestMatch: { icon: "🛍️", name: "深夜剁手王" },
+    worstMatch: { icon: "🧘", name: "独处大师" }
+  },
+  "SPA": {
+    icon: "🫧", code: "sH2only", name: "独享型生活家",
+    word: "悦己大师",
+    label: "一个人也精致", rare: "TOP 2.2%",
+    desc: "犒赏自己是你的人生信条。你不邋遢、不囤物、不太封闭，但你的享乐值极高。你一个人在家会做饭拍照、泡澡做面膜、点最贵的外卖配最好看的餐具、把灯光调到最舒适的亮度听歌。你对生活品质的追求不是给别人看的——在没有任何观众的情况下依然精致，这才是真正的精致。",
+    dims: { S: 15, H: 25, H2: 95, I: 45 },
+    tags: ["#一人精致", "#treat yourself", "#仪式感满级", "#为自己而活"],
+    quote: "「我一个人吃火锅会用最好看的碗碟。不是给谁看，是我值得。」",
+    bestMatch: { icon: "🧸", name: "筑巢大师" },
+    worstMatch: { icon: "🦥", name: "快乐邋遢星人" }
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+let scores = { S: 0, H: 0, H2: 0, I: 0 };
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { S: 0, H: 0, H2: 0, I: 0 };
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('q-options').innerHTML = q.options.map((opt, i) =>
+    `<button class="q-opt" onclick="selectOption(${i})">
+      ${opt.text}
+      <span class="q-opt-idx">${labels[i]}</span>
+    </button>`
+  ).join('');
+
+  const pct = Math.round((currentQ / questions.length) * 100);
+  const num = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('progress-idx').textContent = `${num} / ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  for (const [dim, val] of Object.entries(q.options[idx].scores)) {
+    scores[dim] = (scores[dim] || 0) + val;
+  }
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add('selected');
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+function showLoading() {
+  showScreen('screen-loading');
+  const steps = [
+    { text: "扫描居家邋遢频率", delay: 400 },
+    { text: "检测囤积物浓度", delay: 900 },
+    { text: "量化独处享乐指数", delay: 1400 },
+    { text: "评估社交封闭结界", delay: 1900 },
+    { text: "合成你的居家真面目", delay: 2400 },
+  ];
+  const container = document.getElementById('load-steps');
+  container.innerHTML = '';
+  steps.forEach(step => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'load-step';
+      div.innerHTML = `<span class="icon">◆</span> ${step.text}`;
+      container.appendChild(div);
+    }, step.delay);
+  });
+  setTimeout(calcResult, 3200);
+}
+
+function calcResult() {
+  // Calculate dominant dimensions
+  const dimArr = [
+    { dim: 'S', val: scores.S },
+    { dim: 'H', val: scores.H },
+    { dim: 'H2', val: scores.H2 },
+    { dim: 'I', val: scores.I }
+  ].sort((a, b) => b.val - a.val);
+
+  const allHigh = dimArr.every(d => d.val > 3);
+  const allLow = dimArr.every(d => d.val <= 2);
+
+  let resultKey;
+
+  if (allHigh) {
+    resultKey = 'FULL';
+  } else if (allLow) {
+    resultKey = 'RUN';
+  } else {
+    const top1 = dimArr[0];
+    const top2 = dimArr[1];
+
+    if (top1.dim === 'S' && top1.val > 3) {
+      if (top2.dim === 'H' && top2.val > 2) resultKey = 'SLOB';
+      else if (top2.dim === 'I' && top2.val > 2) resultKey = 'CAVE';
+      else if (top2.dim === 'H2' && top2.val > 2) resultKey = 'CHILL';
+      else resultKey = 'SLOB';
+    } else if (top1.dim === 'I' && top1.val > 3) {
+      if (top2.dim === 'H2' && top2.val > 2) resultKey = 'DJ';
+      else if (top2.dim === 'S' && top2.val > 2) resultKey = 'CAVE';
+      else resultKey = 'MONK';
+    } else if (top1.dim === 'H2' && top1.val > 3) {
+      if (top2.dim === 'I' && top2.val > 2) resultKey = 'NEST';
+      else if (top2.dim === 'H' && top2.val > 2) resultKey = 'SHOP';
+      else resultKey = 'SPA';
+    } else if (top1.dim === 'H' && top1.val > 3) {
+      if (top2.dim === 'H2' && top2.val > 2) resultKey = 'SHOP';
+      else resultKey = 'HOARD';
+    } else {
+      // Medium values - find best match
+      if (scores.S > scores.I && scores.S > scores.H2) resultKey = 'CHILL';
+      else if (scores.I > scores.S && scores.I > scores.H2) resultKey = 'MONK';
+      else if (scores.H2 > scores.S && scores.H2 > scores.I) resultKey = 'SPA';
+      else resultKey = 'FLIP';
+    }
+  }
+
+  const result = resultTypes[resultKey] || resultTypes['CHILL'];
+  showScreen('screen-result');
+  renderResult(result);
+  launchConfetti();
+}
+
+function renderResult(r) {
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = r.code;
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { S: '邋遢值', H: '囤积力', H2: '享乐度', I: '封闭值' };
+  const dimColors = {
+    S: '#4A8B6F', H: '#6BA68A', H2: '#8FC4A8', I: '#3D7A5F'
+  };
+
+  document.getElementById('r-dims').innerHTML = Object.entries(r.dims).map(([dim, val]) => `
+    <div class="dim-row">
+      <span class="dim-label">${dimLabels[dim]}</span>
+      <div class="dim-track">
+        <div class="dim-fill" style="background: ${dimColors[dim]}" data-w="${val}%"></div>
+      </div>
+      <span class="dim-val">${val}</span>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.dim-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('r-tags').innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  document.getElementById('r-compat').innerHTML = `
+    <div class="compat-card">
+      <div class="compat-label">最佳室友</div>
+      <div class="compat-emoji">${r.bestMatch.icon}</div>
+      <div class="compat-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="compat-card">
+      <div class="compat-label">绝不同住</div>
+      <div class="compat-emoji">${r.worstMatch.icon}</div>
+      <div class="compat-name">${r.worstMatch.name}</div>
+    </div>
+  `;
+}
+
+function launchConfetti() {
+  const colors = ['#8FC4A8', '#BDD8CB', '#6BA68A', '#4A8B6F', '#DDE8E2'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '关起门来 — 居家真面目鉴定',
+      text: `我的居家真面目是：${document.getElementById('r-word').textContent} ${document.getElementById('r-name').textContent}！来测测你在家是什么物种 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n关起门来 — 门一关你就不是你了，来测测你的居家真面目';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.ceil(target / 25);
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  });
+  document.querySelectorAll('.meta-num').forEach(el => {
+    el.dataset.target = el.textContent;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

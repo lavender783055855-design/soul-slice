@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>干饭搭子鉴定 — 你吃饭配什么</title>
+<meta name="description" content="干饭搭子鉴定 — 鉴定你的精神食粮品味，你是什么类型的电子榨菜爱好者？">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FFF8F0;
+    --bg-card: #FFFFFF;
+    --bg-warm: #FFE8D0;
+    --bg-tag: #FFD9B5;
+    --accent: #D4722A;
+    --accent-light: #E8924A;
+    --accent-warm: #F0A86A;
+    --accent-soft: #F5C89A;
+    --text-primary: #3A2A1A;
+    --text-secondary: #6A5A4A;
+    --text-tertiary: #9A8A7A;
+    --text-light: #B8A898;
+    --border: #F0E0D0;
+    --border-light: #F8F0E8;
+    --shadow-sm: 0 1px 3px rgba(80,40,0,0.04);
+    --shadow-md: 0 4px 20px rgba(80,40,0,0.06);
+    --shadow-lg: 0 8px 40px rgba(80,40,0,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F5C89A' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 16px;
+    transition: all 0.2s ease;
+  }
+  .back-btn:hover { box-shadow: var(--shadow-md); }
+
+  /* ===== Landing ===== */
+  .landing-label {
+    display: inline-flex;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .landing-logo-sub {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 8px;
+    margin-bottom: 32px;
+  }
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 32px;
+  }
+  .landing-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+  }
+  .landing-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    text-align: center;
+    padding: 16px 24px;
+    background: var(--bg-warm);
+    border-radius: 12px;
+    margin-bottom: 36px;
+    line-height: 1.8;
+  }
+  .landing-meta {
+    display: flex;
+    gap: 36px;
+    margin-bottom: 36px;
+  }
+  .meta-item { text-align: center; }
+  .meta-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .meta-label {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .btn-start {
+    width: 100%;
+    max-width: 280px;
+    padding: 16px 32px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+  }
+  .btn-start:hover { background: var(--accent-light); transform: translateY(-1px); }
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== Question ===== */
+  .progress-wrap { width: 100%; margin-bottom: 36px; }
+  .progress-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .progress-idx { font-family: var(--serif); font-size: 13px; color: var(--text-secondary); letter-spacing: 2px; }
+  .progress-pct { font-size: 11px; color: var(--text-light); }
+  .progress-track { width: 100%; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+
+  .q-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-md);
+    animation: cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .q-emoji { font-size: 40px; margin-bottom: 20px; }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-opt {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 1.6;
+  }
+  .q-opt:hover { border-color: var(--accent-soft); background: var(--bg-warm); }
+  .q-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .q-opt-idx {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--bg-warm);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .q-opt.selected .q-opt-idx { background: rgba(255,255,255,0.2); color: #fff; }
+
+  /* ===== Loading ===== */
+  .load-screen { text-align: center; }
+  .load-indicator { display: flex; gap: 8px; justify-content: center; margin-bottom: 32px; }
+  .load-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    animation: loadPulse 1.4s ease-in-out infinite;
+  }
+  .load-dot:nth-child(2) { animation-delay: 0.2s; }
+  .load-dot:nth-child(3) { animation-delay: 0.4s; }
+  .load-dot:nth-child(4) { animation-delay: 0.6s; }
+  @keyframes loadPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  .load-title { font-family: var(--serif); font-size: 18px; color: var(--text-primary); margin-bottom: 8px; letter-spacing: 1px; }
+  .load-sub { font-size: 13px; color: var(--text-tertiary); margin-bottom: 28px; }
+  .load-steps { text-align: left; display: inline-block; }
+  .load-step {
+    font-size: 12px; color: var(--text-secondary);
+    padding: 4px 0; animation: fadeIn 0.4s ease;
+    letter-spacing: 0.5px;
+  }
+  .load-step .icon { color: var(--accent); margin-right: 6px; }
+
+  /* ===== Result ===== */
+  .r-label {
+    font-size: 11px; color: var(--text-light);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .r-icon { font-size: 56px; margin-bottom: 16px; }
+  .r-code {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--text-tertiary);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 12px;
+    margin-bottom: 8px;
+    text-indent: 12px;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .r-divider { width: 32px; height: 1px; background: var(--border); margin: 0 auto 24px; }
+  .r-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 2;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .r-dims { width: 100%; margin-bottom: 24px; }
+  .dim-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .dim-label { font-size: 11px; color: var(--text-tertiary); width: 50px; text-align: right; letter-spacing: 0.5px; }
+  .dim-track { flex: 1; height: 4px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+  .dim-fill { height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(0.22, 1, 0.36, 1); width: 0; }
+  .dim-val { font-family: var(--serif); font-size: 12px; color: var(--text-secondary); width: 24px; }
+  .r-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 24px; }
+  .r-tag {
+    padding: 4px 12px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .r-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    line-height: 1.8;
+    padding: 16px 20px;
+    background: var(--bg);
+    border-left: 2px solid var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .r-compat {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .compat-card {
+    flex: 1;
+    padding: 16px 12px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .compat-label { font-size: 10px; color: var(--text-light); letter-spacing: 1px; margin-bottom: 8px; }
+  .compat-emoji { font-size: 28px; margin-bottom: 4px; }
+  .compat-name { font-size: 12px; color: var(--text-secondary); }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 40px;
+  }
+  .act-btn {
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+  .act-btn.primary { background: var(--accent); color: #fff; }
+  .act-btn.primary:hover { background: var(--accent-light); }
+  .act-btn.secondary { background: var(--bg-warm); color: var(--text-secondary); }
+  .act-btn.secondary:hover { background: var(--bg-tag); }
+
+  .toast {
+    position: fixed;
+    bottom: -60px;
+    left: 50%; transform: translateX(-50%);
+    padding: 12px 28px;
+    background: var(--text-primary);
+    color: var(--bg);
+    border-radius: 100px;
+    font-size: 13px;
+    z-index: 999;
+    transition: bottom 0.3s ease;
+  }
+  .toast.show { bottom: 40px; }
+
+  .confetti-piece {
+    position: fixed;
+    top: -10px;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.7;
+    animation: confFall linear forwards;
+  }
+  @keyframes confFall {
+    0% { transform: translateY(0) rotate(0); opacity: 0.7; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 36px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 28px; }
+    .r-word { font-size: 40px; letter-spacing: 8px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<a class="back-btn" href="index.html" title="返回首页">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 第六弹</div>
+    <div class="landing-logo">干饭搭子鉴定</div>
+    <div class="landing-logo-sub">电子榨菜品味测试</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      吃饭不看点什么 · 等于没吃<br>
+      鉴定你的精神食粮品味
+    </div>
+    <div class="landing-tagline">"干饭一分钟，选片两小时"</div>
+    <div class="landing-meta">
+      <div class="meta-item">
+        <div class="meta-num">10</div>
+        <div class="meta-label">灵魂拷问</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">12</div>
+        <div class="meta-label">榨菜物种</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">4</div>
+        <div class="meta-label">核心维度</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startTest()">开始鉴定</button>
+    <div class="landing-note">本测试纯属娱乐 · 但你的屏幕使用时间不会撒谎</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen q-screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-idx" id="progress-idx">01 / 10</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-emoji" id="q-emoji"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-indicator">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+    <div class="load-title">正在分析你的精神食粮谱</div>
+    <div class="load-sub">扫描中，请继续吃饭</div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的干饭搭子鉴定结果</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-compat" id="r-compat"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  DSQI — Digital Snack Quality Index
+  
+  四维框架：
+  D — 下饭刚需 (Dependency)：吃饭必须配内容看的依赖程度
+  S — 摄入速度 (Speed)：刷内容的速度和强度
+  Q — 口味深度 (Quality)：内容品味是高雅还是接地气
+  I — 沉浸指数 (Immersion)：被内容吸进去出不来的程度
+*/
+
+const questions = [
+  {
+    emoji: "🍜",
+    text: "吃饭的时候手机没电了，你会？",
+    options: [
+      { text: "这饭没法吃了，等充到5%再开始", scores: { D: 3, I: 1 } },
+      { text: "看看周围有没有电视，实在不行看调料包上的字", scores: { D: 2, S: 1 } },
+      { text: "难得清净，安静地品尝一下食物的味道", scores: { D: -3, Q: 1 } },
+      { text: "打开之前缓存的视频/小说，未雨绸缪的人不会慌", scores: { D: 1, I: 2 } }
+    ]
+  },
+  {
+    emoji: "📱",
+    text: "你吃饭最常配什么看？",
+    options: [
+      { text: "短视频——15秒一个，吃一顿饭能刷200条", scores: { S: 3, D: 1 } },
+      { text: "综艺/电视剧——有剧情的才下饭", scores: { I: 3, Q: 1 } },
+      { text: "纪录片/播客/知识类——吃饭也要提升自己", scores: { Q: 3, I: 1 } },
+      { text: "直播/弹幕——要有人陪的感觉", scores: { D: 2, S: 1, I: 1 } }
+    ]
+  },
+  {
+    emoji: "⏰",
+    text: "你有没有因为选不出看什么而耽误吃饭？",
+    options: [
+      { text: "经常，选择内容的时间比吃饭还长", scores: { D: 3, Q: 2 } },
+      { text: "偶尔，一般打开平台首页推什么看什么", scores: { S: 2, D: 1 } },
+      { text: "不会，我有固定的「下饭清单」，吃什么配什么", scores: { I: 2, Q: 1 } },
+      { text: "从来不选，吃饭就是吃饭", scores: { D: -3, S: -1 } }
+    ]
+  },
+  {
+    emoji: "🌀",
+    text: "你有没有因为视频/剧太好看而忘记吃饭？",
+    options: [
+      { text: "太常见了，碗里的面都坨了还在看", scores: { I: 3, D: 1 } },
+      { text: "有过，但一般是饭吃完了还在看", scores: { I: 2, S: 1 } },
+      { text: "不会，我很擅长一心二用", scores: { S: 2, I: -1 } },
+      { text: "饿了就吃，不需要配内容", scores: { D: -2, I: -2 } }
+    ]
+  },
+  {
+    emoji: "🎞️",
+    text: "你看短视频的速度是？",
+    options: [
+      { text: "3秒内没抓住我就划走，手速比吃饭速度快", scores: { S: 3, I: -1 } },
+      { text: "一般会看完，除非真的很无聊", scores: { S: 1, I: 1 } },
+      { text: "我不太看短视频，更喜欢长内容", scores: { S: -2, Q: 2, I: 2 } },
+      { text: "看到好的会反复看三遍然后收藏", scores: { I: 2, Q: 1 } }
+    ]
+  },
+  {
+    emoji: "🧠",
+    text: "你同时打开过最多几个内容窗口？",
+    options: [
+      { text: "一个就够了，我是专注型选手", scores: { I: 2, S: -2 } },
+      { text: "两三个吧，一个看完马上切另一个", scores: { S: 2, D: 1 } },
+      { text: "多到记不清——手机放视频、iPad放剧、电脑放直播", scores: { S: 3, D: 3, I: 1 } },
+      { text: "我更喜欢音频类的，可以一边做别的一边听", scores: { Q: 2, S: 1 } }
+    ]
+  },
+  {
+    emoji: "🎬",
+    text: "你的收藏夹/稍后再看列表有多少没看的？",
+    options: [
+      { text: "几百个吧，收藏等于看过了（心理上）", scores: { S: 3, I: -1, D: 1 } },
+      { text: "定期清理，只留真正想二刷的", scores: { Q: 3, I: 1 } },
+      { text: "我不用收藏，推到什么看什么", scores: { S: 2, D: 1 } },
+      { text: "我会专门安排时间把收藏的全部看完", scores: { I: 3, Q: 2 } }
+    ]
+  },
+  {
+    emoji: "🍿",
+    text: "深夜了你还在刷手机，最可能在看什么？",
+    options: [
+      { text: "不知道怎么就从猫视频刷到了宇宙纪录片", scores: { S: 2, I: 2 } },
+      { text: "追一部新剧，说好看一集结果看了六集", scores: { I: 3, D: 1 } },
+      { text: "emo了在看心理学/哲学/人生感悟类内容", scores: { Q: 3, I: 1 } },
+      { text: "无脑刷沙雕视频，笑着笑着就困了", scores: { S: 3, D: 2 } }
+    ]
+  },
+  {
+    emoji: "📊",
+    text: "你的屏幕使用时间通常是？",
+    options: [
+      { text: "不敢看，上次看到数字差点晕过去", scores: { D: 3, S: 3, I: 2 } },
+      { text: "每天5-7小时，算中等吧（自我安慰）", scores: { D: 2, S: 1 } },
+      { text: "每天3-4小时，我还是比较克制的", scores: { D: 1, S: -1 } },
+      { text: "低于平均，我更喜欢线下活动", scores: { D: -2, S: -2 } }
+    ]
+  },
+  {
+    emoji: "🏷️",
+    text: "最后一题。如果「电子榨菜」消失了，你觉得影响最大的是？",
+    options: [
+      { text: "吃饭——没有东西看我真的吃不下去", scores: { D: 3, I: 1 } },
+      { text: "通勤——地铁上不知道看什么会焦虑", scores: { S: 2, D: 2 } },
+      { text: "睡前——没有东西刷我根本睡不着", scores: { I: 3, D: 2 } },
+      { text: "不影响，我有很多其他爱好", scores: { D: -3, I: -2 } }
+    ]
+  }
+];
+
+// ===== 12 DSQI TYPES =====
+const resultTypes = {
+  "mega_snacker": {
+    icon: "🌪️", code: "DSQI", name: "吃饭不看等于没吃星人",
+    word: "内容黑洞",
+    label: "榨菜界天花板", rare: "TOP 0.5%",
+    desc: "BINGE——停不下来的那种。你就是传说中的「电子榨菜黑洞」，四维全部拉满。吃饭必须配视频、通勤必须配播客、睡前必须配短视频、上厕所必须配小红书。你的手机屏幕使用时间是国家机密级别的数字。内容对你来说不是调味品，是主食。没有电子榨菜的一天，对你来说不是省了时间，是失去了生存的意义。",
+    dims: { D: 95, S: 92, Q: 85, I: 90 },
+    tags: ["#榨菜黑洞", "#内容成瘾", "#屏幕时间爆表", "#吃饭必配"],
+    quote: "「如果有一天互联网断了，我不是不能活——我只是不想活得这么无聊。」",
+    bestMatch: { icon: "🎭", name: "深夜追剧怪" },
+    worstMatch: { icon: "🌱", name: "数字断食者" }
+  },
+  "speed_scroller": {
+    icon: "⚡", code: "DSqi", name: "三秒判官",
+    word: "拇指裁判",
+    label: "3秒定生死", rare: "TOP 1.2%",
+    desc: "SWIPE——你的拇指比你的大脑更快做出判断。3秒钟，一个视频要么抓住你，要么被你划走。你的信息摄入速度是普通人的三倍，但留存率可能只有3%。你不是在看内容，你是在用拇指「筛选」内容。你的短视频推荐算法已经被你训练成了一台精密的快乐投喂机。",
+    dims: { D: 80, S: 95, Q: 30, I: 35 },
+    tags: ["#极速划片", "#拇指运动员", "#3秒注意力", "#算法宠儿"],
+    quote: "「15秒的视频我都嫌长——能不能出个3秒版的？」",
+    bestMatch: { icon: "🍿", name: "杂食兼容王" },
+    worstMatch: { icon: "🎭", name: "深夜追剧怪" }
+  },
+  "drama_addict": {
+    icon: "🎭", code: "DsQI", name: "「就看一集」选手",
+    word: "一口气六集",
+    label: "深夜追剧怪", rare: "TOP 0.8%",
+    desc: "DRAMA——你的人生被剧情统治。你是那种说「就看一集」然后看了六集，看完还要去看解说、弹幕、讨论帖的人。你不是在看剧，你是在住进剧里。追剧追到凌晨三点不是因为不困，而是因为「这集结尾是个钩子我必须知道后面发生了什么」。你的情感生活可能很平淡，但你追的剧永远波澜壮阔。",
+    dims: { D: 75, S: 30, Q: 88, I: 95 },
+    tags: ["#追剧狂魔", "#一集变全季", "#弹幕考古", "#情感代偿"],
+    quote: "「我的人生可能很无聊，但我追的剧不会。」",
+    bestMatch: { icon: "📚", name: "深度内容鉴赏师" },
+    worstMatch: { icon: "⚡", name: "极速刷片机" }
+  },
+  "gourmet_viewer": {
+    icon: "📚", code: "dsQI", name: "精神米其林评审",
+    word: "收藏夹图书馆",
+    label: "不吃快餐", rare: "TOP 1.5%",
+    desc: "TASTE——你挑内容的眼光比挑餐厅还严格。你不看短视频，觉得那是精神快餐。你的下饭视频是BBC纪录片、是深度访谈、是三小时的播客。你的B站收藏夹分类清晰得像一个图书馆。你不是不爱电子榨菜，你只是坚持要吃「米其林级别」的。",
+    dims: { D: 45, S: 15, Q: 95, I: 88 },
+    tags: ["#内容品鉴师", "#纪录片爱好者", "#精神米其林", "#收藏夹图书馆"],
+    quote: "「吃饭可以将就，精神食粮不可以。」",
+    bestMatch: { icon: "🎭", name: "深夜追剧怪" },
+    worstMatch: { icon: "⚡", name: "极速刷片机" }
+  },
+  "multi_screen": {
+    icon: "🖥️", code: "DSqI", name: "赛博千手观音",
+    word: "四屏同开",
+    label: "一心四用", rare: "TOP 1.0%",
+    desc: "MULTI——一块屏幕怎么够？你是那种手机放着短视频、iPad放着电视剧、电脑开着直播、耳机里还放着播客的人。你的大脑已经进化成了多线程处理器，同时处理四条信息流是基本操作。你不是注意力不集中，你是注意力太分散——每一条都给了一点点。",
+    dims: { D: 85, S: 90, Q: 45, I: 80 },
+    tags: ["#多屏怪物", "#注意力分散", "#信息多线程", "#什么都在看"],
+    quote: "「我左手刷短视频、右手回消息、眼睛看电视、耳朵听播客——你说我在干什么？答：吃饭。」",
+    bestMatch: { icon: "🌪️", name: "终极精神食粮黑洞" },
+    worstMatch: { icon: "🌱", name: "数字断食者" }
+  },
+  "comfort_looper": {
+    icon: "🔁", code: "DsQi", name: "第17遍还是好看",
+    word: "无限循环",
+    label: "老片成瘾", rare: "TOP 2.5%",
+    desc: "LOOP——无限循环模式。你有一部从高中就开始看的下饭剧，已经看了第17遍了，但你依然觉得每次看都有新发现。你不需要新内容，你只需要那种熟悉的安全感。新剧让你焦虑，旧剧让你放松。你的推荐算法已经放弃了——反正推什么你都要切回那部老剧。",
+    dims: { D: 70, S: 10, Q: 65, I: 55 },
+    tags: ["#无限循环", "#舒适区永住权", "#老友记第17遍", "#算法已放弃"],
+    quote: "「别给我推新的了，我只想看第38遍武林外传。」",
+    bestMatch: { icon: "🎭", name: "深夜追剧怪" },
+    worstMatch: { icon: "⚡", name: "极速刷片机" }
+  },
+  "omnivore": {
+    icon: "🍿", code: "DSqi_m", name: "信息自助餐选手",
+    word: "来者不拒",
+    label: "什么都刷", rare: "TOP 2.0%",
+    desc: "OMNOM——om nom nom，什么都吃，什么都看。你没有固定的口味偏好，算法推什么你看什么。上一秒在看猫视频，下一秒在看历史解说，再下一秒在看美妆教程。你的信息摄入像自助餐——每样都拿一点，什么都不精但什么都略懂。你朋友找你聊天永远不会冷场，因为你什么话题都能接。",
+    dims: { D: 75, S: 80, Q: 50, I: 40 },
+    tags: ["#杂食动物", "#算法的乖孩子", "#什么都略懂", "#聊天永不冷场"],
+    quote: "「今天我学了怎么做蛋糕、黑洞的原理、以及如何在野外生存——不要问我为什么。」",
+    bestMatch: { icon: "⚡", name: "极速刷片机" },
+    worstMatch: { icon: "📚", name: "深度内容鉴赏师" }
+  },
+  "bg_noise": {
+    icon: "🔊", code: "Dsqi", name: "不能安静星人",
+    word: "声音填充物",
+    label: "安静过敏", rare: "TOP 2.2%",
+    desc: "NOISE——你不是真的在看，你只是不能忍受安静。你打开视频/直播/播客，不是因为想看什么，而是需要一个声音背景。安静的环境让你不安，有声音才能正常生活。你是直播间的常驻观众——不是因为喜欢主播，而是因为需要有人在说话。你的内容消费更像是一种白噪音疗法。",
+    dims: { D: 88, S: 50, Q: 20, I: 25 },
+    tags: ["#白噪音依赖", "#不能安静", "#直播常驻", "#声音陪伴"],
+    quote: "「我不在乎看什么，我只是不能让房间安静下来。安静让我听到了自己的想法，那更可怕。」",
+    bestMatch: { icon: "🖥️", name: "多屏并行体" },
+    worstMatch: { icon: "🌱", name: "数字断食者" }
+  },
+  "collect_master": {
+    icon: "📌", code: "dsQi", name: "收藏=看过 患者",
+    word: "信息松鼠",
+    label: "3000条待看", rare: "TOP 1.8%",
+    desc: "STASH——你的收藏夹有3000条内容，看过的不到300条。但你依然在继续收藏，因为在你的潜意识里「收藏=已经学到了」。你是一个信息松鼠——见到好内容就存，存完就心安了，好像知识已经自动传到了大脑里。你的「稍后再看」列表是一个永远不会被清空的无底洞。",
+    dims: { D: 55, S: 65, Q: 70, I: 30 },
+    tags: ["#收藏癖", "#信息松鼠", "#收藏=看过", "#稍后再看永远不看"],
+    quote: "「我的收藏夹里有改变人生的内容，但改变的前提是我得打开它。」",
+    bestMatch: { icon: "📚", name: "深度内容鉴赏师" },
+    worstMatch: { icon: "🔁", name: "舒适区循环者" }
+  },
+  "meal_only": {
+    icon: "🍽️", code: "Dqi", name: "饭桌限定选手",
+    word: "到点才看",
+    label: "仅限干饭时间", rare: "TOP 3.0%",
+    desc: "FEAST——对你来说，电子榨菜真的就只是「榨菜」——只在吃饭的时候才需要。你不会通勤刷视频、不会睡前追剧、不会上厕所看手机。你的电子榨菜消费严格限定在「一日三餐」的时间窗口内。这种自律让你成为了朋友圈里的传说——大家都知道你存在，但没人理解你是怎么做到的。",
+    dims: { D: 60, S: 40, Q: 55, I: 35 },
+    tags: ["#下饭原教旨", "#只在饭桌上", "#自律传说", "#定点消费"],
+    quote: "「吃饭配视频是仪式，但仪式结束就是结束。我做得到。你也做得到（大概）。」",
+    bestMatch: { icon: "🌱", name: "数字断食者" },
+    worstMatch: { icon: "🌪️", name: "终极精神食粮黑洞" }
+  },
+  "algorithm_slave": {
+    icon: "🤖", code: "DSi", name: "被算法养熟的鱼",
+    word: "推啥看啥",
+    label: "算法的形状", rare: "TOP 1.5%",
+    desc: "FEED——你被喂养着。你已经完全放弃了主动选择内容的能力，打开APP就看推荐的第一条，划走再看第二条。算法比你自己更了解你。你不是在选择看什么，你是在被选择。你的信息茧房已经造好了，而且还挺舒服的——至少推荐的内容都是你喜欢的。",
+    dims: { D: 80, S: 85, Q: 30, I: 55 },
+    tags: ["#算法奴隶", "#信息茧房居民", "#推啥看啥", "#被驯服的用户"],
+    quote: "「我不选择内容，内容选择我。挺好的，省得自己想。」",
+    bestMatch: { icon: "🍿", name: "杂食兼容王" },
+    worstMatch: { icon: "📚", name: "深度内容鉴赏师" }
+  },
+  "digital_detox": {
+    icon: "🌱", code: "dsqi", name: "数字断食修行者",
+    word: "戒断成功",
+    label: "精神有机体", rare: "TOP 1.0%",
+    desc: "CLEAN——你是DSQI体系中的异类，四维全低。不是你没有手机，而是你真的不怎么依赖电子榨菜。你吃饭的时候在品味食物，通勤的时候在看窗外，睡前在看纸质书。你的朋友们觉得你活在另一个次元——一个没有短视频、没有推荐算法、没有信息焦虑的次元。大家又羡慕又不理解。",
+    dims: { D: 10, S: 12, Q: 15, I: 10 },
+    tags: ["#数字断食", "#精神有机体", "#不看手机吃饭", "#另一个次元"],
+    quote: "「你们说的算法推荐、屏幕使用时间我都听过，但我真的不太需要——这是不是也是一种超能力？」",
+    bestMatch: { icon: "🍽️", name: "下饭原教旨主义者" },
+    worstMatch: { icon: "🌪️", name: "终极精神食粮黑洞" }
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+let scores = { D: 0, S: 0, Q: 0, I: 0 };
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { D: 0, S: 0, Q: 0, I: 0 };
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('q-options').innerHTML = q.options.map((opt, i) =>
+    `<button class="q-opt" onclick="selectOption(${i})">
+      ${opt.text}
+      <span class="q-opt-idx">${labels[i]}</span>
+    </button>`
+  ).join('');
+
+  const pct = Math.round((currentQ / questions.length) * 100);
+  const num = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('progress-idx').textContent = `${num} / ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  for (const [dim, val] of Object.entries(q.options[idx].scores)) {
+    scores[dim] = (scores[dim] || 0) + val;
+  }
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add('selected');
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+function showLoading() {
+  showScreen('screen-loading');
+  const steps = [
+    { text: "分析下饭依赖度", delay: 400 },
+    { text: "计算拇指划片速度", delay: 900 },
+    { text: "鉴定内容品味层级", delay: 1400 },
+    { text: "测量沉浸深渊深度", delay: 1900 },
+    { text: "合成榨菜人格图谱", delay: 2400 },
+  ];
+  const container = document.getElementById('load-steps');
+  container.innerHTML = '';
+  steps.forEach(step => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'load-step';
+      div.innerHTML = `<span class="icon">◆</span> ${step.text}`;
+      container.appendChild(div);
+    }, step.delay);
+  });
+  setTimeout(calcResult, 3200);
+}
+
+function calcResult() {
+  const D = scores.D;
+  const S = scores.S;
+  const Q = scores.Q;
+  const I = scores.I;
+  const total = D + S + Q + I;
+
+  const dims = [
+    { dim: 'D', val: D },
+    { dim: 'S', val: S },
+    { dim: 'Q', val: Q },
+    { dim: 'I', val: I }
+  ].sort((a, b) => b.val - a.val);
+
+  let resultKey;
+
+  if (D >= 5 && S >= 5 && Q >= 4 && I >= 5) {
+    resultKey = 'mega_snacker';
+  } else if (total <= 0) {
+    resultKey = 'digital_detox';
+  } else {
+    const top = dims[0];
+    const second = dims[1];
+
+    if (top.dim === 'D' && top.val >= 4) {
+      if (S >= 3) resultKey = 'multi_screen';
+      else if (I >= 2) resultKey = 'bg_noise';
+      else resultKey = 'meal_only';
+    } else if (top.dim === 'S' && top.val >= 4) {
+      if (D >= 3) resultKey = 'algorithm_slave';
+      else resultKey = 'speed_scroller';
+    } else if (top.dim === 'Q' && top.val >= 4) {
+      if (I >= 3) resultKey = 'gourmet_viewer';
+      else resultKey = 'collect_master';
+    } else if (top.dim === 'I' && top.val >= 4) {
+      if (Q >= 3) resultKey = 'drama_addict';
+      else if (D >= 2) resultKey = 'comfort_looper';
+      else resultKey = 'drama_addict';
+    } else if (D >= 2 && S >= 2) {
+      resultKey = 'omnivore';
+    } else if (Q >= 2 && I >= 2) {
+      resultKey = 'comfort_looper';
+    } else if (D >= 2) {
+      resultKey = 'meal_only';
+    } else if (S >= 2) {
+      resultKey = 'omnivore';
+    } else {
+      resultKey = 'meal_only';
+    }
+  }
+
+  const result = resultTypes[resultKey] || resultTypes['omnivore'];
+  showScreen('screen-result');
+  renderResult(result);
+  launchConfetti();
+}
+
+function renderResult(r) {
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = r.code;
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { D: '下饭刚需', S: '摄入速度', Q: '口味深度', I: '沉浸指数' };
+  const dimColors = {
+    D: '#D4722A', S: '#E8924A', Q: '#F0A86A', I: '#C05A1A'
+  };
+
+  document.getElementById('r-dims').innerHTML = Object.entries(r.dims).map(([dim, val]) => `
+    <div class="dim-row">
+      <span class="dim-label">${dimLabels[dim]}</span>
+      <div class="dim-track">
+        <div class="dim-fill" style="background: ${dimColors[dim]}" data-w="${val}%"></div>
+      </div>
+      <span class="dim-val">${val}</span>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.dim-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('r-tags').innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  document.getElementById('r-compat').innerHTML = `
+    <div class="compat-card">
+      <div class="compat-label">最佳搭子</div>
+      <div class="compat-emoji">${r.bestMatch.icon}</div>
+      <div class="compat-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="compat-card">
+      <div class="compat-label">天生对手</div>
+      <div class="compat-emoji">${r.worstMatch.icon}</div>
+      <div class="compat-name">${r.worstMatch.name}</div>
+    </div>
+  `;
+}
+
+function launchConfetti() {
+  const colors = ['#F5C89A', '#FFE8D0', '#E8924A', '#D4722A', '#F0E0D0'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '干饭搭子鉴定 — 电子榨菜品味测试',
+      text: `我的榨菜物种是：${document.getElementById('r-word').textContent} ${document.getElementById('r-name').textContent}！来测测你的精神食粮品味 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n干饭搭子鉴定 — 干饭一分钟选片两小时，你是什么榨菜物种？';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.ceil(target / 25);
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  });
+  document.querySelectorAll('.meta-num').forEach(el => {
+    el.dataset.target = el.textContent;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

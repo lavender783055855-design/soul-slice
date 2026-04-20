@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>万物鉴定 — 你的灵魂是什么不存在的东西</title>
+<meta name="description" content="万物鉴定 — 如果把你的灵魂拿去典当，当铺老板会把你归类到哪个货架？12道荒诞拷问，鉴定你在平行宇宙的商品形态。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F4F0F7;
+    --bg-card: #FFFFFF;
+    --bg-warm: #EDE6F5;
+    --bg-tag: #E8DFF2;
+    --accent: #7B5EA7;
+    --accent-light: #9B7DC5;
+    --accent-warm: #B9A0D6;
+    --accent-soft: #D4C4E8;
+    --text-primary: #2C2C2C;
+    --text-secondary: #5C5270;
+    --text-tertiary: #8A7FA0;
+    --text-light: #ADA3BE;
+    --border: #E0D8EA;
+    --border-light: #EAE4F0;
+    --shadow-sm: 0 1px 3px rgba(80,50,120,0.04);
+    --shadow-md: 0 4px 20px rgba(80,50,120,0.06);
+    --shadow-lg: 0 8px 40px rgba(80,50,120,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4C4E8' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ===== LANDING ===== */
+  .landing-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .landing-logo-sub {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 8px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .landing-desc {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .landing-tagline {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 56px;
+    font-style: italic;
+  }
+
+  .landing-meta {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+  .meta-item { text-align: center; }
+  .meta-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .meta-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .btn-start {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px 32px;
+    background: #5C3D8F;
+    border: none;
+    border-radius: 100px;
+    color: #F4F0F7;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-start:active { transform: translateY(0); }
+
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== QUESTION ===== */
+  .q-screen {
+    justify-content: flex-start;
+    padding-top: 48px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .progress-idx {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+  }
+  .progress-pct {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .progress-track {
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .q-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-sm);
+    animation: cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-emoji { font-size: 36px; margin-bottom: 20px; }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-opt {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .q-opt:hover {
+    background: var(--bg-warm);
+    border-color: var(--accent-soft);
+    color: var(--text-primary);
+    transform: translateX(4px);
+  }
+  .q-opt:active { transform: translateX(2px); }
+  .q-opt.selected {
+    background: var(--bg-warm);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .q-opt-idx {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .q-opt:hover .q-opt-idx { opacity: 1; }
+
+  /* ===== LOADING ===== */
+  .load-screen { text-align: center; }
+
+  .load-indicator {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .load-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+  .load-dot:nth-child(1) { top: 0; left: 20px; animation-delay: 0s; }
+  .load-dot:nth-child(2) { top: 20px; right: 0; animation-delay: 0.2s; }
+  .load-dot:nth-child(3) { bottom: 0; left: 20px; animation-delay: 0.4s; }
+  .load-dot:nth-child(4) { top: 20px; left: 0; animation-delay: 0.6s; }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; background: var(--accent-soft); }
+    50% { transform: scale(1.5); opacity: 1; background: var(--accent); }
+  }
+
+  .load-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .load-sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+  .load-steps {
+    text-align: left;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .load-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    opacity: 0;
+    animation: stepIn 0.4s ease forwards;
+  }
+  .load-step .icon {
+    color: var(--accent);
+    font-size: 11px;
+  }
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESULT ===== */
+  .r-screen {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .r-label {
+    display: inline-flex;
+    padding: 5px 14px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    animation: resultIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  @keyframes resultIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .r-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    animation: gentleBob 3s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .r-code {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--accent);
+    margin: 8px 0 4px;
+    opacity: 0.85;
+    text-indent: 6px;
+    line-height: 1.3;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .r-divider {
+    width: 32px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 24px;
+  }
+  .r-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: left;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+  }
+
+  .r-dims { width: 100%; margin-bottom: 28px; }
+  .dim-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dim-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    width: 56px;
+    text-align: right;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+  .dim-track {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tag);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .dim-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0;
+  }
+  .dim-val {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    width: 28px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .r-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .r-tag {
+    padding: 5px 14px;
+    background: var(--bg-tag);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-tertiary);
+    padding: 20px 24px;
+    border-left: 2px solid var(--accent-soft);
+    margin-bottom: 28px;
+    text-align: left;
+    line-height: 1.9;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .r-compat {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+  }
+  .compat-card {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .compat-label {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .compat-emoji { font-size: 28px; margin-bottom: 6px; }
+  .compat-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .act-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+  .act-btn.primary {
+    background: #5C3D8F;
+    color: #F4F0F7;
+  }
+  .act-btn.secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .act-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .act-btn:active { transform: translateY(0); }
+
+  .toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text-primary);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--bg);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .confetti-piece {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+    opacity: 0.6;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 42px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 11px; }
+    .r-word { font-size: 28px; letter-spacing: 4px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<a class="back-btn" href="index.html" title="返回首页">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 哲学特别篇</div>
+    <div class="landing-logo">万物鉴定</div>
+    <div class="landing-logo-sub">灵魂商品形态学</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      如果你的灵魂被拿去典当<br>
+      当铺老板会把你<br>
+      摆在哪个货架上？
+    </div>
+    <div class="landing-tagline">"28度意大利面的粘稠度刚好能粘住一个迷茫的灵魂"</div>
+    <div class="landing-meta">
+      <div class="meta-item">
+        <div class="meta-num">12</div>
+        <div class="meta-label">荒诞拷问</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">12</div>
+        <div class="meta-label">灵魂形态</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">4</div>
+        <div class="meta-label">存在维度</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startTest()">开始鉴定 →</button>
+    <div class="landing-note">本测试无科学依据 · 但比科学更接近真相 · 可能改变你的世界观</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen q-screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-idx" id="progress-idx">01 / 12</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-emoji" id="q-emoji"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-indicator">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+    <div class="load-title">正在将你的灵魂送去典当行估价</div>
+    <div class="load-sub">老板正在用放大镜看你的成色……</div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的灵魂商品形态</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-compat" id="r-compat"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新鉴定</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  万物鉴定 — 灵魂商品形态学
+  
+  四维框架：
+  W — Weird 荒诞值：你的思维有多不着边际
+  T — Tangible 实体感：你活得有多「脚踏实地」vs「飘在空中」
+  F — Fluid 流动性：你的状态有多易变/多面
+  I — Inert 惰性值：你有多抗拒改变/运动
+*/
+
+const questions = [
+  {
+    emoji: "🍝",
+    text: "如果28度的意大利面获得了意识，它做的第一件事会是什么？",
+    options: [
+      { text: "试图回到锅里——它觉得那里更有归属感", scores: { I: 3, T: 1 } },
+      { text: "开始思考「我为什么是面条而不是披萨」——然后陷入存在危机", scores: { W: 3, F: 1 } },
+      { text: "立刻黏住最近的叉子——对它来说这就是找到了人生的另一半", scores: { T: 3, W: 1 } },
+      { text: "它会流泪。但因为是面条，泪水只是让自己变得更黏了", scores: { F: 3, W: 2 } }
+    ]
+  },
+  {
+    emoji: "🧱",
+    text: "一块混凝土和一只猫，谁更理解孤独？",
+    options: [
+      { text: "混凝土。它一辈子都在承重，却从没人问过它累不累", scores: { I: 3, T: 2 } },
+      { text: "猫。它选择孤独是因为它试过了不孤独——然后发现还是孤独比较好", scores: { W: 2, F: 2 } },
+      { text: "都不理解。孤独是人类发明的概念，用来解释「为什么周五晚上不想出门」", scores: { W: 3, I: 1 } },
+      { text: "混凝土不孤独，因为里面有无数颗砂子互相依偎。比大部分人的社交圈都热闹", scores: { T: 2, F: 1, W: 1 } }
+    ]
+  },
+  {
+    emoji: "🧶",
+    text: "你的人生如果是一团毛线，现在是什么状态？",
+    options: [
+      { text: "已经打了47个死结，每次想解开都会多出3个新结", scores: { F: 3, W: 1 } },
+      { text: "还没拆封。包装很好看，但一直没有开始编织任何东西", scores: { I: 3, T: 1 } },
+      { text: "正在被一只看不见的猫玩弄——滚来滚去但方向感出奇地好", scores: { W: 3, F: 2 } },
+      { text: "已经织好了一半围巾，虽然不知道给谁戴——但织的过程挺治愈", scores: { T: 3, I: 1 } }
+    ]
+  },
+  {
+    emoji: "☁️",
+    text: "如果你必须变成一种天气现象，你会变成？",
+    options: [
+      { text: "雾。在场但看不清，让所有人放慢脚步，也不知道该往哪走", scores: { W: 2, F: 2, I: 1 } },
+      { text: "雷阵雨。突然来，猛烈下，结束后天空格外清澈——情绪来得快去得也快", scores: { F: 3, T: 1 } },
+      { text: "那种从窗户照进来的午后阳光——不强烈，但暖得恰好让人打瞌睡", scores: { I: 3, T: 2 } },
+      { text: "冰雹。很硬核，很突然，砸完了大家都在讨论这到底是怎么回事", scores: { W: 3, T: 2 } }
+    ]
+  },
+  {
+    emoji: "🪑",
+    text: "椅子有四条腿。桌子也有四条腿。为什么它们的人生如此不同？",
+    options: [
+      { text: "因为一个选择了承托别人的屁股，另一个选择了承托别人的梦想", scores: { W: 3, T: 1 } },
+      { text: "其实没什么不同。都是被制造出来的。区别只在于你坐上去的姿势", scores: { I: 2, T: 2 } },
+      { text: "椅子比较自由——它可以移动。桌子被困在角落里，像极了我的人生", scores: { I: 3, F: 1 } },
+      { text: "这个问题让我开始思考：我是椅子还是桌子？不对，我可能是那条掉了的腿", scores: { W: 2, F: 3 } }
+    ]
+  },
+  {
+    emoji: "🪨",
+    text: "路边有一块石头。它已经在那里3000年了。你怎么看？",
+    options: [
+      { text: "佩服。3000年不换工作不搬家不焦虑，这种定力我做梦都想有", scores: { I: 3, T: 1 } },
+      { text: "它可能是在等什么人。3000年的暗恋，最极致的长情", scores: { W: 3, F: 1 } },
+      { text: "其实它每天都在变化——风化、苔藓、温差裂缝。我们只是看不到", scores: { F: 3, T: 2 } },
+      { text: "我想做那块石头旁边的草。虽然命短，但至少在有限的时间里摇曳过", scores: { F: 2, W: 2, T: 1 } }
+    ]
+  },
+  {
+    emoji: "🛒",
+    text: "超市打烊了。货架上的商品开始了自己的夜生活。你觉得谁会是舞池中心？",
+    options: [
+      { text: "过期酸奶。它已经没什么可以失去的了，所以跳得最疯", scores: { W: 3, F: 2 } },
+      { text: "矿泉水。看着平淡，但全场都离不开它——它是真正的社交基建", scores: { T: 3, I: 1 } },
+      { text: "保鲜膜。它能缠住任何人，而且粘上了就别想甩掉", scores: { F: 3, T: 1 } },
+      { text: "冰箱。它哪儿都不去，但所有人最后都会回到它身边", scores: { I: 3, W: 1 } }
+    ]
+  },
+  {
+    emoji: "📎",
+    text: "一枚回形针和一个CEO，谁的人生更有意义？",
+    options: [
+      { text: "回形针。它一辈子只做一件事——把散落的东西连在一起。这比开会有意义多了", scores: { T: 3, I: 2 } },
+      { text: "都没有意义。意义是人类给自己编的睡前故事，为了晚上能睡着", scores: { W: 3, I: 1 } },
+      { text: "CEO，因为TA有能力让更多回形针找到工作", scores: { T: 2, F: 2 } },
+      { text: "取决于回形针有没有被掰成奇怪的形状——有的话说明它经历过更丰富的人生", scores: { W: 2, F: 3 } }
+    ]
+  },
+  {
+    emoji: "🌊",
+    text: "水往低处流。你呢？",
+    options: [
+      { text: "我也往低处流——但不是因为重力，是因为舒适区在低处", scores: { I: 3, F: 1 } },
+      { text: "我往随机方向流——取决于今天的心情、天气、和午饭吃了什么", scores: { F: 3, W: 1 } },
+      { text: "我不流。我是那个低处。所有人都往我这里流——虽然我也不知道为什么", scores: { T: 3, I: 1 } },
+      { text: "我往高处流。然后失败。然后回到低处。然后再尝试往高处流。无限循环", scores: { W: 2, F: 2, T: 1 } }
+    ]
+  },
+  {
+    emoji: "🔑",
+    text: "你打开了一扇门，门后面还是一扇门。再打开，还是门。你？",
+    options: [
+      { text: "继续开。万一第37扇后面是答案呢？我已经开了36扇了，不能白费", scores: { T: 3, W: 1 } },
+      { text: "在第3扇门前坐下来，开始思考：也许门本身就是目的地", scores: { W: 3, I: 2 } },
+      { text: "把门拆了当柴火。不是每个谜题都需要按规则解决", scores: { F: 3, W: 2 } },
+      { text: "关上门往回走。开门之前的世界其实还不错", scores: { I: 3, T: 1 } }
+    ]
+  },
+  {
+    emoji: "⚖️",
+    text: "天平的一边放着你所有的记忆，另一边放着一个完美的未来。哪边更重？",
+    options: [
+      { text: "记忆。就算大部分是垃圾，但那是「我的」垃圾——重量在于归属感", scores: { I: 3, T: 2 } },
+      { text: "完美的未来。但等它实现了就会变成记忆——所以天平永远在晃", scores: { F: 3, W: 2 } },
+      { text: "两边一样重。因为未来是记忆的续集，记忆是未来的剧本", scores: { W: 3, T: 1 } },
+      { text: "天平碎了。有些问题不是用来称量的，是用来感受的", scores: { W: 2, F: 2, I: 1 } }
+    ]
+  },
+  {
+    emoji: "🌀",
+    text: "最后一题。如果宇宙是一家超市，你是货架上的什么？",
+    options: [
+      { text: "角落里那瓶没有标签的东西——没人知道我是什么，包括我自己", scores: { W: 3, F: 2 } },
+      { text: "收银台旁边的口香糖——不起眼，但每个人结账时都会看我一眼", scores: { T: 3, I: 1 } },
+      { text: "购物车——我不属于任何货架，我穿梭在所有货架之间", scores: { F: 3, T: 1 } },
+      { text: "超市的背景音乐——你不会注意到我，但如果我消失了你会觉得哪里不对", scores: { I: 3, W: 2 } }
+    ]
+  }
+];
+
+// ===== 12 WTFI TYPES =====
+const resultTypes = {
+  "ALL": {
+    icon: "🌀", name: "有意识的意大利面",
+    word: "28度存在主义",
+    label: "四维全开", rare: "TOP 0.5%",
+    desc: "你就是那碗28度的意大利面本面——同时拥有荒诞的思维、脚踏实地的行动力、善变的状态、和不想动的本能。你是一个矛盾综合体，但矛盾本身就是你的超能力。你能在思考「椅子有没有灵魂」的同时把PPT做完，能在存在危机和享受生活之间无缝切换。当铺老板看了你半天，说：「这个……我没见过。你自己定价吧。」",
+    dims: { W: 90, T: 85, F: 88, I: 82 },
+    tags: ["#万物之源", "#自己就是一个货架", "#测不准原理的人类版", "#当铺镇店之宝"],
+    quote: "「如果万物皆有灵，那我就是那个所有灵魂都觉得有点奇怪的灵魂。」",
+    bestMatch: { icon: "📎", name: "哲学回形针" },
+    worstMatch: { icon: "🧊", name: "背景音乐冰块" }
+  },
+  "WEIRD": {
+    icon: "🫧", name: "过期酸奶思想家",
+    word: "荒诞鉴赏家",
+    label: "脑回路超纲", rare: "TOP 1.0%",
+    desc: "你的脑子里住着一个疯狂的导演，24小时在拍一部没人看得懂的实验电影。你看到一根香蕉会想到宇宙的弧度，看到红绿灯会思考为什么不是蓝紫灯。你是朋友圈里发言最让人困惑的人——不是因为你说得不对，而是因为你说的太对了以至于大家需要三天才能理解。过期酸奶是你的精神图腾：已经超越了保质期的限制，进入了自由发酵的境界。",
+    dims: { W: 95, T: 20, F: 60, I: 35 },
+    tags: ["#脑洞无限", "#哲学段子手", "#过期但更有味道", "#灵魂不在保质期内"],
+    quote: "「大家都在想怎么活得更好，我在想为什么活着需要有个'好'的标准。」",
+    bestMatch: { icon: "🪨", name: "三千年路边哲学石" },
+    worstMatch: { icon: "💧", name: "矿泉水社交基建" }
+  },
+  "SOLID": {
+    icon: "💧", name: "矿泉水社交基建",
+    word: "平凡即伟大",
+    label: "靠谱到离谱", rare: "TOP 1.5%",
+    desc: "你就是那瓶矿泉水——看起来最普通，但离了你谁都活不了。你不会是舞池中心，不会是话题焦点，但你是所有聚会的基础设施。朋友搬家找你、失恋找你、不知道吃什么也找你。你的可靠度高到人们已经把你当成了一种自然资源——取之不竭，用之不完。但水也是有感受的，只是没人想过去问。你的灵魂商品形态是：看似普通但不可替代。",
+    dims: { W: 15, T: 95, F: 25, I: 40 },
+    tags: ["#人形基建", "#看似普通不可替代", "#水到渠成", "#全场最清醒的液体"],
+    quote: "「大家都在争谁是主角，我在确保舞台不会塌。」",
+    bestMatch: { icon: "📎", name: "哲学回形针" },
+    worstMatch: { icon: "🫧", name: "过期酸奶思想家" }
+  },
+  "FLUID": {
+    icon: "🫠", name: "保鲜膜变形记",
+    word: "流体型灵魂",
+    label: "形态不定", rare: "TOP 1.2%",
+    desc: "你的状态随时在变——今天是固体，明天是液体，后天可能直接升华了。你像保鲜膜一样，能适应任何容器的形状，但也因此不太确定自己到底是什么形状。你在不同朋友面前是不同的人，在不同场合展现不同的面——这不是虚伪，这是你灵魂的物理特性：流动、适应、无固定形态。当铺老板说：「这个商品每次看都不一样，我不知道该怎么标价。」",
+    dims: { W: 50, T: 30, F: 95, I: 20 },
+    tags: ["#千面灵魂", "#适配万物", "#量子态人格", "#下一秒是谁都不确定"],
+    quote: "「我不是善变，我只是灵魂的聚合态比较不稳定。」",
+    bestMatch: { icon: "🫧", name: "过期酸奶思想家" },
+    worstMatch: { icon: "🪨", name: "三千年路边哲学石" }
+  },
+  "INERT": {
+    icon: "🪨", name: "三千年路边哲学石",
+    word: "不动如山",
+    label: "稳得像化石", rare: "TOP 0.8%",
+    desc: "你就是那块路边的石头——3000年不动，但每一秒都在思考。别人觉得你是不思进取，其实你已经想通了99%的人一辈子都想不通的事。你不焦虑，因为焦虑需要运动，而你的灵魂已经进入了「热力学终态」——一种万物终将到达的完美静止。你不是懒，你是提前完成了宇宙的终极进化。当铺老板看了你一眼说：「这个不卖也行。放在这里能镇店。」",
+    dims: { W: 50, T: 40, F: 10, I: 95 },
+    tags: ["#灵魂化石", "#提前进入终态", "#不动即是道", "#躺平の最高形态"],
+    quote: "「别人在追逐目标，我在等目标自己跑到我面前。目前等了26年，还行。」",
+    bestMatch: { icon: "🧊", name: "背景音乐冰块" },
+    worstMatch: { icon: "🫠", name: "保鲜膜变形记" }
+  },
+  "CLIP": {
+    icon: "📎", name: "哲学回形针",
+    word: "微小而确定",
+    label: "小但管用", rare: "TOP 2.0%",
+    desc: "你的存在就像一枚回形针：小、简单、容易被忽视，但缺了你散落一地。你不追求伟大的叙事，你追求的是「把散落的东西连在一起」——朋友之间的关系、项目里的细节、生活中的碎片。你是那种被掰成奇怪形状的回形针：说明你经历过丰富的人生，虽然现在形状有点奇怪，但连接的功能还在。这就够了。",
+    dims: { W: 30, T: 85, F: 40, I: 55 },
+    tags: ["#连接万物", "#被掰过的痕迹", "#小而确定", "#简单即深刻"],
+    quote: "「我的人生目标很简单：把散落的东西夹在一起。这比听起来难多了。」",
+    bestMatch: { icon: "💧", name: "矿泉水社交基建" },
+    worstMatch: { icon: "🫧", name: "过期酸奶思想家" }
+  },
+  "GHOST": {
+    icon: "🧊", name: "背景音乐冰块",
+    word: "隐形存在者",
+    label: "消失才被发现", rare: "TOP 1.8%",
+    desc: "你是超市里的背景音乐——没人注意到你，但如果你突然消失，所有人都会觉得哪里不对。你是那种「存在感低但影响力大」的灵魂形态。你不主动social，不发朋友圈，不抢话题，但你在的时候氛围就是比较好，你走了之后聚会就是散得比较快。你像冰块一样：安静地融化在饮料里，让一切变得更好喝，却没人会单独感谢冰块。",
+    dims: { W: 40, T: 35, F: 20, I: 88 },
+    tags: ["#隐形刚需", "#背景音乐本人", "#安静融化中", "#消失了才被想起"],
+    quote: "「最好的存在方式是：让别人意识不到你存在，但离不开你。」",
+    bestMatch: { icon: "🪨", name: "三千年路边哲学石" },
+    worstMatch: { icon: "🫠", name: "保鲜膜变形记" }
+  },
+  "DOOR": {
+    icon: "🚪", name: "无限走廊探索者",
+    word: "永远在路上",
+    label: "门后面还是门", rare: "TOP 1.5%",
+    desc: "你打开了第一扇门，发现后面还是门。于是你继续开。你是那种明知道可能没有答案但还是会继续寻找的人——不是因为乐观，而是因为开门的动作本身让你觉得活着。你的灵魂形态是一条无限走廊：没有终点，但每一步都是新的。当铺老板说：「这个商品没法上架，因为它一直在移动。但说实话，走廊本身比终点值钱。」",
+    dims: { W: 60, T: 75, F: 70, I: 15 },
+    tags: ["#过程即答案", "#开门成瘾", "#走廊比终点值钱", "#永远在第37扇门前"],
+    quote: "「我知道门后面还是门。但万一第38扇后面不是呢？我就多开一扇。」",
+    bestMatch: { icon: "🫠", name: "保鲜膜变形记" },
+    worstMatch: { icon: "🪨", name: "三千年路边哲学石" }
+  },
+  "FOG": {
+    icon: "🌫️", name: "午后三点半的雾",
+    word: "在场但模糊",
+    label: "似有似无", rare: "TOP 2.5%",
+    desc: "你的存在方式就像雾——确实在场，但没人能抓住你。你让周围的一切都慢下来，不是因为你想要这样，而是你的存在天然具有一种「让人停下来想一想」的效果。你自己也不太确定自己是什么形状、什么密度、什么温度。你荒诞但不尖锐，流动但不剧烈，安静但不沉寂。你是所有灵魂形态中最接近「禅」的——虽然你可能只是在发呆。",
+    dims: { W: 65, T: 25, F: 60, I: 55 },
+    tags: ["#似有似无", "#让世界慢下来", "#发呆即冥想", "#雾里看花"],
+    quote: "「有人问我在想什么。我说在发呆。其实发呆就是我的思考方式。」",
+    bestMatch: { icon: "🧊", name: "背景音乐冰块" },
+    worstMatch: { icon: "💧", name: "矿泉水社交基建" }
+  },
+  "SCALE": {
+    icon: "⚖️", name: "永恒天平晃动者",
+    word: "永远在称量",
+    label: "纠结到底", rare: "TOP 2.0%",
+    desc: "你的灵魂是一架永远在晃的天平——记忆和未来、理想和现实、出门和躺平、发消息和算了——你在任何两个选项之间都能纠结出一部长篇小说。但这不是缺点：天平在晃说明两边都有份量，说明你对每一个选择都认真对待。你的荒诞在于：你知道纠结没用，但你还是纠结——因为纠结本身就是你感受世界的方式。",
+    dims: { W: 55, T: 60, F: 75, I: 50 },
+    tags: ["#纠结博士", "#两边都有道理", "#天平永不平", "#选择恐惧形态"],
+    quote: "「外卖app上有2000家店。我花了45分钟选择。最后点了昨天一样的。」",
+    bestMatch: { icon: "🚪", name: "无限走廊探索者" },
+    worstMatch: { icon: "📎", name: "哲学回形针" }
+  },
+  "YARN": {
+    icon: "🧶", name: "半成品围巾",
+    word: "编织进行中",
+    label: "总差最后一步", rare: "TOP 1.8%",
+    desc: "你就是那条织了一半的围巾——不知道给谁戴，不知道什么时候能织完，但织的过程确实挺好的。你的人生有很多「织了一半」的项目：学了一半的吉他、看了一半的书、存了一半的旅行基金、说了一半的表白。你不是半途而废，你只是在同时编织太多条围巾。而且说实话，半成品也有半成品的美感——至少它充满可能性。",
+    dims: { W: 35, T: 65, F: 55, I: 65 },
+    tags: ["#总差最后一步", "#同时织47条围巾", "#过程大于结果", "#可能性本身就是价值"],
+    quote: "「我有12个'快完成了'的项目。快的定义是：还差一半。」",
+    bestMatch: { icon: "⚖️", name: "永恒天平晃动者" },
+    worstMatch: { icon: "💧", name: "矿泉水社交基建" }
+  },
+  "GUM": {
+    icon: "🫧", name: "收银台旁的口香糖",
+    word: "被低估的刚需",
+    label: "不起眼但总被拿走", rare: "TOP 2.2%",
+    desc: "你是收银台旁边的口香糖——没人专门为你来超市，但结账时总会顺手拿一个。你不是主角，也不是配角，你是那种「没想到需要但拿了之后觉得刚好」的存在。你的脚踏实地和轻微的惰性让你成为一个稳定的、不需要维护的、随时可以调用的灵魂形态。你可能觉得自己不够特别，但「随时有用」本身就是一种超能力。",
+    dims: { W: 25, T: 70, F: 30, I: 60 },
+    tags: ["#顺手型存在", "#被低估的刚需", "#不起眼但有用", "#随时待命"],
+    quote: "「没有人的人生目标是成为口香糖。但口香糖从未让任何人失望。」",
+    bestMatch: { icon: "📎", name: "哲学回形针" },
+    worstMatch: { icon: "🌫️", name: "午后三点半的雾" }
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+let scores = { W: 0, T: 0, F: 0, I: 0 };
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { W: 0, T: 0, F: 0, I: 0 };
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('q-options').innerHTML = q.options.map((opt, i) =>
+    `<button class="q-opt" onclick="selectOption(${i})">
+      ${opt.text}
+      <span class="q-opt-idx">${labels[i]}</span>
+    </button>`
+  ).join('');
+
+  const pct = Math.round((currentQ / questions.length) * 100);
+  const num = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('progress-idx').textContent = `${num} / ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  for (const [dim, val] of Object.entries(q.options[idx].scores)) {
+    scores[dim] = (scores[dim] || 0) + val;
+  }
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add('selected');
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+function showLoading() {
+  showScreen('screen-loading');
+  const steps = [
+    { text: "将灵魂浸入28度意大利面中测温", delay: 400 },
+    { text: "用混凝土的密度标准量化你的实体感", delay: 900 },
+    { text: "用纯正澳洲羊毛测试流动性", delay: 1400 },
+    { text: "让路边的石头评估你的惰性指数", delay: 1900 },
+    { text: "当铺老板正在翻货架目录", delay: 2400 },
+    { text: "贴标签，定价，上架", delay: 2900 },
+  ];
+  const container = document.getElementById('load-steps');
+  container.innerHTML = '';
+  steps.forEach(step => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'load-step';
+      div.innerHTML = `<span class="icon">◆</span> ${step.text}`;
+      container.appendChild(div);
+    }, step.delay);
+  });
+  setTimeout(calcResult, 3800);
+}
+
+function calcResult() {
+  const dimArr = [
+    { dim: 'W', val: scores.W },
+    { dim: 'T', val: scores.T },
+    { dim: 'F', val: scores.F },
+    { dim: 'I', val: scores.I }
+  ].sort((a, b) => b.val - a.val);
+
+  const allHigh = dimArr.every(d => d.val > 4);
+
+  let resultKey;
+
+  if (allHigh) {
+    resultKey = 'ALL';
+  } else {
+    const top1 = dimArr[0];
+    const top2 = dimArr[1];
+
+    if (top1.dim === 'W' && top1.val > 4) {
+      if (top2.dim === 'F' && top2.val > 3) resultKey = 'WEIRD';
+      else if (top2.dim === 'I' && top2.val > 3) resultKey = 'FOG';
+      else resultKey = 'WEIRD';
+    } else if (top1.dim === 'T' && top1.val > 4) {
+      if (top2.dim === 'I' && top2.val > 3) resultKey = 'CLIP';
+      else if (top2.dim === 'F' && top2.val > 3) resultKey = 'DOOR';
+      else resultKey = 'SOLID';
+    } else if (top1.dim === 'F' && top1.val > 4) {
+      if (top2.dim === 'W' && top2.val > 3) resultKey = 'FLUID';
+      else if (top2.dim === 'T' && top2.val > 3) resultKey = 'SCALE';
+      else resultKey = 'FLUID';
+    } else if (top1.dim === 'I' && top1.val > 4) {
+      if (top2.dim === 'W' && top2.val > 3) resultKey = 'INERT';
+      else if (top2.dim === 'T' && top2.val > 3) resultKey = 'GUM';
+      else resultKey = 'GHOST';
+    } else {
+      // Medium values
+      if (scores.W >= scores.T && scores.W >= scores.F && scores.W >= scores.I) {
+        resultKey = scores.F > scores.I ? 'FOG' : 'WEIRD';
+      } else if (scores.T >= scores.W && scores.T >= scores.F && scores.T >= scores.I) {
+        resultKey = scores.I > scores.F ? 'CLIP' : 'SOLID';
+      } else if (scores.F >= scores.W && scores.F >= scores.T && scores.F >= scores.I) {
+        resultKey = scores.W > scores.T ? 'FLUID' : 'YARN';
+      } else {
+        resultKey = scores.W > scores.T ? 'INERT' : 'GHOST';
+      }
+    }
+  }
+
+  const result = resultTypes[resultKey] || resultTypes['FOG'];
+  showScreen('screen-result');
+  renderResult(result);
+  launchConfetti();
+}
+
+function renderResult(r) {
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = '';
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { W: '荒诞值', T: '实体感', F: '流动性', I: '惰性值' };
+  const dimColors = {
+    W: '#7B5EA7', T: '#9B7DC5', F: '#B9A0D6', I: '#5C3D8F'
+  };
+
+  document.getElementById('r-dims').innerHTML = Object.entries(r.dims).map(([dim, val]) => `
+    <div class="dim-row">
+      <span class="dim-label">${dimLabels[dim]}</span>
+      <div class="dim-track">
+        <div class="dim-fill" style="background: ${dimColors[dim]}" data-w="${val}%"></div>
+      </div>
+      <span class="dim-val">${val}</span>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.dim-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('r-tags').innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  document.getElementById('r-compat').innerHTML = `
+    <div class="compat-card">
+      <div class="compat-label">灵魂搭子</div>
+      <div class="compat-emoji">${r.bestMatch.icon}</div>
+      <div class="compat-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="compat-card">
+      <div class="compat-label">灵魂克星</div>
+      <div class="compat-emoji">${r.worstMatch.icon}</div>
+      <div class="compat-name">${r.worstMatch.name}</div>
+    </div>
+  `;
+}
+
+function launchConfetti() {
+  const colors = ['#D4C4E8', '#B9A0D6', '#9B7DC5', '#7B5EA7', '#E0D8EA'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '万物鉴定 — 灵魂商品形态学',
+      text: `我的灵魂商品形态是：${document.getElementById('r-word').textContent}（${document.getElementById('r-name').textContent}）！来测测你的灵魂会被摆在哪个货架 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n万物鉴定 — 如果你的灵魂被拿去典当，当铺老板会把你摆在哪个货架？';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.ceil(target / 25);
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  });
+  document.querySelectorAll('.meta-num').forEach(el => {
+    el.dataset.target = el.textContent;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

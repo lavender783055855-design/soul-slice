@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>今晚几点emo — emo浓度鉴定</title>
+<meta name="description" content="今晚几点emo — 你的emo级别到底有多深？测测你是哪种emo物种">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F0F2F7;
+    --bg-card: #FFFFFF;
+    --bg-warm: #E1E5F0;
+    --bg-tag: #D8DCE8;
+    --accent: #4A5A8A;
+    --accent-light: #6B7DB5;
+    --accent-warm: #8B9BCC;
+    --accent-soft: #B0BBDE;
+    --text-primary: #2C2C3A;
+    --text-secondary: #5A5A70;
+    --text-tertiary: #8A8A9E;
+    --text-light: #AAABB8;
+    --border: #DDDEE8;
+    --border-light: #ECEDF2;
+    --shadow-sm: 0 1px 3px rgba(40,40,80,0.04);
+    --shadow-md: 0 4px 20px rgba(40,40,80,0.06);
+    --shadow-lg: 0 8px 40px rgba(40,40,80,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B0BBDE' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 16px;
+    transition: all 0.2s ease;
+  }
+  .back-btn:hover { box-shadow: var(--shadow-md); }
+
+  /* ===== Landing ===== */
+  .landing-label {
+    display: inline-flex;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .landing-logo-sub {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 8px;
+    margin-bottom: 32px;
+  }
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 32px;
+  }
+  .landing-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+  }
+  .landing-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    text-align: center;
+    padding: 16px 24px;
+    background: var(--bg-warm);
+    border-radius: 12px;
+    margin-bottom: 36px;
+    line-height: 1.8;
+  }
+  .landing-meta {
+    display: flex;
+    gap: 36px;
+    margin-bottom: 36px;
+  }
+  .meta-item { text-align: center; }
+  .meta-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .meta-label {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .btn-start {
+    width: 100%;
+    max-width: 280px;
+    padding: 16px 32px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+  }
+  .btn-start:hover { background: var(--accent-light); transform: translateY(-1px); }
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== Question ===== */
+  .progress-wrap { width: 100%; margin-bottom: 36px; }
+  .progress-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .progress-idx { font-family: var(--serif); font-size: 13px; color: var(--text-secondary); letter-spacing: 2px; }
+  .progress-pct { font-size: 11px; color: var(--text-light); }
+  .progress-track { width: 100%; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+
+  .q-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-md);
+    animation: cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .q-emoji { font-size: 40px; margin-bottom: 20px; }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-opt {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 1.6;
+  }
+  .q-opt:hover { border-color: var(--accent-soft); background: var(--bg-warm); }
+  .q-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .q-opt-idx {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--bg-warm);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .q-opt.selected .q-opt-idx { background: rgba(255,255,255,0.2); color: #fff; }
+
+  /* ===== Loading ===== */
+  .load-screen { text-align: center; }
+  .load-indicator { display: flex; gap: 8px; justify-content: center; margin-bottom: 32px; }
+  .load-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    animation: loadPulse 1.4s ease-in-out infinite;
+  }
+  .load-dot:nth-child(2) { animation-delay: 0.2s; }
+  .load-dot:nth-child(3) { animation-delay: 0.4s; }
+  .load-dot:nth-child(4) { animation-delay: 0.6s; }
+  @keyframes loadPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  .load-title { font-family: var(--serif); font-size: 18px; color: var(--text-primary); margin-bottom: 8px; letter-spacing: 1px; }
+  .load-sub { font-size: 13px; color: var(--text-tertiary); margin-bottom: 28px; }
+  .load-steps { text-align: left; display: inline-block; }
+  .load-step {
+    font-size: 12px; color: var(--text-secondary);
+    padding: 4px 0; animation: fadeIn 0.4s ease;
+    letter-spacing: 0.5px;
+  }
+  .load-step .icon { color: var(--accent); margin-right: 6px; }
+
+  /* ===== Result ===== */
+  .r-label {
+    font-size: 11px; color: var(--text-light);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .r-icon { font-size: 56px; margin-bottom: 16px; }
+  .r-code {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--text-tertiary);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 12px;
+    margin-bottom: 8px;
+    text-indent: 12px;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .r-divider { width: 32px; height: 1px; background: var(--border); margin: 0 auto 24px; }
+  .r-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 2;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .r-dims { width: 100%; margin-bottom: 24px; }
+  .dim-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .dim-label { font-size: 11px; color: var(--text-tertiary); width: 50px; text-align: right; letter-spacing: 0.5px; }
+  .dim-track { flex: 1; height: 4px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+  .dim-fill { height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(0.22, 1, 0.36, 1); width: 0; }
+  .dim-val { font-family: var(--serif); font-size: 12px; color: var(--text-secondary); width: 24px; }
+  .r-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 24px; }
+  .r-tag {
+    padding: 4px 12px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .r-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    line-height: 1.8;
+    padding: 16px 20px;
+    background: var(--bg);
+    border-left: 2px solid var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .r-compat {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .compat-card {
+    flex: 1;
+    padding: 16px 12px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .compat-label { font-size: 10px; color: var(--text-light); letter-spacing: 1px; margin-bottom: 8px; }
+  .compat-emoji { font-size: 28px; margin-bottom: 4px; }
+  .compat-name { font-size: 12px; color: var(--text-secondary); }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 40px;
+  }
+  .act-btn {
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+  .act-btn.primary { background: var(--accent); color: #fff; }
+  .act-btn.primary:hover { background: var(--accent-light); }
+  .act-btn.secondary { background: var(--bg-warm); color: var(--text-secondary); }
+  .act-btn.secondary:hover { background: var(--bg-tag); }
+
+  .toast {
+    position: fixed;
+    bottom: -60px;
+    left: 50%; transform: translateX(-50%);
+    padding: 12px 28px;
+    background: var(--text-primary);
+    color: var(--bg);
+    border-radius: 100px;
+    font-size: 13px;
+    z-index: 999;
+    transition: bottom 0.3s ease;
+  }
+  .toast.show { bottom: 40px; }
+
+  .confetti-piece {
+    position: fixed;
+    top: -10px;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.7;
+    animation: confFall linear forwards;
+  }
+  @keyframes confFall {
+    0% { transform: translateY(0) rotate(0); opacity: 0.7; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 36px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 28px; }
+    .r-word { font-size: 40px; letter-spacing: 8px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<a class="back-btn" href="index.html" title="返回首页">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 第五弹</div>
+    <div class="landing-logo">今晚几点emo</div>
+    <div class="landing-logo-sub">emo 浓度鉴定</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      快乐是假的 · emo是真的<br>
+      你的emo到底有多深？
+    </div>
+    <div class="landing-tagline">"每个人都在假装没事，但深夜的浏览器记录不会撒谎"</div>
+    <div class="landing-meta">
+      <div class="meta-item">
+        <div class="meta-num">10</div>
+        <div class="meta-label">灵魂拷问</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">12</div>
+        <div class="meta-label">emo物种</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">4</div>
+        <div class="meta-label">核心维度</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startTest()">开始鉴定</button>
+    <div class="landing-note">本测试纯属娱乐 · 如需专业帮助请咨询心理咨询师</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen q-screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-idx" id="progress-idx">01 / 10</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-emoji" id="q-emoji"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-indicator">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+    <div class="load-title">正在测量你的emo浓度</div>
+    <div class="load-sub">扫描中，深呼吸</div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的 emo 鉴定结果</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-compat" id="r-compat"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  EMOI — Emotional Overdose Index
+  
+  四维框架：
+  E — 夜emo值 (Evening)：深夜emo的频率和深度
+  M — 微表情值 (Micro)：白天伪装快乐的功力
+  O — 过度解读 (Overthink)：把小事想成大事的能力
+  I — 内耗指数 (Internal)：精神内耗的严重程度
+*/
+
+const questions = [
+  {
+    emoji: "🌙",
+    text: "夜里11点，你刷到一首老歌，突然想起了某个人，你会？",
+    options: [
+      { text: "单曲循环到凌晨三点，把歌词当成自己的人生独白", scores: { E: 3, I: 2 } },
+      { text: "听了一遍，叹了口气，然后打开外卖APP点个夜宵安慰自己", scores: { E: 1, M: 1 } },
+      { text: "立刻去看TA的朋友圈，从最新一条翻到三年前", scores: { E: 2, O: 3 } },
+      { text: "顺手分享到朋友圈，配文「🎵」，等TA来问", scores: { M: 2, O: 1 } }
+    ]
+  },
+  {
+    emoji: "📱",
+    text: "朋友回你消息用了一个句号「好的。」你的内心活动是？",
+    options: [
+      { text: "TA是不是生气了？我是不是说错什么了？让我回看聊天记录", scores: { O: 3, I: 2 } },
+      { text: "可能就是随手打的吧，我也经常这样", scores: { O: -2, M: -1 } },
+      { text: "开始分析这个人最近跟我的对话频率是不是下降了", scores: { O: 3, I: 3 } },
+      { text: "回一个「好的。」给TA，维持恐怖平衡", scores: { M: 3, O: 1 } }
+    ]
+  },
+  {
+    emoji: "🎭",
+    text: "朋友问你「你最近怎么样？」你的标准回答是？",
+    options: [
+      { text: "「还行吧哈哈」——其实昨晚哭了", scores: { M: 3, E: 2 } },
+      { text: "认真说了最近的烦恼，结果被回一句「想开点」更emo了", scores: { I: 3, E: 1 } },
+      { text: "「我超好的！最近在学XX！」——用忙碌掩盖一切", scores: { M: 3, I: 1 } },
+      { text: "「就那样吧」——你自己也说不清是好还是不好", scores: { E: 2, I: 2 } }
+    ]
+  },
+  {
+    emoji: "🛏️",
+    text: "躺在床上准备睡觉，你的大脑开始？",
+    options: [
+      { text: "自动回放今天所有说错的话和做错的事", scores: { I: 3, O: 2, E: 1 } },
+      { text: "思考宇宙、人生意义、以及自己到底想要什么", scores: { E: 3, I: 1 } },
+      { text: "想起五年前一件根本没人记得的尴尬事", scores: { O: 3, I: 2 } },
+      { text: "秒睡，你没有这种烦恼", scores: { E: -3, I: -2, O: -2 } }
+    ]
+  },
+  {
+    emoji: "🥺",
+    text: "看到别人晒幸福（旅游/恋爱/升职），你的真实反应？",
+    options: [
+      { text: "真心为TA开心，然后默默关掉手机坐了五分钟", scores: { E: 2, I: 2 } },
+      { text: "点赞评论，内心毫无波澜，你已经习惯了", scores: { M: 2, E: -1 } },
+      { text: "开始对比自己的人生，越想越觉得自己什么都没有", scores: { I: 3, O: 2, E: 1 } },
+      { text: "被触发了一段回忆，不是嫉妒，就是莫名地伤感", scores: { E: 3, O: 1 } }
+    ]
+  },
+  {
+    emoji: "☔",
+    text: "下雨天你的情绪状态更接近？",
+    options: [
+      { text: "莫名其妙就想哭，但又不知道为什么", scores: { E: 3, I: 1 } },
+      { text: "觉得终于有了一个可以待在家不出门的正当理由", scores: { E: 1, I: -1 } },
+      { text: "拍一张雨天的照片发朋友圈，配文很文艺但你只是在钓共鸣", scores: { M: 3, E: 1 } },
+      { text: "挺开心的，你喜欢雨的声音", scores: { E: -2, I: -1 } }
+    ]
+  },
+  {
+    emoji: "💬",
+    text: "你发了一条很走心的朋友圈，结果只有3个赞，你会？",
+    options: [
+      { text: "秒删，当无事发生", scores: { M: 3, I: 2 } },
+      { text: "没关系，本来就是发给自己看的（虽然并不是）", scores: { M: 2, O: 1 } },
+      { text: "开始想是不是被屏蔽了/是不是太矫情了/是不是没人在乎自己", scores: { O: 3, I: 3, E: 1 } },
+      { text: "无所谓，过一会儿又发了一条沙雕的", scores: { M: -1, I: -2 } }
+    ]
+  },
+  {
+    emoji: "🎬",
+    text: "看电影/电视剧时你最容易在什么时候哭？",
+    options: [
+      { text: "角色说了一句话，刚好戳中了你自己正在经历的事", scores: { E: 3, I: 2 } },
+      { text: "BGM一响你就绷不住了，纯粹是氛围带的", scores: { E: 2, O: -1 } },
+      { text: "不怎么哭，但会沉默很久，然后打开备忘录写一段话", scores: { E: 2, M: 2, I: 1 } },
+      { text: "你从来不在看剧的时候哭", scores: { E: -3, M: 1 } }
+    ]
+  },
+  {
+    emoji: "🔄",
+    text: "你跟人吵完架/闹完别扭之后会？",
+    options: [
+      { text: "反复回想自己说的每句话，琢磨「要是当时那样说就好了」", scores: { O: 3, I: 3 } },
+      { text: "表面和好了，但内心还在反复播放那个画面", scores: { M: 3, I: 2, O: 1 } },
+      { text: "真的放下了，过去就过去了", scores: { O: -3, I: -2 } },
+      { text: "写了一段很长的话但没发出去，存在备忘录里", scores: { E: 3, I: 2, M: 1 } }
+    ]
+  },
+  {
+    emoji: "🌅",
+    text: "最后一题。你觉得「emo」对你来说意味着什么？",
+    options: [
+      { text: "一种日常状态，就像呼吸一样自然", scores: { E: 3, I: 2, O: 1 } },
+      { text: "偶尔发作的情绪感冒，过几天就好了", scores: { E: 1, I: -1 } },
+      { text: "深夜的特权——白天没资格emo", scores: { E: 2, M: 3 } },
+      { text: "说实话我不太emo，就是偶尔有点丧", scores: { E: -1, I: -1, M: -1 } }
+    ]
+  }
+];
+
+// ===== 12 EMOI TYPES =====
+const resultTypes = {
+  "EMOI_full": {
+    icon: "🌊", code: "EMOI", name: "满级情绪海啸",
+    word: "FLOOD",
+    label: "emo界天花板", rare: "TOP 0.5%",
+    desc: "FLOOD——情绪的洪水，一发不可收拾。你的emo四维全部拉满，是EMOI体系中的终极物种。你白天演技一流，深夜崩溃成常态，过度解读是本能，精神内耗是日常。你不是在emo，你是在和整个世界的情绪共振。你的感受力强到可以写十季日剧，但代价是活得比别人累十倍。不过话说回来，你的朋友圈备忘录里可能已经攒了一部小说了。",
+    dims: { E: 95, M: 92, O: 90, I: 88 },
+    tags: ["#满级emo", "#情绪海啸", "#深夜文学家", "#活得太认真"],
+    quote: "「别人emo是偶尔，我emo是每天。别人的emo是小溪，我的emo是太平洋。」",
+    bestMatch: { icon: "☀️", name: "阳光伪装者" },
+    worstMatch: { icon: "🤖", name: "反emo体质" }
+  },
+  "deep_night": {
+    icon: "🌑", code: "EMoi", name: "深夜哲学家",
+    word: "LUNAR",
+    label: "月亮的孩子", rare: "TOP 1.2%",
+    desc: "LUNAR——你属于月亮，白天只是你的伪装时间。夜晚才是你的主场，当城市安静下来，你的情绪才真正苏醒。你不是不开心，你只是在深夜想得太深。你能一个人对着天花板思考人生三小时，从「今天午饭吃什么」想到「我这辈子到底在追求什么」。你的emo不是矫情，是灵魂在加班。",
+    dims: { E: 92, M: 35, O: 60, I: 75 },
+    tags: ["#深夜清醒", "#灵魂加班", "#凌晨哲学家", "#月亮代言人"],
+    quote: "「白天是租来的时间，深夜才是属于我的。」",
+    bestMatch: { icon: "🌙", name: "蜜汁自信宅" },
+    worstMatch: { icon: "🎤", name: "社交核弹" }
+  },
+  "mask_expert": {
+    icon: "☀️", code: "eMOI", name: "阳光伪装者",
+    word: "SUNNY",
+    label: "反差制造机", rare: "TOP 0.8%",
+    desc: "SUNNY——你的外表是晴天，但内心永远有一片下不完的雨。你是朋友圈里最阳光的那个人——发沙雕表情包、讲冷笑话、活跃群聊。但只有你知道，关掉手机的那一刻，笑容就像关灯一样消失了。你的伪装技术已经炉火纯青到连自己都快信了。你不是虚伪，你只是不想把负能量传递给别人。",
+    dims: { E: 45, M: 95, O: 80, I: 85 },
+    tags: ["#反差达人", "#微笑抑郁学", "#快乐搬运工", "#内外温差50度"],
+    quote: "「我可以让全世界都觉得我很好，除了我自己。」",
+    bestMatch: { icon: "🌊", name: "满级情绪海啸" },
+    worstMatch: { icon: "🧊", name: "表面冷漠怪" }
+  },
+  "overthink_king": {
+    icon: "🔍", code: "emOI", name: "过度解读大师",
+    word: "PARSE",
+    label: "脑补百万字", rare: "TOP 1.0%",
+    desc: "PARSE——你的大脑就像一台永不停歇的解析器，任何信息都要被你拆解、分析、重新组装。别人一个表情、一个标点、一秒钟的沉默，都能被你解读出十八层含义。「TA说'随便'是真的随便还是生气了？」这种念头是你的日常。你的emo不来自外部世界，而来自你对外部世界的无限解读。",
+    dims: { E: 40, M: 50, O: 95, I: 88 },
+    tags: ["#过度解读", "#标点分析师", "#脑补小说家", "#想太多综合症"],
+    quote: "「TA的消息已读不回了——TA一定是在和别人聊天/讨厌我了/我们关系要结束了。事实上TA只是在洗澡。」",
+    bestMatch: { icon: "🌑", name: "深夜哲学家" },
+    worstMatch: { icon: "🦥", name: "情绪慢半拍" }
+  },
+  "internal_burn": {
+    icon: "🔥", code: "emoI", name: "自燃型内耗者",
+    word: "DRAIN",
+    label: "精神永动机", rare: "TOP 1.5%",
+    desc: "DRAIN——你的精神能量在不断流失，但你找不到泄漏的地方。你的emo不是那种会哭会闹的类型，而是一种持续的、低温的、慢性的消耗。你每天醒来就已经很累了，不是因为身体，而是因为大脑从来没有真正休息过。你不是在生活，你是在用意志力维持生活的样子。",
+    dims: { E: 50, M: 40, O: 55, I: 95 },
+    tags: ["#精神内耗", "#慢性消耗", "#累但说不出为什么", "#灵魂空转"],
+    quote: "「我也不知道我为什么累，我什么都没做，但我真的很累。」",
+    bestMatch: { icon: "☀️", name: "阳光伪装者" },
+    worstMatch: { icon: "🤖", name: "反emo体质" }
+  },
+  "rain_poet": {
+    icon: "🌧️", code: "EMo", name: "浪漫伤感派",
+    word: "MISTY",
+    label: "眼泪收藏家", rare: "TOP 2.0%",
+    desc: "MISTY——你的世界像一层永远散不开的薄雾，什么都看得到但什么都不够清晰。你的emo自带美感——你会因为一片落叶、一段旋律、一个陌生人的背影而感动。你不是痛苦，你是「被美和哀伤同时击中」。你的朋友圈可能最有文学性，你的备忘录可能已经够出一本诗集了。",
+    dims: { E: 88, M: 75, O: 35, I: 40 },
+    tags: ["#浪漫emo", "#文艺伤感", "#美与哀愁", "#诗人体质"],
+    quote: "「有些人emo是因为不开心，我emo是因为这个世界太美了，美到让人难过。」",
+    bestMatch: { icon: "🌑", name: "深夜哲学家" },
+    worstMatch: { icon: "🧊", name: "表面冷漠怪" }
+  },
+  "cold_face": {
+    icon: "🧊", code: "eMo", name: "表面冷漠怪",
+    word: "STONE",
+    label: "冷面话少", rare: "TOP 2.5%",
+    desc: "STONE——你的外表像一块石头，坚硬、冷漠、不为所动。但石头里面有玉。你不是不emo，你只是绝对不让任何人看到。你可以在崩溃的五分钟后平静地回复工作消息，你可以在失恋当天正常上班。你把所有情绪都吞了，然后在某个没人注意的角落独自消化。",
+    dims: { E: 55, M: 90, O: 30, I: 60 },
+    tags: ["#表面冷漠", "#内心翻涌", "#情绪黑洞", "#一个人消化"],
+    quote: "「别人以为我没有感情，其实我只是把感情锁在了一个没人找得到的地方。」",
+    bestMatch: { icon: "🔍", name: "过度解读大师" },
+    worstMatch: { icon: "☀️", name: "阳光伪装者" }
+  },
+  "social_drain": {
+    icon: "🫠", code: "EmOi", name: "社交型emo",
+    word: "CROWD",
+    label: "人群过敏", rare: "TOP 1.8%",
+    desc: "CROWD——人群是你emo的触发器。你不是社恐，你只是每次社交完都需要一个人静静充电。热闹的聚会结束后你会突然觉得空虚，看着别人成群结队你会莫名孤独。你的emo总是在「人散了之后」才开始——热闹是他们的，你什么也没有。",
+    dims: { E: 75, M: 45, O: 85, I: 55 },
+    tags: ["#人后emo", "#热闹过敏", "#散场后遗症", "#孤独体质"],
+    quote: "「最emo的时刻不是一个人的时候，而是一群人散了之后。」",
+    bestMatch: { icon: "🧊", name: "表面冷漠怪" },
+    worstMatch: { icon: "🎤", name: "社交核弹" }
+  },
+  "slow_emo": {
+    icon: "🦥", code: "Emo", name: "情绪慢半拍",
+    word: "DELAY",
+    label: "延迟生效", rare: "TOP 3.0%",
+    desc: "DELAY——你的情绪总是迟到。别人当场就emo了，你要过三天才反应过来「等等我好像应该难过」。你在分手当天可以正常吃饭，但两周后会突然在超市看到某个零食就哭了。你的情绪处理器是慢炖型的，像煲汤一样——火候到了才出味道。",
+    dims: { E: 70, M: 65, O: 25, I: 40 },
+    tags: ["#慢半拍emo", "#延迟伤感", "#后知后觉", "#慢炖型情绪"],
+    quote: "「大家都走出来的时候我才刚开始难过，我的情绪有时差。」",
+    bestMatch: { icon: "🌧️", name: "浪漫伤感派" },
+    worstMatch: { icon: "🔍", name: "过度解读大师" }
+  },
+  "record_emo": {
+    icon: "📝", code: "eMOi", name: "emo记录者",
+    word: "DRAFT",
+    label: "备忘录作家", rare: "TOP 2.2%",
+    desc: "DRAFT——你的emo全都存在了草稿箱/备忘录/未发送的消息里。你不是不想表达，而是每次打好了一大段话，最后又全部删掉了。你的手机里有几十条「编辑中」的朋友圈、上百条打了又删的消息。那些没发出去的文字比你说出口的话更真实。",
+    dims: { E: 60, M: 85, O: 70, I: 55 },
+    tags: ["#草稿箱文学", "#打了又删", "#未发送的心事", "#沉默表达者"],
+    quote: "「我写了很多话给你，但你永远不会看到。它们都在我的备忘录里安静地活着。」",
+    bestMatch: { icon: "🌑", name: "深夜哲学家" },
+    worstMatch: { icon: "🤖", name: "反emo体质" }
+  },
+  "seasonal_emo": {
+    icon: "🍂", code: "Emo_s", name: "季节性emo体质",
+    word: "DRIFT",
+    label: "随风飘荡", rare: "TOP 2.8%",
+    desc: "DRIFT——你的emo像风一样，来去不定，随季节飘荡。秋天看到落叶会伤感，冬天看到雪会怀旧，春天看到花会想起错过的人。你的情绪跟着天气走，跟着音乐走，跟着某个味道走。你不是一直emo，而是很容易被触发。世界给你一个信号，你就开始了一场内心的小型文艺片。",
+    dims: { E: 65, M: 40, O: 50, I: 45 },
+    tags: ["#季节性emo", "#天气敏感", "#被触发体质", "#文艺片主角"],
+    quote: "「秋天的第一杯奶茶？不，秋天的第一场emo已经比奶茶先到了。」",
+    bestMatch: { icon: "🌧️", name: "浪漫伤感派" },
+    worstMatch: { icon: "🔥", name: "自燃型内耗者" }
+  },
+  "anti_emo": {
+    icon: "🤖", code: "emoi", name: "反emo体质",
+    word: "CHILL",
+    label: "情绪铁胃", rare: "TOP 1.0%",
+    desc: "CHILL——你是EMOI体系中的异类，emo四维全低。不是你冷血无情，而是你天生就有一个「情绪铁胃」——什么都能消化。失恋了睡一觉就好了，被骂了吃顿好的就过了。别人emo到三点你九点就困了。你的存在让所有emo的人又羡慕又嫉妒。你不是没有情绪，你只是情绪的消化速度快到别人跟不上。",
+    dims: { E: 12, M: 15, O: 10, I: 18 },
+    tags: ["#反emo", "#情绪铁胃", "#天选之人", "#佛系心态"],
+    quote: "「你们说的emo我都能理解，但我真的不太有这种感觉——是不是我出厂设置有问题？」",
+    bestMatch: { icon: "🌊", name: "满级情绪海啸" },
+    worstMatch: { icon: "📝", name: "emo记录者" }
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+let scores = { E: 0, M: 0, O: 0, I: 0 };
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { E: 0, M: 0, O: 0, I: 0 };
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('q-options').innerHTML = q.options.map((opt, i) =>
+    `<button class="q-opt" onclick="selectOption(${i})">
+      ${opt.text}
+      <span class="q-opt-idx">${labels[i]}</span>
+    </button>`
+  ).join('');
+
+  const pct = Math.round((currentQ / questions.length) * 100);
+  const num = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('progress-idx').textContent = `${num} / ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  for (const [dim, val] of Object.entries(q.options[idx].scores)) {
+    scores[dim] = (scores[dim] || 0) + val;
+  }
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add('selected');
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+function showLoading() {
+  showScreen('screen-loading');
+  const steps = [
+    { text: "扫描深夜emo频率", delay: 400 },
+    { text: "分析伪装微笑数据", delay: 900 },
+    { text: "测量过度解读指数", delay: 1400 },
+    { text: "评估精神内耗深度", delay: 1900 },
+    { text: "合成emo人格图谱", delay: 2400 },
+  ];
+  const container = document.getElementById('load-steps');
+  container.innerHTML = '';
+  steps.forEach(step => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'load-step';
+      div.innerHTML = `<span class="icon">◆</span> ${step.text}`;
+      container.appendChild(div);
+    }, step.delay);
+  });
+  setTimeout(calcResult, 3200);
+}
+
+function calcResult() {
+  const E = scores.E;
+  const M = scores.M;
+  const O = scores.O;
+  const I = scores.I;
+  const total = E + M + O + I;
+
+  // Sort dims by value
+  const dims = [
+    { dim: 'E', val: E },
+    { dim: 'M', val: M },
+    { dim: 'O', val: O },
+    { dim: 'I', val: I }
+  ].sort((a, b) => b.val - a.val);
+
+  let resultKey;
+
+  // All high
+  if (E >= 5 && M >= 5 && O >= 5 && I >= 5) {
+    resultKey = 'EMOI_full';
+  }
+  // All low
+  else if (total <= 0) {
+    resultKey = 'anti_emo';
+  }
+  // Dominant dimension logic
+  else {
+    const top = dims[0];
+    const second = dims[1];
+
+    if (top.dim === 'E' && top.val >= 4) {
+      if (M >= 3) resultKey = 'rain_poet';
+      else if (second.dim === 'O') resultKey = 'deep_night';
+      else resultKey = 'slow_emo';
+    } else if (top.dim === 'M' && top.val >= 4) {
+      if (O >= 3) resultKey = 'record_emo';
+      else if (E >= 3) resultKey = 'mask_expert';
+      else resultKey = 'cold_face';
+    } else if (top.dim === 'O' && top.val >= 4) {
+      if (I >= 3) resultKey = 'overthink_king';
+      else if (E >= 3) resultKey = 'social_drain';
+      else resultKey = 'overthink_king';
+    } else if (top.dim === 'I' && top.val >= 4) {
+      if (M >= 3) resultKey = 'mask_expert';
+      else resultKey = 'internal_burn';
+    }
+    // Moderate levels
+    else if (E >= 2 && O >= 2) {
+      resultKey = 'seasonal_emo';
+    } else if (M >= 2 && I >= 2) {
+      resultKey = 'cold_face';
+    } else if (E >= 2) {
+      resultKey = 'slow_emo';
+    } else if (M >= 2) {
+      resultKey = 'record_emo';
+    } else {
+      resultKey = 'seasonal_emo';
+    }
+  }
+
+  const result = resultTypes[resultKey] || resultTypes['seasonal_emo'];
+  showScreen('screen-result');
+  renderResult(result);
+  launchConfetti();
+}
+
+function renderResult(r) {
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = r.code;
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { E: '夜emo值', M: '微表情值', O: '过度解读', I: '内耗指数' };
+  const dimColors = {
+    E: '#4A5A8A', M: '#6B7DB5', O: '#8B9BCC', I: '#3A4A7A'
+  };
+
+  document.getElementById('r-dims').innerHTML = Object.entries(r.dims).map(([dim, val]) => `
+    <div class="dim-row">
+      <span class="dim-label">${dimLabels[dim]}</span>
+      <div class="dim-track">
+        <div class="dim-fill" style="background: ${dimColors[dim]}" data-w="${val}%"></div>
+      </div>
+      <span class="dim-val">${val}</span>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.dim-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('r-tags').innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  document.getElementById('r-compat').innerHTML = `
+    <div class="compat-card">
+      <div class="compat-label">最佳搭子</div>
+      <div class="compat-emoji">${r.bestMatch.icon}</div>
+      <div class="compat-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="compat-card">
+      <div class="compat-label">天生对手</div>
+      <div class="compat-emoji">${r.worstMatch.icon}</div>
+      <div class="compat-name">${r.worstMatch.name}</div>
+    </div>
+  `;
+}
+
+function launchConfetti() {
+  const colors = ['#8B9BCC', '#B0BBDE', '#6B7DB5', '#4A5A8A', '#D8DCE8'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '今晚几点emo — emo浓度鉴定',
+      text: `我的emo物种是：${document.getElementById('r-word').textContent} ${document.getElementById('r-name').textContent}！来测测你的emo有多深 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n今晚几点emo — 来测测你的emo浓度有多深';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.ceil(target / 25);
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  });
+  document.querySelectorAll('.meta-num').forEach(el => {
+    el.dataset.target = el.textContent;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

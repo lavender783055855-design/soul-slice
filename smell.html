@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你闻起来像什么 — 气味人格鉴定</title>
+<meta name="description" content="一个你大概不会想要转发的测试结果。测一下吧，很准的。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F5F0EB;
+    --bg-card: #FFFFFF;
+    --bg-warm: #EDE5DA;
+    --bg-tag: #E8DDD0;
+    --accent: #8B6914;
+    --accent-light: #B8941E;
+    --accent-warm: #D4A82A;
+    --accent-soft: #F0D878;
+    --text-primary: #2C2416;
+    --text-secondary: #6B5A42;
+    --text-tertiary: #9E8A6E;
+    --text-light: #B8A68E;
+    --border: #E8DDD0;
+    --border-light: #F0E8DE;
+    --shadow-sm: 0 1px 3px rgba(80,60,20,0.04);
+    --shadow-md: 0 4px 20px rgba(80,60,20,0.06);
+    --shadow-lg: 0 8px 40px rgba(80,60,20,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    min-height: 100vh;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== LANDING ===== */
+  .landing-label {
+    margin-top: 80px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .landing-icon {
+    font-size: 64px;
+    margin: 32px 0 12px;
+  }
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--text-primary);
+    letter-spacing: 4px;
+    line-height: 1.3;
+  }
+  .landing-logo-sub {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    letter-spacing: 6px;
+    margin-top: 4px;
+  }
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+  .landing-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    max-width: 300px;
+  }
+  .landing-warning {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #FFF3E0;
+    border: 1px solid #FFD180;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #BF6C00;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .landing-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+    text-align: center;
+  }
+  .landing-meta-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .landing-meta-label {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+  .start-btn {
+    margin-top: 36px;
+    width: 100%;
+    max-width: 300px;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .start-btn:active { transform: scale(0.97); }
+
+  .landing-footer {
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+
+  /* ===== QUESTION ===== */
+  .q-progress {
+    width: 100%;
+    margin-top: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .q-bar-bg {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .q-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .q-num {
+    font-size: 12px;
+    color: var(--text-light);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-category {
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 4px 12px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+  }
+  .q-text {
+    margin-top: 20px;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.6;
+    color: var(--text-primary);
+    min-height: 60px;
+  }
+  .q-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+  }
+  .q-options {
+    width: 100%;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .q-opt {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-light);
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+  .q-opt:active { transform: scale(0.98); }
+  .q-opt.selected {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(139,105,20,0.06), rgba(139,105,20,0.02));
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .q-opt.multi-selected {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(139,105,20,0.06), rgba(139,105,20,0.02));
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .q-next-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    display: none;
+  }
+  .q-next-btn.visible { display: block; }
+
+  /* ===== LOADING ===== */
+  .load-title {
+    margin-top: 120px;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-primary);
+  }
+  .load-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+  .load-dots {
+    margin-top: 40px;
+    display: flex;
+    gap: 8px;
+  }
+  .load-dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.2s infinite ease-in-out;
+  }
+  .load-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .load-dots span:nth-child(3) { animation-delay: 0.4s; }
+  .load-dots span:nth-child(4) { animation-delay: 0.6s; }
+  @keyframes pulse {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+  .load-steps {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 2;
+    min-height: 24px;
+  }
+
+  /* ===== RESULT ===== */
+  .r-screen { align-items: center; }
+  .r-label {
+    margin-top: 48px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    letter-spacing: 4px;
+  }
+  .r-card {
+    margin-top: 20px;
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    padding: 36px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+  }
+  .r-icon { font-size: 48px; margin-bottom: 12px; }
+  .r-code {
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 6px;
+    margin-bottom: 6px;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .r-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 20px;
+  }
+  .r-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 2;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  /* smell breakdown */
+  .r-smell-section {
+    text-align: left;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--bg-warm);
+    border-radius: 12px;
+  }
+  .r-smell-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .r-smell-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .r-smell-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    width: 60px;
+    flex-shrink: 0;
+  }
+  .r-smell-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .r-smell-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+  .r-smell-val {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .r-tips-section {
+    text-align: left;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #F0F8E8;
+    border-radius: 12px;
+    border: 1px solid #D4E8C0;
+  }
+  .r-tips-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: #4A7A20;
+    margin-bottom: 10px;
+  }
+  .r-tips-list {
+    font-size: 13px;
+    color: #5A7A3A;
+    line-height: 2;
+  }
+
+  .r-quote-box {
+    margin-top: 4px;
+    padding: 16px 20px;
+    background: var(--bg-warm);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 20px;
+  }
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-style: italic;
+  }
+  .r-match {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  .r-match-card {
+    flex: 1;
+    padding: 14px 10px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .r-match-label {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .r-match-icon { font-size: 20px; }
+  .r-match-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .r-brand {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+
+  .actions {
+    margin-top: 24px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  .act-btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 14px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    border: none;
+  }
+  .act-btn.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .act-btn.secondary {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .act-btn:active { transform: scale(0.97); }
+
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-primary);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 28px; }
+    .q-text { font-size: 18px; }
+    .r-word { font-size: 26px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+<div class="bg-texture"></div>
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 勇者限定</div>
+    <div class="landing-icon">👃</div>
+    <div class="landing-logo">你闻起来像什么</div>
+    <div class="landing-logo-sub">气 味 人 格 鉴 定</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      一个你大概不会想要转发的测试结果。<br>
+      但还是测一下吧，很准的。
+    </div>
+    <div class="landing-warning">
+      ⚠️ 本测试由「刷牙频次」「洗澡时长」「穿鞋习惯」<br>
+      等 15 项硬核指标科学™ 计算得出<br>
+      <b>结果可能引起极度不适（对自己）</b>
+    </div>
+    <div class="landing-meta">
+      <div>
+        <div class="landing-meta-num">15</div>
+        <div class="landing-meta-label">灵魂拷问</div>
+      </div>
+      <div>
+        <div class="landing-meta-num">12</div>
+        <div class="landing-meta-label">气味物种</div>
+      </div>
+      <div>
+        <div class="landing-meta-num">3</div>
+        <div class="landing-meta-label">分钟完成</div>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startTest()">我不怕 · 开始鉴定 →</button>
+    <div class="landing-footer">※ 本测试结果仅供娱乐 · 不代表你真的臭</div>
+  </div>
+
+  <!-- ===== QUESTIONS ===== -->
+  <div class="screen" id="screen-question">
+    <div class="q-progress">
+      <div class="q-bar-bg"><div class="q-bar-fill" id="q-bar"></div></div>
+      <div class="q-num" id="q-num"></div>
+    </div>
+    <div class="q-category" id="q-category"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-hint" id="q-hint"></div>
+    <div class="q-options" id="q-options"></div>
+    <button class="q-next-btn" id="q-next-btn" onclick="confirmMulti()">确认选择 →</button>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen" id="screen-loading">
+    <div class="load-title">正在嗅探你的灵魂气息…</div>
+    <div class="load-sub">请稍等，鼻子需要冷静一下</div>
+    <div class="load-dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的气味鉴定结果</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-smell-section" id="r-smell"></div>
+      <div class="r-tips-section" id="r-tips"></div>
+      <div class="r-quote-box">
+        <div class="r-quote" id="r-quote"></div>
+      </div>
+      <div class="r-match" id="r-match"></div>
+      <div class="r-brand">人类灵魂切片馆 · 你闻起来像什么</div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">我敢发 · 分享结果</button>
+      <button class="act-btn secondary" onclick="retakeTest()">不服 · 重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接（给朋友闻闻）</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  你闻起来像什么 — 气味人格鉴定
+  
+  6大气味维度：
+  mouth — 口气指数
+  sweat — 汗味指数
+  clothes — 衣物气味
+  feet — 足部风味
+  home — 居住环境味
+  hair — 头发油味
+*/
+
+const questions = [
+  {
+    category: "口腔档案",
+    text: "你每天刷几次牙？",
+    multi: false,
+    options: [
+      { text: "早晚各一次，有时还加午饭后", scores: { mouth: -2 } },
+      { text: "早晚各一次，标准流程", scores: { mouth: -1 } },
+      { text: "就早上一次，晚上看心情", scores: { mouth: 1 } },
+      { text: "……想起来才刷", scores: { mouth: 3 } }
+    ]
+  },
+  {
+    category: "口腔档案",
+    text: "你日常喝什么？",
+    hint: "可多选",
+    multi: true,
+    options: [
+      { text: "☕ 咖啡（每日续命）", scores: { mouth: 1 } },
+      { text: "🍵 茶（清清淡淡）", scores: { mouth: -1 } },
+      { text: "💧 白水为主", scores: { mouth: -1 } },
+      { text: "🥤 奶茶/含糖饮料", scores: { mouth: 1 } },
+      { text: "🍺 经常喝酒", scores: { mouth: 2 } },
+      { text: "🧃 碳酸饮料", scores: { mouth: 1 } }
+    ]
+  },
+  {
+    category: "口腔档案",
+    text: "以下哪些描述符合你？",
+    hint: "可多选，没有就跳过",
+    multi: true,
+    allowSkip: true,
+    options: [
+      { text: "🚬 吸烟", scores: { mouth: 3, clothes: 1 } },
+      { text: "🌿 嚼槟榔", scores: { mouth: 3 } },
+      { text: "🧄 嗜好重口味食物（葱蒜韭菜螺蛳粉）", scores: { mouth: 2 } },
+      { text: "😣 经常口腔溃疡", scores: { mouth: 1 } },
+      { text: "以上都没有", scores: { mouth: -2 } }
+    ]
+  },
+  {
+    category: "洗澡档案",
+    text: "你多久洗一次澡？",
+    multi: false,
+    options: [
+      { text: "每天洗，雷打不动", scores: { sweat: -2, hair: -1 } },
+      { text: "夏天每天，其他季节两三天", scores: { sweat: 0, hair: 0 } },
+      { text: "两三天一次，看出汗情况", scores: { sweat: 1, hair: 1 } },
+      { text: "一周一两次……别问", scores: { sweat: 3, hair: 3 } }
+    ]
+  },
+  {
+    category: "洗澡档案",
+    text: "洗一次澡大概多久？",
+    multi: false,
+    options: [
+      { text: "30分钟+，全套SPA级别", scores: { sweat: -2, hair: -1 } },
+      { text: "15-30分钟，认真搓", scores: { sweat: -1, hair: -1 } },
+      { text: "5-15分钟，冲一冲", scores: { sweat: 1, hair: 0 } },
+      { text: "3分钟战斗澡，打湿=洗了", scores: { sweat: 2, hair: 1 } }
+    ]
+  },
+  {
+    category: "头发档案",
+    text: "你多久洗一次头？",
+    multi: false,
+    options: [
+      { text: "每天洗，不洗出不了门", scores: { hair: -2 } },
+      { text: "两天一洗", scores: { hair: 0 } },
+      { text: "三天一洗，第三天帽子撑住", scores: { hair: 2 } },
+      { text: "一周一次或更久……干洗喷雾是我的好朋友", scores: { hair: 3 } }
+    ]
+  },
+  {
+    category: "衣物档案",
+    text: "你一件衣服穿几天会换？",
+    multi: false,
+    options: [
+      { text: "每天换，穿过的直接进洗衣机", scores: { clothes: -2 } },
+      { text: "两天换一次", scores: { clothes: 0 } },
+      { text: "三四天，看情况闻一闻", scores: { clothes: 2 } },
+      { text: "直到它自己站起来……", scores: { clothes: 4 } }
+    ]
+  },
+  {
+    category: "衣物档案",
+    text: "多久洗一次外套/牛仔裤？",
+    multi: false,
+    options: [
+      { text: "穿两三次就洗", scores: { clothes: -1 } },
+      { text: "一两周洗一次", scores: { clothes: 0 } },
+      { text: "一个月左右", scores: { clothes: 1 } },
+      { text: "一季度甚至一年……牛仔裤不是不能洗吗", scores: { clothes: 3 } }
+    ]
+  },
+  {
+    category: "足部档案",
+    text: "你日常穿什么鞋？",
+    multi: false,
+    options: [
+      { text: "透气运动鞋/帆布鞋", scores: { feet: -1 } },
+      { text: "皮鞋/靴子", scores: { feet: 2 } },
+      { text: "拖鞋/凉鞋为主（通风之王）", scores: { feet: -2 } },
+      { text: "板鞋/老爹鞋（好看但闷脚）", scores: { feet: 1 } }
+    ]
+  },
+  {
+    category: "足部档案",
+    text: "你的袜子更换频率？",
+    multi: false,
+    options: [
+      { text: "每天换新的", scores: { feet: -2 } },
+      { text: "两天一换", scores: { feet: 0 } },
+      { text: "三天以上……翻过来还能穿", scores: { feet: 3 } },
+      { text: "我不怎么穿袜子", scores: { feet: -1 } }
+    ]
+  },
+  {
+    category: "运动档案",
+    text: "你出汗多吗？",
+    multi: false,
+    options: [
+      { text: "汗腺发达，走路都出汗", scores: { sweat: 3 } },
+      { text: "运动或热的时候会出不少", scores: { sweat: 1 } },
+      { text: "正常水平", scores: { sweat: 0 } },
+      { text: "很少出汗", scores: { sweat: -1 } }
+    ]
+  },
+  {
+    category: "运动档案",
+    text: "运动/健身后你会？",
+    multi: false,
+    options: [
+      { text: "马上洗澡换衣服", scores: { sweat: -2, clothes: -1 } },
+      { text: "擦擦汗换件衣服", scores: { sweat: -1 } },
+      { text: "歇一会就该干嘛干嘛了", scores: { sweat: 2, clothes: 1 } },
+      { text: "我不运动（跳过此题）", scores: {} }
+    ]
+  },
+  {
+    category: "居住环境",
+    text: "你家的厨房和通风情况？",
+    multi: false,
+    options: [
+      { text: "封闭厨房，经常开窗通风", scores: { home: -2 } },
+      { text: "封闭厨房，偶尔开窗", scores: { home: 0 } },
+      { text: "开放式厨房，做饭味道直达卧室", scores: { home: 2 } },
+      { text: "基本不做饭/点外卖为主", scores: { home: -1 } }
+    ]
+  },
+  {
+    category: "居住环境",
+    text: "你家的居住环境？",
+    multi: false,
+    options: [
+      { text: "大房子，通风好，阳光充足", scores: { home: -2 } },
+      { text: "正常小区，还行", scores: { home: 0 } },
+      { text: "小房间/合租，通风一般", scores: { home: 1 } },
+      { text: "地下室/背阴房/常年不见太阳", scores: { home: 3 } }
+    ]
+  },
+  {
+    category: "综合环境",
+    text: "你的通勤和工作状态？",
+    multi: false,
+    options: [
+      { text: "开车/远程办公，活动量小", scores: { sweat: -1 } },
+      { text: "地铁通勤，办公室久坐", scores: { sweat: 0 } },
+      { text: "骑车/步行通勤，到公司已微微出汗", scores: { sweat: 1, clothes: 1 } },
+      { text: "体力工作/户外工作，汗如雨下", scores: { sweat: 3, clothes: 2 } }
+    ]
+  }
+];
+
+// ===== 12 SMELL TYPES =====
+const resultTypes = {
+  "full_stink": {
+    icon: "☢️", word: "行走的生化武器", name: "全维度气味炸弹",
+    label: "六味俱全", rare: "TOP 0.5%",
+    desc: "恭喜你解锁了本测试的终极成就——六大气味维度全部亮红灯。你不是在散发气味，你是在进行大范围AOE攻击。电梯里有你，别人会突然「想起忘了拿快递」。你不需要喷香水，你需要的是联合国维和部队级别的除味方案。但话说回来，也许你只是活得太real了——在这个人均精致的时代，你是最后的真实。",
+    smells: { mouth: 85, sweat: 90, clothes: 80, feet: 85, home: 75, hair: 80 },
+    tips: "🚿 每日洗澡升级为强制任务<br>🦷 三餐后刷牙，牙线安排上<br>👕 当天的衣服当天洗<br>🧦 袜子请一天一换<br>🪟 每天至少开窗30分钟<br>💐 从最严重的一项开始改，一步一步来",
+    quote: "「六边形战士不一定是好事，尤其是气味的六边形。」",
+    bestMatch: { icon: "🌸", name: "人间香薰机" },
+    worstMatch: { icon: "👃", name: "敏感鼻子" }
+  },
+  "mouth_king": {
+    icon: "🗣️", word: "一开口就是攻击", name: "口气领域展开者",
+    label: "开口即暴击", rare: "TOP 2.0%",
+    desc: "你的其他维度都还好，但口腔是你的致命弱点。你一说话，对面的人就开始后退——不是因为你说了什么，而是因为「说」这个动作本身。咖啡×烟×大蒜，这三样你可能同时拥有。你的好朋友从来不跟你凑太近说话，你以为他们尊重你的个人空间，其实……你不是坏人，你只是口腔里住了一个坏的灵魂。",
+    smells: { mouth: 92, sweat: 25, clothes: 30, feet: 20, home: 20, hair: 25 },
+    tips: "🦷 每天刷牙2次+牙线+舌苔清洁<br>🍵 饭后嚼无糖口香糖或漱口<br>🚭 戒烟（口气瞬间改善50%）<br>💧 多喝水，保持口腔湿润<br>🏥 认真考虑去看一次口腔科",
+    quote: "「你的嘴比你的人先到达三米以外。」",
+    bestMatch: { icon: "😷", name: "戴口罩拯救世界" },
+    worstMatch: { icon: "💋", name: "想靠近你的人" }
+  },
+  "sweat_lord": {
+    icon: "💦", word: "行走的人体喷泉", name: "汗味制造局局长",
+    label: "自带体味", rare: "TOP 1.8%",
+    desc: "你的汗腺比别人多上了一个班。别人是运动完出汗，你是吃饭出汗、走路出汗、想一想就出汗。你的腋下可能有自己的生态系统。这不是你的错——是基因给你开了个玩笑。但你可以跟基因做朋友：止汗剂、速干衣、运动后秒洗是你的三件套。你热情如火，这话放在气味维度上也成立。",
+    smells: { mouth: 20, sweat: 95, clothes: 45, feet: 40, home: 25, hair: 30 },
+    tips: "🧴 投资一款好的止汗剂/香体露<br>👕 选择速干面料的内衣<br>🚿 出汗后尽快冲澡换衣<br>🥗 少吃辛辣油腻（会加重体味）<br>🏃 坚持运动反而能调节汗腺",
+    quote: "「你的汗不是汗，是身体在给周围人发出的SOS信号。」",
+    bestMatch: { icon: "❄️", name: "空调永远开着的人" },
+    worstMatch: { icon: "☀️", name: "夏天" }
+  },
+  "clothes_archive": {
+    icon: "👔", word: "行走的衣柜考古", name: "陈年衣物博物馆",
+    label: "衣服会说话", rare: "TOP 2.2%",
+    desc: "你的人其实挺干净的，但你的衣服在替你加味。那件外套上个月洗过吗？那条牛仔裤这个季度碰过水吗？你的衣服里住着上周的火锅、上上周的烧烤、以及一个月前的那场雨。你穿上它们的那一刻，它们就在讲述你的人生故事——通过气味的方式。你不臭，但你衣服的时间线太长了。",
+    smells: { mouth: 20, sweat: 25, clothes: 92, feet: 30, home: 35, hair: 25 },
+    tips: "👕 贴身衣物每天换洗，别犹豫<br>🧥 外套每1-2周清洗一次<br>☀️ 衣服洗完晒太阳，别阴干<br>🧰 买个衣物清新喷雾应急<br>👖 牛仔裤也需要洗的……真的",
+    quote: "「你的衣柜不是衣柜，是一本用气味写的日记。」",
+    bestMatch: { icon: "🧺", name: "洗衣机" },
+    worstMatch: { icon: "👗", name: "你最喜欢的那件外套" }
+  },
+  "feet_legend": {
+    icon: "🦶", word: "脱鞋即清场", name: "足部生化研究员",
+    label: "鞋里有故事", rare: "TOP 1.5%",
+    desc: "你上半身是香的，你下半身的某个末端是另一个故事。每次去需要脱鞋的场合，你都面临一次社交危机。「去我家做客吧」这句话对你来说是一种考验。你的鞋子内部可能已经发展出了独立的文明。不过别太焦虑——脚臭是最容易解决的气味问题，只是你一直在逃避面对它。",
+    smells: { mouth: 15, sweat: 30, clothes: 20, feet: 95, home: 20, hair: 15 },
+    tips: "🧦 每天换袜子！纯棉或速干袜<br>👟 准备两双以上日常鞋轮换穿<br>🌬️ 鞋子里放除臭包/干燥剂<br>🦶 每天泡脚+好好洗脚趾缝<br>👡 多穿透气的鞋，让脚呼吸",
+    quote: "「你的脚不是脚，是装了计时器的气味炸弹——脱鞋即引爆。」",
+    bestMatch: { icon: "👡", name: "凉鞋" },
+    worstMatch: { icon: "🏠", name: "需要脱鞋进门的朋友家" }
+  },
+  "home_flavor": {
+    icon: "🏠", word: "家有独特风味", name: "沉浸式居住气息",
+    label: "开门就懂了", rare: "TOP 2.5%",
+    desc: "你自己闻不出来——这是最可怕的部分。你的家已经形成了一种独特的「居住气息」，由厨房油烟、不够通风的空气、以及各种生活痕迹混合而成。你的朋友来做客时那个微妙的表情，不是在欣赏你的装修。每个家都有味道，但你家的味道有了自己的人格。好消息是：开窗+打扫就能解决80%的问题。",
+    smells: { mouth: 20, sweat: 20, clothes: 35, home: 90, feet: 20, hair: 25 },
+    tips: "🪟 每天开窗通风至少30分钟<br>🍳 做饭时关厨房门+开油烟机<br>🕯️ 入手一个香薰机或空气净化器<br>🧹 定期大扫除，尤其是厨房和卫生间<br>🛏️ 床单被罩两周一换",
+    quote: "「你的家不需要门铃，味道就是最好的通知。」",
+    bestMatch: { icon: "🪟", name: "开窗通风" },
+    worstMatch: { icon: "🚪", name: "密闭空间" }
+  },
+  "oil_head": {
+    icon: "💇", word: "大油田开采中", name: "头皮石油大亨",
+    label: "发丝有光泽（油的）", rare: "TOP 2.0%",
+    desc: "你其他方面都还行，但你的头发在第二天就开始有自己的想法了。你的头皮产油量堪比中东——到了下午，刘海已经可以当镜子用。你可能已经习惯了「今天洗不洗头」这个每日灵魂拷问。帽子和干洗喷雾是你的好朋友，但它们只是在掩盖真相。好消息：油头最容易改善，调整洗头频率+控油洗发水就能看到效果。",
+    smells: { mouth: 20, sweat: 25, clothes: 25, feet: 20, home: 20, hair: 92 },
+    tips: "🧴 换成控油型洗发水<br>💆 洗头时认真按摩头皮2分钟<br>🚿 油头建议每天或隔天洗一次<br>🍔 少吃油炸食品（真的会影响头皮出油）<br>🧢 少戴帽子，让头皮透气",
+    quote: "「你的头不是头，是一口正在开采的油井。」",
+    bestMatch: { icon: "🧴", name: "控油洗发水" },
+    worstMatch: { icon: "🧢", name: "帽子（只会更油）" }
+  },
+  "compound_mild": {
+    icon: "🫧", word: "淡淡的生活气息", name: "若有似无型选手",
+    label: "不仔细闻还好", rare: "TOP 8.0%",
+    desc: "你不是「臭」，你是「有味道」。这是一种非常微妙的状态——每个维度都不算严重，但综合起来形成了一种「你说不上来但确实能闻到」的生活气息。这其实是大多数人的真实状态。你不需要焦虑，稍微在意一下日常细节就能从「若有似无」变成「清新自然」。",
+    smells: { mouth: 35, sweat: 40, clothes: 35, feet: 30, home: 30, hair: 35 },
+    tips: "🌿 在最弱的环节稍微提升就好<br>💧 多喝水是万能解法<br>🧺 保持衣物清洁频率<br>🚿 热天增加洗澡频率<br>✨ 你离「清新」只差一步之遥",
+    quote: "「你不是臭，你只是…有辨识度。」",
+    bestMatch: { icon: "🌿", name: "一点点改善" },
+    worstMatch: { icon: "🤷", name: "继续维持现状" }
+  },
+  "fresh_human": {
+    icon: "🌸", word: "人间香薰机", name: "自带清新BUFF",
+    label: "你怎么这么香", rare: "TOP 3.0%",
+    desc: "六维全绿！你要么是极度自律的生活家，要么就是中了基因彩票。你的存在对周围人来说是一种净化——站在你旁边感觉连空气都清新了。你大概是那种每天洗澡洗头、衣服当天换、家里永远整洁的人。或者你住在一个四季如春、永远有微风的城市。总之，请继续保持，你是人类文明的骄傲。",
+    smells: { mouth: 8, sweat: 10, clothes: 8, feet: 8, home: 8, hair: 10 },
+    tips: "🌸 你已经很棒了！保持就好<br>💐 可以考虑找到属于自己的香水<br>🧘 你的生活习惯值得所有人学习<br>✨ 唯一的建议：分享你的秘诀给朋友们",
+    quote: "「人间香薰机，走到哪里香到哪里。你的存在就是最好的空气净化器。」",
+    bestMatch: { icon: "☢️", name: "全维度气味炸弹（互补）" },
+    worstMatch: { icon: "🙅", name: "没有，你跟谁都处得来" }
+  },
+  "sweat_clothes": {
+    icon: "🏋️", word: "运动后的遗产", name: "汗味+衣味双打选手",
+    label: "勤奋but不洗", rare: "TOP 3.5%",
+    desc: "你大概是那种热爱运动但不太爱洗衣服的人。你的身体在运动中释放了大量汗水和热情，但你的衣服却没有得到相应的清洗。你的健身包可能已经成为了一个小型生态保护区。你明明很健康，但你的气味在说着相反的故事。运动是好的，但洗澡换衣也是运动的一部分啊！",
+    smells: { mouth: 20, sweat: 80, clothes: 78, feet: 45, home: 30, hair: 40 },
+    tips: "🏋️ 运动后30分钟内洗澡换衣<br>👕 运动衣每次穿完都要洗<br>🎒 健身包每周清空通风一次<br>🧴 运动前用止汗剂<br>👟 运动鞋准备两双轮换",
+    quote: "「你的身材在说你很自律，你的味道在说你不够。」",
+    bestMatch: { icon: "🧺", name: "洗衣机（请善待它）" },
+    worstMatch: { icon: "🎒", name: "你的健身包" }
+  },
+  "mouth_feet_combo": {
+    icon: "💥", word: "上下夹击", name: "首尾呼应型选手",
+    label: "头尾两开花", rare: "TOP 1.8%",
+    desc: "你的中间地带是安全的——衣服干净、不怎么出汗、家里也还行。但你的两端出了问题：嘴和脚。你说话时对面的人后退，你脱鞋时旁边的人转身。你的身体中段是无辜的，但它被两端的气味夹击，像一个三明治——上下都有料。好消息是这两个位置都很容易针对性解决。",
+    smells: { mouth: 82, sweat: 20, clothes: 25, feet: 85, home: 20, hair: 20 },
+    tips: "🦷 口腔：刷牙+牙线+漱口水三件套<br>🦶 脚部：每日换袜+泡脚+鞋内除臭<br>🧼 这两个部位改善最快最明显<br>🌿 一周内你就能感受到变化",
+    quote: "「你的身体是一个两头冒烟的蜡烛。中间很安全，但别靠近两头。」",
+    bestMatch: { icon: "🧼", name: "牙线+泡脚盆" },
+    worstMatch: { icon: "👞", name: "脱鞋进门的日料店" }
+  },
+  "hidden_clean": {
+    icon: "✨", word: "无味之人", name: "气味隐形体质",
+    label: "你根本不存在", rare: "TOP 0.3%",
+    desc: "🔒 隐藏结果！你的六维全部极低——你几乎没有任何气味。你是气味维度上的「透明人」。科学上说每个人都有体味，但你好像是个例外。你不是香，你是「无」。你的存在不会被鼻子注意到。这到底是天赋还是强迫症级别的卫生习惯，只有你自己知道。你可能唯一需要担心的是：别人可能完全忽略你的存在。",
+    smells: { mouth: 3, sweat: 3, clothes: 3, feet: 3, home: 3, hair: 3 },
+    tips: "✨ 你已经超越了「香」的境界<br>🌸 也许可以选一款淡香水，给自己一个辨识度<br>🤔 认真问自己：是真的干净还是强迫症？<br>💆 如果是后者，放松一点也没关系哦",
+    quote: "「你不是没有味道，你是超越了味道。存在的最高境界是无味。」",
+    bestMatch: { icon: "☢️", name: "全维度炸弹（你能拯救TA）" },
+    worstMatch: { icon: "👻", name: "你可能太没存在感了" }
+  }
+};
+
+// ===== QUIZ ENGINE =====
+let currentQ = 0;
+let scores = { mouth: 0, sweat: 0, clothes: 0, feet: 0, home: 0, hair: 0 };
+let multiSelections = [];
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { mouth: 0, sweat: 0, clothes: 0, feet: 0, home: 0, hair: 0 };
+  multiSelections = [];
+  show('screen-question');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const total = questions.length;
+  document.getElementById('q-bar').style.width = ((currentQ + 1) / total * 100) + '%';
+  document.getElementById('q-num').textContent = `${String(currentQ + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  document.getElementById('q-category').textContent = q.category;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-hint').textContent = q.hint || '';
+  
+  const container = document.getElementById('q-options');
+  container.innerHTML = '';
+  multiSelections = [];
+  
+  const nextBtn = document.getElementById('q-next-btn');
+  
+  if (q.multi) {
+    nextBtn.classList.add('visible');
+    nextBtn.textContent = q.allowSkip ? '确认选择 / 跳过 →' : '确认选择 →';
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'q-opt';
+      btn.textContent = opt.text;
+      btn.onclick = () => toggleMulti(btn, i);
+      container.appendChild(btn);
+    });
+  } else {
+    nextBtn.classList.remove('visible');
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'q-opt';
+      btn.textContent = opt.text;
+      btn.onclick = () => selectOption(i);
+      container.appendChild(btn);
+    });
+  }
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  const s = q.options[idx].scores;
+  for (const k in s) scores[k] += s[k];
+  
+  // Highlight
+  document.querySelectorAll('.q-opt').forEach((b, i) => {
+    b.classList.toggle('selected', i === idx);
+  });
+  
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 300);
+}
+
+function toggleMulti(btn, idx) {
+  btn.classList.toggle('multi-selected');
+  const pos = multiSelections.indexOf(idx);
+  if (pos === -1) {
+    multiSelections.push(idx);
+  } else {
+    multiSelections.splice(pos, 1);
+  }
+}
+
+function confirmMulti() {
+  const q = questions[currentQ];
+  multiSelections.forEach(idx => {
+    const s = q.options[idx].scores;
+    for (const k in s) scores[k] += s[k];
+  });
+  
+  currentQ++;
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    showLoading();
+  }
+}
+
+function showLoading() {
+  show('screen-loading');
+  const steps = [
+    "采集口腔气息样本中…",
+    "分析汗腺活跃指数…",
+    "扫描衣物纤维记忆…",
+    "检测足部微生态…",
+    "评估居住环境气流…",
+    "计算头皮油脂曲线…",
+    "综合气味画像生成中…",
+    "结果已出炉……你确定要看吗？"
+  ];
+  const el = document.getElementById('load-steps');
+  let i = 0;
+  const iv = setInterval(() => {
+    if (i < steps.length) {
+      el.textContent = steps[i];
+      i++;
+    } else {
+      clearInterval(iv);
+      showResult();
+    }
+  }, 500);
+}
+
+function showResult() {
+  // Determine result
+  const dims = ['mouth', 'sweat', 'clothes', 'feet', 'home', 'hair'];
+  
+  // Normalize scores to 0-100 range
+  const normalized = {};
+  dims.forEach(d => {
+    // Typical range is -4 to +8, map to 0-100
+    normalized[d] = Math.max(0, Math.min(100, Math.round((scores[d] + 4) / 12 * 100)));
+  });
+  
+  const total = dims.reduce((s, d) => s + normalized[d], 0);
+  const avg = total / 6;
+  
+  // Find max dimension
+  let maxDim = 'mouth';
+  let maxVal = 0;
+  dims.forEach(d => {
+    if (normalized[d] > maxVal) { maxVal = normalized[d]; maxDim = d; }
+  });
+  
+  // Find second max
+  let secondDim = 'sweat';
+  let secondVal = 0;
+  dims.forEach(d => {
+    if (d !== maxDim && normalized[d] > secondVal) { secondVal = normalized[d]; secondDim = d; }
+  });
+  
+  let resultKey;
+  
+  // Hidden result: all very low
+  if (avg < 15) {
+    resultKey = 'hidden_clean';
+  }
+  // All clean
+  else if (avg < 25) {
+    resultKey = 'fresh_human';
+  }
+  // All high
+  else if (avg > 65 && maxVal - Math.min(...dims.map(d => normalized[d])) < 30) {
+    resultKey = 'full_stink';
+  }
+  // Compound mild
+  else if (avg >= 25 && avg <= 45 && maxVal < 55) {
+    resultKey = 'compound_mild';
+  }
+  // Mouth + feet combo
+  else if (normalized.mouth > 60 && normalized.feet > 60 && normalized.sweat < 40) {
+    resultKey = 'mouth_feet_combo';
+  }
+  // Sweat + clothes combo
+  else if (normalized.sweat > 55 && normalized.clothes > 55) {
+    resultKey = 'sweat_clothes';
+  }
+  // Single dominant
+  else {
+    const dimMap = {
+      mouth: 'mouth_king',
+      sweat: 'sweat_lord',
+      clothes: 'clothes_archive',
+      feet: 'feet_legend',
+      home: 'home_flavor',
+      hair: 'oil_head'
+    };
+    resultKey = dimMap[maxDim] || 'compound_mild';
+  }
+  
+  const r = resultTypes[resultKey];
+  
+  // Render result
+  show('screen-result');
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = '';
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+  
+  // Smell breakdown bars
+  const smellNames = { mouth: '口气', sweat: '汗味', clothes: '衣物', feet: '足部', home: '居住', hair: '头发' };
+  const smellColors = { mouth: '#E25822', sweat: '#D4A82A', clothes: '#8B6914', feet: '#9E6B3A', home: '#6B8E4A', hair: '#8866AA' };
+  
+  let smellHTML = '<div class="r-smell-title">🧪 气味光谱分析</div>';
+  dims.forEach(d => {
+    const val = r.smells[d];
+    const color = smellColors[d];
+    smellHTML += `
+      <div class="r-smell-item">
+        <div class="r-smell-label">${smellNames[d]}</div>
+        <div class="r-smell-bar-bg">
+          <div class="r-smell-bar-fill" style="width:${val}%;background:${color}"></div>
+        </div>
+        <div class="r-smell-val">${val}%</div>
+      </div>`;
+  });
+  document.getElementById('r-smell').innerHTML = smellHTML;
+  
+  // Tips
+  document.getElementById('r-tips').innerHTML = `<div class="r-tips-title">🌿 变香香指南</div><div class="r-tips-list">${r.tips}</div>`;
+  
+  // Match
+  document.getElementById('r-match').innerHTML = `
+    <div class="r-match-card">
+      <div class="r-match-label">最佳拯救者</div>
+      <div class="r-match-icon">${r.bestMatch.icon}</div>
+      <div class="r-match-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="r-match-card">
+      <div class="r-match-label">致命组合</div>
+      <div class="r-match-icon">${r.worstMatch.icon}</div>
+      <div class="r-match-name">${r.worstMatch.name}</div>
+    </div>`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '你闻起来像什么 — 气味人格鉴定',
+      text: `我的气味类型是：${document.getElementById('r-word').textContent}！一个你大概不会想转发的测试结果，但还是测一下吧，很准的 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友（如果你敢）');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n你闻起来像什么 — 一个你大概不会想转发的测试结果。但还是测一下吧，很准的 👃';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制，发给朋友闻闻'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+</script>
+</body>
+</html>

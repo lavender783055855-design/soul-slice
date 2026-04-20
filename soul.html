@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你的灵魂在哪里住过 — 灵魂栖息地测试</title>
+<meta name="description" content="每个人内心都有一个「想回去，但从没去过」的地方。12道题，帮你找到它。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --serif: 'Noto Serif SC', 'Songti SC', serif;
+    --sans: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --bg: #F5F0EB;
+    --bg-card: #FFFFFF;
+    --text-primary: #2C2420;
+    --text-secondary: #8A7E74;
+    --text-light: #B5ADA5;
+    --accent: #6B8F71;
+    --accent-light: #E8F0E4;
+    --accent-warm: #D4A574;
+    --accent-warm-light: #F5EDE4;
+    --divider: #E5DDD4;
+    --shadow: 0 2px 20px rgba(44,36,32,0.06);
+    --shadow-lg: 0 8px 40px rgba(44,36,32,0.08);
+    --radius: 16px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; flex-direction: column; min-height: 100vh; padding: 60px 0 40px; }
+  .screen.active { display: flex; }
+
+  /* ===== LANDING ===== */
+  .landing-back {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-light);
+    text-decoration: none;
+    margin-bottom: 40px;
+    display: inline-block;
+    letter-spacing: 1px;
+  }
+  .landing-back:hover { color: var(--text-secondary); }
+
+  .landing-icon {
+    font-size: 48px;
+    margin-bottom: 32px;
+    filter: grayscale(20%);
+  }
+
+  .landing-pretitle {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .landing-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .landing-subtitle {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+  }
+
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--divider);
+    margin-bottom: 32px;
+  }
+
+  .landing-poem {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+
+  .landing-hint {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    line-height: 1.8;
+  }
+
+  .landing-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .landing-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px 0;
+    border: none;
+    border-radius: 100px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s var(--ease);
+  }
+  .landing-btn:active { transform: scale(0.97); }
+
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 16px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== QUESTIONS ===== */
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .q-progress {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+  }
+  .q-back {
+    font-size: 12px;
+    color: var(--text-light);
+    cursor: pointer;
+    background: none;
+    border: none;
+    letter-spacing: 1px;
+  }
+  .q-back:hover { color: var(--text-secondary); }
+
+  .q-progress-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--divider);
+    border-radius: 1px;
+    margin-bottom: 48px;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: width 0.5s var(--ease);
+  }
+
+  .q-scene {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+
+  .q-text {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 36px;
+    letter-spacing: 1px;
+  }
+
+  .q-options { display: flex; flex-direction: column; gap: 12px; }
+
+  .q-opt {
+    padding: 18px 20px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--divider);
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.25s var(--ease);
+    letter-spacing: 0.5px;
+  }
+  .q-opt:active { transform: scale(0.98); }
+  .q-opt:hover { border-color: var(--accent); background: var(--accent-light); }
+  .q-opt.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ===== LOADING ===== */
+  .load-screen {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .load-visual {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .load-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    opacity: 0;
+    animation: loadPulse 3s infinite;
+  }
+  .load-circle:nth-child(1) { width: 30px; height: 30px; top: 25px; left: 25px; animation-delay: 0s; }
+  .load-circle:nth-child(2) { width: 50px; height: 50px; top: 15px; left: 15px; animation-delay: 0.5s; }
+  .load-circle:nth-child(3) { width: 70px; height: 70px; top: 5px; left: 5px; animation-delay: 1s; }
+  .load-circle:nth-child(4) { width: 80px; height: 80px; top: 0; left: 0; animation-delay: 1.5s; }
+
+  @keyframes loadPulse {
+    0% { opacity: 0; transform: scale(0.8); }
+    30% { opacity: 0.6; }
+    100% { opacity: 0; transform: scale(1.2); }
+  }
+
+  .load-text {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 2;
+    letter-spacing: 2px;
+    min-height: 60px;
+  }
+
+  .load-sub {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 3px;
+    margin-top: 16px;
+  }
+
+  /* ===== RESULT ===== */
+  .r-screen { padding-top: 40px; }
+
+  .r-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--text-light);
+    margin-bottom: 24px;
+  }
+
+  .r-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 24px;
+    animation: cardIn 0.8s var(--ease) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  @keyframes cardIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .r-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+    filter: grayscale(10%);
+  }
+
+  .r-pretag {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+
+  .r-name {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+    line-height: 1.4;
+  }
+
+  .r-subtitle {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .r-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .r-tag {
+    padding: 4px 12px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .r-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--divider);
+    margin-bottom: 24px;
+  }
+
+  .r-poem {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--accent-light);
+    border-radius: 12px;
+    letter-spacing: 1px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .r-desc {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .r-dims {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .r-dim {
+    padding: 14px 16px;
+    background: var(--bg);
+    border-radius: 10px;
+  }
+  .r-dim-label {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .r-dim-bar {
+    height: 3px;
+    background: var(--divider);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .r-dim-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 1s var(--ease);
+  }
+
+  .r-match {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .r-match-item {
+    flex: 1;
+    padding: 14px;
+    background: var(--bg);
+    border-radius: 10px;
+    text-align: center;
+  }
+  .r-match-label {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .r-match-icon { font-size: 20px; margin-bottom: 4px; }
+  .r-match-name { font-size: 12px; color: var(--text-secondary); }
+
+  .r-quote-box {
+    padding: 20px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+  }
+
+  .r-rare {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  /* ===== ACTIONS ===== */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 60px;
+  }
+  .act-btn {
+    padding: 14px;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s var(--ease);
+  }
+  .act-btn:active { transform: scale(0.97); }
+  .act-btn.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .act-btn.secondary {
+    background: var(--bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--divider);
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: var(--text-primary);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: bottom 0.3s var(--ease);
+    z-index: 100;
+  }
+  .toast.show { bottom: 40px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 375px) {
+    .landing-title { font-size: 24px; }
+    .q-text { font-size: 17px; }
+    .r-name { font-size: 22px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <a class="landing-back" href="index.html">← 返回切片馆</a>
+    <div class="landing-icon">🌿</div>
+    <div class="landing-pretitle">人类灵魂切片馆 · 治愈篇</div>
+    <div class="landing-title">你的灵魂<br>在哪里住过</div>
+    <div class="landing-subtitle">灵 魂 栖 息 地 测 试</div>
+    <div class="landing-divider"></div>
+    <div class="landing-poem">
+      每个人心里都有一个地方，<br>
+      你没去过，但总觉得要回去。<br>
+      那里有你丢失的安静，<br>
+      和某个版本的自己。
+    </div>
+    <div class="landing-hint">
+      请在安静的时刻打开。<br>
+      12 道题，帮你找到那个一直在等你的地方。
+    </div>
+    <div class="landing-stats">
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">灵魂拷问</div></div>
+      <div class="stat-item"><div class="stat-num">14</div><div class="stat-label">栖息地</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">分钟旅程</div></div>
+    </div>
+    <button class="landing-btn" onclick="startTest()">
+      开始寻找 →
+    </button>
+    <div class="landing-note">🕯️ 建议带上耳机，在安静的地方完成</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen" id="screen-question">
+    <div class="q-header">
+      <div class="q-progress" id="q-progress">01 · 12</div>
+      <button class="q-back" onclick="prevQuestion()">← 上一题</button>
+    </div>
+    <div class="q-progress-bar"><div class="q-progress-fill" id="q-fill"></div></div>
+    <div class="q-scene" id="q-scene"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-options" id="q-options"></div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-visual">
+      <div class="load-circle"></div>
+      <div class="load-circle"></div>
+      <div class="load-circle"></div>
+      <div class="load-circle"></div>
+    </div>
+    <div class="load-text" id="load-text"></div>
+    <div class="load-sub">请稍候</div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你 的 灵 魂 栖 息 地</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-pretag" id="r-pretag"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-subtitle" id="r-subtitle"></div>
+      <div class="r-rare" id="r-rare"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-divider"></div>
+      <div class="r-poem" id="r-poem"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-match" id="r-match"></div>
+      <div class="r-quote-box">
+        <div class="r-quote" id="r-quote"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">再寻找一次</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接给朋友</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  灵魂栖息地测试
+  
+  四维框架：
+  S — 静谧度 (Silence)：你需要多安静的环境才能回到自己
+  O — 开阔度 (Openness)：你的灵魂偏爱广袤还是围拢
+  U — 根系感 (Underground)：你与土地/历史的连接深度
+  L — 光感 (Luminance)：你的内心偏向什么样的光
+*/
+
+const questions = [
+  {
+    scene: "关于安静",
+    text: "如果安静有形状，你觉得你需要的安静是什么样的？",
+    options: [
+      { text: "像雪落在雪上——一层一层的，完全没有声音", scores: { S: 3, O: 1 } },
+      { text: "像雨落在湖面——有声音，但那个声音本身就是安静", scores: { S: 2, U: 1 } },
+      { text: "像风穿过空房间——安静里带一点点寂寞", scores: { S: 1, L: 2 } },
+      { text: "像很多人在远处说话——模糊的热闹反而让我安心", scores: { O: 2, L: 1 } }
+    ]
+  },
+  {
+    scene: "关于光",
+    text: "哪一种光，让你觉得「啊，就是这个感觉」？",
+    options: [
+      { text: "清晨五六点，天刚亮，一切都是蓝灰色的", scores: { L: 3, S: 1 } },
+      { text: "午后三四点，阳光从侧面照过来，所有东西都镶了金边", scores: { L: 2, O: 1 } },
+      { text: "黄昏快结束时，天空最后一点橘色", scores: { L: 1, U: 2 } },
+      { text: "深夜只开一盏小灯，或者只有月光", scores: { S: 2, U: 1 } }
+    ]
+  },
+  {
+    scene: "关于归属",
+    text: "你有没有过这种感觉：到了一个从没来过的地方，却觉得「我回来了」？",
+    options: [
+      { text: "有，而且那个地方很空旷，天很大，人很少", scores: { O: 3, S: 1 } },
+      { text: "有，那个地方很旧，像有人住过很久然后离开了", scores: { U: 3, S: 1 } },
+      { text: "有，那个地方很温暖，像被什么包裹着", scores: { U: 1, L: 2, S: 1 } },
+      { text: "没有过，但我一直在找", scores: { O: 1, L: 1, S: 1, U: 1 } }
+    ]
+  },
+  {
+    scene: "关于独处",
+    text: "独处的时候，你的灵魂最像什么？",
+    options: [
+      { text: "一只站在岸边的鸟，看着水面发呆", scores: { O: 2, S: 2 } },
+      { text: "一棵很老的树，根扎得很深，不想动", scores: { U: 3, S: 1 } },
+      { text: "一团火，在黑暗里安静地烧着", scores: { L: 3, U: 1 } },
+      { text: "一朵云，飘着飘着就散了，也挺好", scores: { O: 3, L: 1 } }
+    ]
+  },
+  {
+    scene: "关于记忆",
+    text: "如果可以永远留在一种声音里，你选哪个？",
+    options: [
+      { text: "海浪——一下一下的，像地球在呼吸", scores: { O: 3, S: 1 } },
+      { text: "壁炉里的木头噼啪响——有什么东西在燃烧", scores: { L: 2, U: 2 } },
+      { text: "远处的钟声——每隔一段时间响一下，提醒你时间还在", scores: { U: 3, S: 1 } },
+      { text: "什么声音都没有——就是安静本身", scores: { S: 3, L: 1 } }
+    ]
+  },
+  {
+    scene: "关于温度",
+    text: "你的灵魂喜欢什么温度？",
+    options: [
+      { text: "微凉，像秋天清晨推开窗户的第一口空气", scores: { S: 2, O: 2 } },
+      { text: "温热，像被太阳晒了一下午的石头", scores: { L: 2, U: 2 } },
+      { text: "很冷，但有一个很暖的角落", scores: { S: 2, L: 2 } },
+      { text: "说不上来，但一定要有风", scores: { O: 3, L: 1 } }
+    ]
+  },
+  {
+    scene: "关于时间",
+    text: "如果有一个地方，时间过得特别慢，你希望那里是？",
+    options: [
+      { text: "一个没有信号的小岛，只有你和天空", scores: { O: 3, S: 2 } },
+      { text: "一座很旧的图书馆，书上有灰，窗外有雨", scores: { U: 3, S: 1 } },
+      { text: "一间看得到远山的小屋，傍晚有炊烟", scores: { U: 2, L: 2 } },
+      { text: "一辆很慢的火车，窗外一直在变", scores: { O: 2, L: 2 } }
+    ]
+  },
+  {
+    scene: "关于孤独",
+    text: "你觉得孤独是什么颜色？",
+    options: [
+      { text: "深蓝——像深海，安静、巨大、不需要解释", scores: { S: 3, O: 1 } },
+      { text: "暖黄——像一盏灯亮在没人的房间里", scores: { L: 3, U: 1 } },
+      { text: "灰白——像冬天的天空，不难过，就是空", scores: { O: 2, S: 2 } },
+      { text: "棕色——像老照片，有点褪色但还在", scores: { U: 3, L: 1 } }
+    ]
+  },
+  {
+    scene: "关于植物",
+    text: "如果你是一种植物，你会长在哪里？",
+    options: [
+      { text: "悬崖边——危险但看得到最远的风景", scores: { O: 3, L: 1 } },
+      { text: "老墙的缝隙里——没人种的，自己长出来的", scores: { U: 3, S: 1 } },
+      { text: "溪水旁边——总有水声陪着，不会太安静", scores: { S: 1, L: 2, U: 1 } },
+      { text: "有人家的院子里——被照顾着，也看着人来人往", scores: { L: 2, U: 2 } }
+    ]
+  },
+  {
+    scene: "关于治愈",
+    text: "什么东西最能治愈你？",
+    options: [
+      { text: "走很远很远的路，走到腿酸，脑子就空了", scores: { O: 3, S: 1 } },
+      { text: "摸到很旧的东西——木头、石头、老物件", scores: { U: 3, L: 1 } },
+      { text: "看到很美的光——日出、烛光、星星", scores: { L: 3, S: 1 } },
+      { text: "被窝里缩成一团，什么都不想", scores: { S: 3, U: 1 } }
+    ]
+  },
+  {
+    scene: "关于归去",
+    text: "如果有一天你很累很累了，你想回到哪里？",
+    options: [
+      { text: "一个只有风和草的地方，躺下来就是全世界", scores: { O: 3, S: 2 } },
+      { text: "一个有烟火气的老街，不认识的人在旁边吃面", scores: { U: 2, L: 2 } },
+      { text: "一个什么都没有的白房间，只有一扇窗", scores: { S: 3, L: 1 } },
+      { text: "不是一个地方，是一个人身边", scores: { L: 2, U: 1, O: 1 } }
+    ]
+  },
+  {
+    scene: "最后一个问题",
+    text: "闭上眼睛想一想——你的灵魂此刻在做什么？",
+    options: [
+      { text: "坐在某个高处，看着很远很远的地方", scores: { O: 3, L: 1 } },
+      { text: "蜷缩在一个角落里，终于可以不说话了", scores: { S: 3, U: 1 } },
+      { text: "在一条很旧的路上走着，不知道去哪，但不着急", scores: { U: 3, O: 1 } },
+      { text: "站在窗前，看光一点一点变化", scores: { L: 3, S: 1 } }
+    ]
+  }
+];
+
+// ===== 14 SOUL PLACES =====
+const resultTypes = {
+  "vast_ocean": {
+    icon: "🌊", name: "无人知晓的海岸线",
+    subtitle: "你的灵魂住在海边，大多数时候只有风来过",
+    pretag: "栖息地 · 开阔型",
+    rare: "TOP 3.2%",
+    tags: ["#海的孩子", "#需要很大的安静", "#一个人的地平线", "#风是唯一的朋友"],
+    poem: "你不是想去海边。\n你是想回到海边。\n那个从来没去过、\n但一直在等你的海边。",
+    desc: "你的灵魂需要非常大的空间才能舒展开来。小房间会让你窒息，嘈杂的人群会让你变小。你需要看到地平线——那条线不是风景，是你灵魂的呼吸线。海浪的声音对你来说不是背景音，而是某种和你频率一致的东西。你可能从小就喜欢往远处看，不是因为远处有什么，而是因为「远处」本身就让你安心。",
+    dims: { S: 70, O: 95, U: 30, L: 55 },
+    match: { icon: "🏔️", name: "云层之上的山脊" },
+    contrast: { icon: "📖", name: "时间停滞的旧书房" },
+    quote: "大海从不解释自己。它只是在那里，反复地，温柔地，把所有东西带走又送回来。"
+  },
+  "mountain_ridge": {
+    icon: "🏔️", name: "云层之上的山脊",
+    subtitle: "你的灵魂住在高处，那里空气很薄，但什么都看得清",
+    pretag: "栖息地 · 开阔型",
+    rare: "TOP 2.5%",
+    tags: ["#高处不胜寒", "#清醒是天赋也是诅咒", "#云在脚下", "#不需要观众"],
+    poem: "你往上走，不是为了征服。\n你往上走，是因为\n越高的地方越安静，\n越安静的地方越像家。",
+    desc: "你需要的不是远方，而是高处。高处意味着视野，视野意味着清醒，清醒意味着——你终于不用假装糊涂了。你是那种在人群中总觉得「我好像站在外面看着这一切」的人。不是冷漠，是你的默认视角就是俯瞰。这让你看得很清楚，也让你有时候很孤独。但你的灵魂在高处才能正常呼吸。",
+    dims: { S: 80, O: 90, U: 40, L: 65 },
+    match: { icon: "🌊", name: "无人知晓的海岸线" },
+    contrast: { icon: "🕯️", name: "壁炉旁的永恒黄昏" },
+    quote: "山不说话。但站在山上的人，慢慢也学会了不说话。然后发现，不说话的时候，听到的最多。"
+  },
+  "old_library": {
+    icon: "📖", name: "时间停滞的旧书房",
+    subtitle: "你的灵魂住在一间落满灰尘的房间里，每一粒灰尘都是故事",
+    pretag: "栖息地 · 根系型",
+    rare: "TOP 2.8%",
+    tags: ["#旧物收藏者", "#时间的朋友", "#灰尘也是风景", "#纸的味道是安全感"],
+    poem: "不是每一本书都要读完。\n有时候只是坐在它们中间，\n就够了。\n它们在，你就不是一个人。",
+    desc: "你和时间的关系很特别——你不怕它过去，你怕它消失。旧东西让你安心，不是因为怀旧，而是因为「存在过的证据」对你来说很重要。你的灵魂需要被很多层东西包裹着——书、记忆、老照片、木头的纹理。你不是活在过去的人，你只是需要确认「过去真的存在过」，才能安心地活在现在。",
+    dims: { S: 75, O: 20, U: 95, L: 45 },
+    match: { icon: "🕰️", name: "钟声回响的小镇" },
+    contrast: { icon: "🌊", name: "无人知晓的海岸线" },
+    quote: "世界上最安全的地方，是一间四周都是书的房间。那些书不会评判你，不会离开你，只是安静地陪你变老。"
+  },
+  "fireplace": {
+    icon: "🕯️", name: "壁炉旁的永恒黄昏",
+    subtitle: "你的灵魂住在一个温暖的角落，那里永远是傍晚",
+    pretag: "栖息地 · 光感型",
+    rare: "TOP 3.0%",
+    tags: ["#追光者", "#黄昏是你的黄金时刻", "#温暖但不灼热", "#需要一个角落"],
+    poem: "不要给我太多光。\n只要刚好够看见你的那一点就好。\n像壁炉。像黄昏。\n像一个人记得你时，眼睛里的那一下。",
+    desc: "你的灵魂对光非常敏感——不是需要很多光，而是需要「对的光」。太亮会让你不安，太暗会让你低落。你需要的是黄昏那种——温柔的、有点忧伤的、但绝对温暖的光。你是人群中那个永远在找「对的角落」的人：不是最显眼的位置，但一定是最舒服的。你相信温度比道理更重要。",
+    dims: { S: 60, O: 30, U: 65, L: 95 },
+    match: { icon: "🌙", name: "月光铺满的阁楼" },
+    contrast: { icon: "🏔️", name: "云层之上的山脊" },
+    quote: "壁炉不说话。但坐在它旁边的人，会开始对自己说真话。"
+  },
+  "moonlit_attic": {
+    icon: "🌙", name: "月光铺满的阁楼",
+    subtitle: "你的灵魂住在夜晚的最高处，和月亮很近",
+    pretag: "栖息地 · 静谧型",
+    rare: "TOP 2.0%",
+    tags: ["#月亮的房客", "#深夜清醒", "#安静的最高级", "#一个人的小宇宙"],
+    poem: "月光不属于任何人。\n但今晚，它恰好照到了你窗前。\n你没有做什么。\n你只是在。\n这就够了。",
+    desc: "你的灵魂在深夜最清醒，在月光下最放松。不是因为你是夜猫子，而是因为白天的世界太吵了——不只是声音的吵，是「被期待」的吵。你需要一个所有人都睡着了的时间，才能回到自己。月光对你来说不是浪漫，是一种许可——许可你什么都不做、什么都不是、只是安静地存在。",
+    dims: { S: 95, O: 55, U: 50, L: 70 },
+    match: { icon: "🕯️", name: "壁炉旁的永恒黄昏" },
+    contrast: { icon: "🌾", name: "风穿过的金色麦田" },
+    quote: "深夜三点的你，比白天任何时候的你都更真实。月亮知道。"
+  },
+  "wheat_field": {
+    icon: "🌾", name: "风穿过的金色麦田",
+    subtitle: "你的灵魂住在大地的表面，和风一起呼吸",
+    pretag: "栖息地 · 开阔型",
+    rare: "TOP 4.0%",
+    tags: ["#风的形状", "#广阔即治愈", "#大地的孩子", "#简单是奢侈品"],
+    poem: "风来了。\n麦子弯了一下。\n然后又直起来了。\n这就是活着的全部。",
+    desc: "你需要的东西其实非常简单——风、阳光、大地、一望无际。你的灵魂不需要精致的容器，它需要的是空间。城市让你皱眉，效率让你疲惫，你心里一直有一个声音在说：「够了，我只想站在一片空地上，什么都不想。」你是都市里的田野灵魂，现代世界里最稀缺的那种简单。",
+    dims: { S: 50, O: 95, U: 55, L: 75 },
+    match: { icon: "🌊", name: "无人知晓的海岸线" },
+    contrast: { icon: "📖", name: "时间停滞的旧书房" },
+    quote: "你不需要去任何地方。你只需要一片足够大的空地，和一阵足够真的风。"
+  },
+  "clock_town": {
+    icon: "🕰️", name: "钟声回响的小镇",
+    subtitle: "你的灵魂住在一个走得很慢的地方，那里的人不着急",
+    pretag: "栖息地 · 根系型",
+    rare: "TOP 3.5%",
+    tags: ["#时间的慢跑者", "#烟火气即安全感", "#老街比新城好", "#不着急的人最酷"],
+    poem: "钟响了。\n不是提醒你迟到了。\n是告诉你：\n你还在。时间还在。\n一切都还在。",
+    desc: "你的灵魂需要烟火气——不是那种新商场的烟火气，是那种老街、菜场、黄昏路灯下有人遛狗的烟火气。你需要确认「正常的生活还在继续」才能安心。你不排斥现代生活，但你的充电方式是回到更慢的节奏里：老店、老路、老朋友。你相信最好的东西都经得起时间，包括你自己。",
+    dims: { S: 45, O: 35, U: 90, L: 65 },
+    match: { icon: "📖", name: "时间停滞的旧书房" },
+    contrast: { icon: "🌊", name: "无人知晓的海岸线" },
+    quote: "真正的慢生活不是有钱了以后的选择，是一种灵魂的原始设定。"
+  },
+  "rain_window": {
+    icon: "🌧️", name: "听雨的窗前",
+    subtitle: "你的灵魂住在一扇窗户后面，窗外永远在下雨",
+    pretag: "栖息地 · 静谧型",
+    rare: "TOP 2.2%",
+    tags: ["#雨声就是安全感", "#窗户是最好的画框", "#看着但不参与", "#内心戏比雨还多"],
+    poem: "你不需要出去。\n你只需要一扇窗。\n窗外有雨就够了。\n雨替你说了所有你说不出的话。",
+    desc: "你和世界之间，永远隔着一层玻璃——不是因为冷漠，是因为你需要那层距离才能感受一切。太近会让你手足无措，太远会让你空虚。「隔着窗户看雨」是你灵魂最舒服的状态：安全的、温柔的、带一点点忧伤的旁观。你的内心世界比外面的雨还丰富，只是大部分时候你选择不说。",
+    dims: { S: 85, O: 40, U: 55, L: 60 },
+    match: { icon: "🌙", name: "月光铺满的阁楼" },
+    contrast: { icon: "🌾", name: "风穿过的金色麦田" },
+    quote: "雨不是天空在哭。雨是天空终于不用假装晴天了。"
+  },
+  "forest_path": {
+    icon: "🌲", name: "走不完的林间小路",
+    subtitle: "你的灵魂住在一条路上，不在起点，不在终点，在路上",
+    pretag: "栖息地 · 根系型",
+    rare: "TOP 3.0%",
+    tags: ["#永远在路上", "#过程比目的地重要", "#树是最好的陪伴", "#迷路也是一种到达"],
+    poem: "你不需要知道终点在哪。\n你只需要继续走。\n路会告诉你的。\n它一直都在告诉你。",
+    desc: "你的灵魂不是在「某个地方」最安定，而是在「走着」的时候最安定。停下来反而让你焦虑。你不需要目的地，你需要的是「正在前往」的感觉。林间小路是你灵魂的完美隐喻——不宽、不直、看不到尽头、但每一步都有新的东西。你是那种「答案会在路上出现」的人，而且它们真的会出现。",
+    dims: { S: 55, O: 65, U: 80, L: 50 },
+    match: { icon: "🕰️", name: "钟声回响的小镇" },
+    contrast: { icon: "🌙", name: "月光铺满的阁楼" },
+    quote: "所有走过的路都不会白走。就算迷路了——尤其是迷路的那些。"
+  },
+  "white_room": {
+    icon: "🤍", name: "什么都没有的白房间",
+    subtitle: "你的灵魂住在一个极简的空间里，只有你和一扇窗",
+    pretag: "栖息地 · 静谧型",
+    rare: "TOP 1.5%",
+    tags: ["#极简灵魂", "#少就是多", "#安静的最终形态", "#留白即治愈"],
+    poem: "把所有的东西都拿走。\n名字、身份、期待、恐惧。\n全部拿走。\n剩下的那个——\n就是你。",
+    desc: "你的灵魂需要的东西比任何人都少。不是因为你冷淡，而是因为太多东西会让你找不到自己。你需要大面积的留白——空间的留白、时间的留白、关系的留白。一间只有窗户的白房间对别人来说是空荡的，对你来说是完整的。你很早就发现了一件事：减少不是失去，是回到本来的样子。",
+    dims: { S: 95, O: 60, U: 20, L: 55 },
+    match: { icon: "🌧️", name: "听雨的窗前" },
+    contrast: { icon: "🕰️", name: "钟声回响的小镇" },
+    quote: "空房间不空。它装满了安静。而安静，是这个世界上最贵的东西。"
+  },
+  "slow_train": {
+    icon: "🚂", name: "永远到不了的慢火车",
+    subtitle: "你的灵魂住在一趟车上，窗外的风景一直在变",
+    pretag: "栖息地 · 光感型",
+    rare: "TOP 2.8%",
+    tags: ["#在路上", "#窗外比目的地好看", "#永恒的旅途", "#流动是一种安定"],
+    poem: "不要问我去哪里。\n我也不知道。\n但窗外很好看。\n而且我还有时间。",
+    desc: "你和大多数人不一样——别人需要「到达」才能安心，你需要「在路上」才能安心。停下来反而让你不知所措。你的灵魂是流动的，它不属于任何一个地方，它属于「地方和地方之间」。慢火车的窗户是你的电影屏幕——每一帧都不一样，每一帧都刚好够看。你享受的不是风景，是风景在变化这件事本身。",
+    dims: { S: 45, O: 75, U: 35, L: 85 },
+    match: { icon: "🌾", name: "风穿过的金色麦田" },
+    contrast: { icon: "📖", name: "时间停滞的旧书房" },
+    quote: "最好的旅途是没有目的地的那种。因为这样你就永远不会迟到。"
+  },
+  "garden_morning": {
+    icon: "🌸", name: "清晨五点的花园",
+    subtitle: "你的灵魂住在天刚亮的时候，那一刻世界只属于你",
+    pretag: "栖息地 · 光感型",
+    rare: "TOP 3.5%",
+    tags: ["#晨间灵魂", "#露水的味道", "#世界还没醒", "#你是第一个看到光的人"],
+    poem: "五点钟。\n花还没有完全打开。\n露水还在。\n一切都还来得及。\n包括你。",
+    desc: "你的灵魂在清晨最清透。不是因为你是早起的人（也许你根本不是），而是因为「天刚亮」这件事对你有一种魔法：一切都还没有被弄脏、被消耗、被定义。清晨五点的世界是一张白纸，而你是第一个在上面呼吸的人。你相信开始，相信重新来过，相信每一天都可以不一样。",
+    dims: { S: 55, O: 50, U: 45, L: 95 },
+    match: { icon: "🕯️", name: "壁炉旁的永恒黄昏" },
+    contrast: { icon: "🌙", name: "月光铺满的阁楼" },
+    quote: "每一个清晨都是一次温柔的重启。你什么都没做错，你只是需要一个新的开始。"
+  },
+  "stone_temple": {
+    icon: "🪨", name: "没有名字的旧神殿",
+    subtitle: "你的灵魂住在一个非常非常古老的地方，那里的石头比记忆更持久",
+    pretag: "栖息地 · 根系型",
+    rare: "TOP 1.8%",
+    tags: ["#古老的新朋友", "#石头比人可靠", "#时间的见证者", "#根扎在千年以前"],
+    poem: "石头不会走。\n石头不会变。\n石头不会让你失望。\n所以你的灵魂选择了石头。",
+    desc: "你的灵魂非常古老——不是说你老成，而是你和「恒久不变的东西」有一种天然的亲近。你走进一座旧建筑会觉得被接住，摸到老石头会觉得被理解。快速变化的世界让你疲惫，不是因为你跟不上，而是因为你的灵魂运行在一个更慢的频率上。你在寻找的不是新鲜感，是「不会消失的东西」。",
+    dims: { S: 70, O: 45, U: 95, L: 35 },
+    match: { icon: "🌲", name: "走不完的林间小路" },
+    contrast: { icon: "🚂", name: "永远到不了的慢火车" },
+    quote: "有些东西存在了一千年，不是因为它们坚硬，而是因为它们从不假装是别的东西。"
+  },
+  "starry_desert": {
+    icon: "✨", name: "铺满星星的沙漠",
+    subtitle: "你的灵魂住在最空旷的地方——白天什么都没有，晚上全是星星",
+    pretag: "栖息地 · 隐藏",
+    rare: "TOP 0.3%",
+    tags: ["#隐藏栖息地", "#极致空旷", "#沙漠里的星河", "#矛盾的完美平衡"],
+    poem: "白天是虚无。\n夜晚是繁华。\n你的灵魂\n两个都要。",
+    desc: "你是一个极其矛盾的人——需要极致的空旷，也需要极致的璀璨。需要最彻底的孤独，也需要最壮观的连接。沙漠白天什么都没有，热到让人绝望；但一到夜晚，整个银河都铺在你头顶。你的灵魂就是这样：在极端和极端之间摆渡。大部分人只能理解你的一面，但沙漠的星空能理解你的全部。这是最稀有的灵魂栖息地——因为它要求你同时拥抱虚无和丰盈。",
+    dims: { S: 85, O: 95, U: 60, L: 80 },
+    match: { icon: "🏔️", name: "云层之上的山脊" },
+    contrast: { icon: "🤍", name: "什么都没有的白房间" },
+    quote: "沙漠不是空的。它只是把所有的丰盛都留给了夜晚。就像你——把最好的自己都留给了最少的人。"
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+const answers = [];
+const scores = { S: 0, O: 0, U: 0, L: 0 };
+
+// ===== FUNCTIONS =====
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTest() {
+  currentQ = 0;
+  answers.length = 0;
+  scores.S = 0; scores.O = 0; scores.U = 0; scores.L = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  show('screen-question');
+  const q = questions[currentQ];
+  document.getElementById('q-progress').textContent = `${String(currentQ + 1).padStart(2, '0')} · ${questions.length}`;
+  document.getElementById('q-fill').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+  document.getElementById('q-scene').textContent = q.scene;
+  document.getElementById('q-text').textContent = q.text;
+
+  const container = document.getElementById('q-options');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-opt';
+    if (answers[currentQ] === i) div.classList.add('selected');
+    div.textContent = opt.text;
+    div.onclick = () => selectOption(i);
+    container.appendChild(div);
+  });
+}
+
+function selectOption(idx) {
+  // Remove old scores if re-answering
+  if (answers[currentQ] !== undefined) {
+    const oldScores = questions[currentQ].options[answers[currentQ]].scores;
+    for (const k in oldScores) scores[k] -= oldScores[k];
+  }
+
+  answers[currentQ] = idx;
+  const newScores = questions[currentQ].options[idx].scores;
+  for (const k in newScores) scores[k] += newScores[k];
+
+  // Highlight
+  document.querySelectorAll('.q-opt').forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+
+  setTimeout(() => {
+    if (currentQ < questions.length - 1) {
+      currentQ++;
+      showQuestion();
+    } else {
+      showLoading();
+    }
+  }, 300);
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    showQuestion();
+  }
+}
+
+function showLoading() {
+  show('screen-loading');
+  const steps = [
+    "在记忆的褶皱里寻找你的坐标……",
+    "倾听你灵魂深处的回声……",
+    "比对十四种栖息地的频率……",
+    "找到了。它一直在等你。"
+  ];
+  let i = 0;
+  const el = document.getElementById('load-text');
+  el.textContent = steps[0];
+  const timer = setInterval(() => {
+    i++;
+    if (i < steps.length) {
+      el.textContent = steps[i];
+    } else {
+      clearInterval(timer);
+      showResult();
+    }
+  }, 1200);
+}
+
+function showResult() {
+  const { S, O, U, L } = scores;
+  const total = S + O + U + L;
+
+  let resultKey;
+
+  // Hidden result: very high on ALL dimensions
+  if (S >= 15 && O >= 15 && U >= 10 && L >= 10) {
+    resultKey = 'starry_desert';
+  }
+  // S dominant
+  else if (S >= O && S >= U && S >= L) {
+    if (O > U && O > L) resultKey = 'moonlit_attic';
+    else if (U > L) resultKey = 'rain_window';
+    else resultKey = 'white_room';
+  }
+  // O dominant
+  else if (O >= S && O >= U && O >= L) {
+    if (S > U && S > L) resultKey = 'mountain_ridge';
+    else if (L > U) resultKey = 'wheat_field';
+    else resultKey = 'vast_ocean';
+  }
+  // U dominant
+  else if (U >= S && U >= O && U >= L) {
+    if (S > O && S > L) resultKey = 'old_library';
+    else if (L > O) resultKey = 'forest_path';
+    else if (O > L) resultKey = 'stone_temple';
+    else resultKey = 'clock_town';
+  }
+  // L dominant
+  else if (L >= S && L >= O && L >= U) {
+    if (O > S && O > U) resultKey = 'slow_train';
+    else if (U > S) resultKey = 'fireplace';
+    else resultKey = 'garden_morning';
+  }
+  else {
+    resultKey = 'rain_window';
+  }
+
+  const r = resultTypes[resultKey];
+
+  show('screen-result');
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-pretag').textContent = r.pretag;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-subtitle').textContent = r.subtitle;
+  document.getElementById('r-rare').innerHTML = `✦ 稀有度 ${r.rare}`;
+  document.getElementById('r-poem').textContent = r.poem;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  // Tags
+  const tagsEl = document.getElementById('r-tags');
+  tagsEl.innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  // Dims
+  const dimLabels = { S: '静谧度', O: '开阔度', U: '根系感', L: '光感' };
+  const dimsEl = document.getElementById('r-dims');
+  dimsEl.innerHTML = Object.entries(r.dims).map(([k, v]) => `
+    <div class="r-dim">
+      <div class="r-dim-label">${dimLabels[k]} ${v}%</div>
+      <div class="r-dim-bar"><div class="r-dim-fill" style="width:0%"></div></div>
+    </div>
+  `).join('');
+  setTimeout(() => {
+    dimsEl.querySelectorAll('.r-dim-fill').forEach((bar, i) => {
+      bar.style.width = Object.values(r.dims)[i] + '%';
+    });
+  }, 300);
+
+  // Match
+  document.getElementById('r-match').innerHTML = `
+    <div class="r-match-item">
+      <div class="r-match-label">灵魂邻居</div>
+      <div class="r-match-icon">${r.match.icon}</div>
+      <div class="r-match-name">${r.match.name}</div>
+    </div>
+    <div class="r-match-item">
+      <div class="r-match-label">平行宇宙</div>
+      <div class="r-match-icon">${r.contrast.icon}</div>
+      <div class="r-match-name">${r.contrast.name}</div>
+    </div>
+  `;
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '你的灵魂在哪里住过',
+      text: `我的灵魂栖息地是：${document.getElementById('r-name').textContent}。来找到你的灵魂一直在等你的地方 🌿`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n你的灵魂在哪里住过 — 灵魂栖息地测试 🌿\n每个人心里都有一个「想回去，但从没去过」的地方。';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+</body>
+</html>

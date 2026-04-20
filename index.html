@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>人类灵魂切片馆</title>
+<meta name="description" content="人类灵魂切片馆 — 班味浓度鉴定 / NBTI牛逼类型指标 / 关起门来·居家真面目 / DARK心之暗面，把你的灵魂切开看看里面装的什么">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F7F5F0;
+    --bg-card: #FFFFFF;
+    --bg-warm: #F0ECE3;
+    --bg-tag: #EDE9E0;
+    --accent: #8B7355;
+    --accent-light: #A89279;
+    --accent-warm: #C4A87C;
+    --accent-soft: #D4C5A9;
+    --text-primary: #2C2C2C;
+    --text-secondary: #6B6560;
+    --text-tertiary: #9E9892;
+    --text-light: #B8B2AA;
+    --border: #E8E4DD;
+    --border-light: #F0ECE6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+    --radius: 20px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  /* Background texture */
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c5a9' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    width: 100%;
+    padding-top: 64px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .header-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+
+  .header-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 32px auto;
+  }
+
+  /* ===== Section Label ===== */
+  .section-label {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+  .section-label span {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===== Test Cards ===== */
+  .test-cards {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .test-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .test-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-soft);
+  }
+  .test-card:active {
+    transform: translateY(-1px);
+  }
+
+  .test-card .card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .test-card:nth-child(1) .card-badge {
+    background: #F0ECE3;
+    color: var(--accent);
+  }
+  .test-card:nth-child(2) .card-badge {
+    background: #EDE3F0;
+    color: #7B5598;
+  }
+  .test-card:nth-child(3) .card-badge {
+    background: #E3F0EB;
+    color: #4A8B6F;
+  }
+  .test-card:nth-child(4) .card-badge {
+    background: #FDE8DF;
+    color: #C75C3A;
+  }
+  .test-card:nth-child(5) .card-badge {
+    background: #E1E5F0;
+    color: #4A5A8A;
+  }
+  .test-card:nth-child(6) .card-badge {
+    background: #FFE8D0;
+    color: #D4722A;
+  }
+
+  .card-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .card-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin-bottom: 24px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .card-meta-item {
+    text-align: center;
+  }
+  .card-meta-num {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .card-meta-label {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .card-enter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 24px;
+    background: var(--text-primary);
+    border-radius: 100px;
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+  }
+  .test-card:nth-child(2) .card-enter {
+    background: #4A3560;
+  }
+  .test-card:nth-child(3) .card-enter {
+    background: #2D6B50;
+  }
+  .test-card:nth-child(4) .card-enter {
+    background: #C75C3A;
+  }
+  .test-card:nth-child(5) .card-enter {
+    background: #4A5A8A;
+  }
+  .test-card:nth-child(6) .card-enter {
+    background: #D4722A;
+  }
+  .card-enter .arrow {
+    font-size: 14px;
+    transition: transform 0.2s ease;
+  }
+  .test-card:hover .card-enter .arrow {
+    transform: translateX(4px);
+  }
+
+  /* ===== NEW Badge ===== */
+  .new-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 3px 10px;
+    background: #FF6B6B;
+    color: white;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    width: 100%;
+    text-align: center;
+    padding: 24px 0 48px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+  .footer-text {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    line-height: 2;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    letter-spacing: 3px;
+    margin-top: 8px;
+  }
+
+  /* ===== Coming Soon Cards ===== */
+  .coming-soon {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .coming-card {
+    width: 100%;
+    background: var(--bg-warm);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0.65;
+  }
+  .coming-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+  .coming-info {
+    flex: 1;
+  }
+  .coming-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+  .coming-desc {
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+  .coming-tag {
+    padding: 3px 10px;
+    background: var(--bg-tag);
+    border-radius: 100px;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 375px) {
+    .header-title { font-size: 28px; }
+    .card-title { font-size: 24px; }
+    .app { padding: 0 20px; }
+  }
+
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-label">◆ 灵魂切片馆</div>
+    <div class="header-title">人类灵魂切片馆</div>
+    <div class="header-sub">
+      把你的灵魂切开看看<br>
+      里面装的到底是什么
+    </div>
+    <div class="header-divider"></div>
+  </div>
+
+  <!-- Section: Available Tests -->
+  <div class="section-label"><span>灵魂切片</span></div>
+
+  <div class="test-cards">
+
+    <!-- Card 1: BWPI -->
+    <a class="test-card" href="bwpi.html">
+      <div class="card-badge">◆ 经典测试</div>
+      <span class="card-icon">🧪</span>
+      <div class="card-title">班味浓度鉴定</div>
+      <div class="card-name">你的班味有多重</div>
+      <div class="card-desc">
+        MBTI 测的是你的性格，这个测的是你的命。<br>
+        12 道灵魂拷问，鉴定你属于 16 种班味物种中的哪一种。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">16</div>
+          <div class="card-meta-label">班味物种</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">3</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        开始鉴定
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 2: NBTI -->
+    <a class="test-card" href="nbti.html">
+      <div class="card-badge">◆ 热门测试</div>
+      <span class="card-icon">🔥</span>
+      <div class="card-title">NBTI</div>
+      <div class="card-name">牛逼类型指标</div>
+      <div class="card-desc">
+        MBTI 测你是什么人，NBTI 测你「觉得自己有多牛逼」。<br>
+        10 道题，揭开你内心深处的牛逼人格。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">10</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">16</div>
+          <div class="card-meta-label">牛逼人格</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">2</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        开始鉴定
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 3: 关起门来 -->
+    <a class="test-card" href="shhi.html">
+      <div class="card-badge">◆ 热门测试</div>
+      <span class="card-icon">🏠</span>
+      <div class="card-title">关起门来</div>
+      <div class="card-name">居家真面目鉴定</div>
+      <div class="card-desc">
+        门一关，你就不是你了。<br>
+        10 道题，揭开你在家「不为人知」的隐藏习惯。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">10</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">居家物种</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">2</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        开始鉴定
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 4: DARK -->
+    <a class="test-card" href="dark.html">
+      <div class="card-badge">◆ 热门测试</div>
+      <span class="card-icon">😈</span>
+      <div class="card-title">DARK</div>
+      <div class="card-name">心之暗面</div>
+      <div class="card-desc">
+        你的善良我们都知道了，现在聊聊你那些小心思吧。<br>
+        10 道题，揪出你心里那只可爱的小恶魔。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">10</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">小恶魔</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">2</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        唤醒小恶魔
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 5: EMOI -->
+    <a class="test-card" href="emoi.html">
+      <div class="new-badge">NEW</div>
+      <div class="card-badge">◆ 新测试</div>
+      <span class="card-icon">💀</span>
+      <div class="card-title">今晚几点emo</div>
+      <div class="card-name">emo 浓度鉴定</div>
+      <div class="card-desc">
+        快乐是假的 · emo是真的。<br>
+        10 道题，测测你的emo级别到底有多深。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">10</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">emo物种</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">2</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        开始鉴定
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 6: DSQI -->
+    <a class="test-card" href="dsqi.html">
+      <div class="new-badge">NEW</div>
+      <div class="card-badge">◆ 新测试</div>
+      <span class="card-icon">🍿</span>
+      <div class="card-title">干饭搭子鉴定</div>
+      <div class="card-name">电子榨菜品味测试</div>
+      <div class="card-desc">
+        干饭一分钟，选片两小时。<br>
+        10 道题，测测你是哪种电子榨菜物种。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">10</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">榨菜物种</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">2</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        开始鉴定
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 7: WTFI -->
+    <a class="test-card" href="wtfi.html">
+      <div class="new-badge">NEW</div>
+      <div class="card-badge">◆ 哲学特别篇</div>
+      <span class="card-icon">🌀</span>
+      <div class="card-title">万物鉴定</div>
+      <div class="card-name">灵魂商品形态学</div>
+      <div class="card-desc">
+        如果你的灵魂被拿去典当，当铺老板会把你摆在哪个货架？<br>
+        12 道荒诞拷问，鉴定你在平行宇宙的商品形态。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">荒诞拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">灵魂形态</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">3</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        开始鉴定 →
+        <span class="arrow"></span>
+      </div>
+    </a>
+
+    <!-- Card 8: SOUL -->
+    <a class="test-card" href="soul.html">
+      <div class="new-badge">NEW</div>
+      <div class="card-badge">◆ 治愈篇</div>
+      <span class="card-icon">🌿</span>
+      <div class="card-title">你的灵魂在哪里住过</div>
+      <div class="card-name">灵魂栖息地测试</div>
+      <div class="card-desc">
+        每个人心里都有一个「想回去，但从没去过」的地方。<br>
+        12 道题，帮你找到那个一直在等你的地方。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">14</div>
+          <div class="card-meta-label">栖息地</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">3</div>
+          <div class="card-meta-label">分钟旅程</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        开始寻找 →
+        <span class="arrow"></span>
+      </div>
+    </a>
+
+    <!-- Card 9: BOOM -->
+    <a class="test-card" href="boom.html">
+      <div class="new-badge">NEW</div>
+      <div class="card-badge">◆ 爆炸篇</div>
+      <span class="card-icon">💣</span>
+      <div class="card-title">你是什么炸弹</div>
+      <div class="card-name">生气模式鉴定</div>
+      <div class="card-desc">
+        每个人都会炸，但炸的方式千差万别。<br>
+        10 道题，测出你的专属爆炸方式。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">10</div>
+          <div class="card-meta-label">导火索</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">炸弹类型</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">2</div>
+          <div class="card-meta-label">分钟引爆</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        点燃导火索 →
+        <span class="arrow"></span>
+      </div>
+    </a>
+
+    <!-- Card 10: SMELL -->
+    <a class="test-card" href="smell.html">
+      <div class="new-badge">NEW</div>
+      <div class="card-badge">◆ 勇者限定</div>
+      <span class="card-icon">👃</span>
+      <div class="card-title">你闻起来像什么</div>
+      <div class="card-name">气味人格鉴定</div>
+      <div class="card-desc">
+        一个你大概不会想要转发的测试结果。<br>
+        但还是测一下吧，很准的。
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <div class="card-meta-num">15</div>
+          <div class="card-meta-label">灵魂拷问</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">12</div>
+          <div class="card-meta-label">气味物种</div>
+        </div>
+        <div class="card-meta-item">
+          <div class="card-meta-num">3</div>
+          <div class="card-meta-label">分钟完成</div>
+        </div>
+      </div>
+      <div class="card-enter">
+        我不怕 · 开始鉴定 →
+        <span class="arrow"></span>
+      </div>
+    </a>
+
+  </div>
+  <div class="footer">
+    <div class="footer-text">
+      本系列测试纯属娱乐 · 但可能过于真实<br>
+      如有雷同 · 说明你确实是这样的人
+    </div>
+    <div class="footer-brand">人类灵魂切片馆</div>
+  </div>
+
+</div>
+
+</body>
+</html>

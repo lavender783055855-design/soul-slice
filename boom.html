@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你是什么炸弹 — 生气模式鉴定</title>
+<meta name="description" content="当你生气时，你会怎么炸？10道题，测出你的专属爆炸方式。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FFF8F0;
+    --bg-card: #FFFFFF;
+    --bg-warm: #FFE8D6;
+    --bg-tag: #FFD7B5;
+    --accent: #E25822;
+    --accent-light: #F07040;
+    --accent-warm: #FF9966;
+    --accent-soft: #FFBB99;
+    --text-primary: #2C1810;
+    --text-secondary: #6B4A3A;
+    --text-tertiary: #9E7A66;
+    --text-light: #B89A88;
+    --border: #F0DDD0;
+    --border-light: #F5EAE2;
+    --shadow-sm: 0 1px 3px rgba(180,80,30,0.04);
+    --shadow-md: 0 4px 20px rgba(180,80,30,0.06);
+    --shadow-lg: 0 8px 40px rgba(180,80,30,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFBB99' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 20px; left: 20px; z-index: 50;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 14px;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .back-btn:hover { background: var(--bg-warm); }
+
+  /* ===== LANDING ===== */
+  .landing-label {
+    font-size: 12px; letter-spacing: 4px;
+    color: var(--text-tertiary);
+    margin-bottom: 40px;
+  }
+  .landing-icon { font-size: 72px; margin-bottom: 24px; }
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 32px; font-weight: 900;
+    color: var(--text-primary);
+    letter-spacing: 4px; margin-bottom: 8px;
+    text-align: center;
+  }
+  .landing-logo-sub {
+    font-size: 14px; letter-spacing: 6px;
+    color: var(--text-tertiary); margin-bottom: 20px;
+  }
+  .landing-divider {
+    width: 40px; height: 1px;
+    background: var(--border);
+    margin: 0 auto 24px;
+  }
+  .landing-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 36px;
+    max-width: 280px;
+  }
+  .landing-meta {
+    display: flex; gap: 32px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .landing-meta-item .num {
+    font-family: var(--serif);
+    font-size: 28px; font-weight: 700;
+    color: var(--text-primary);
+  }
+  .landing-meta-item .label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+  }
+  .start-btn {
+    width: 100%; max-width: 300px;
+    padding: 16px; border: none;
+    border-radius: 100px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 15px; font-weight: 500;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(226,88,34,0.25);
+  }
+  .start-btn:active { transform: scale(0.97); }
+
+  /* ===== QUESTION ===== */
+  .q-progress {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .q-bar-wrap {
+    width: 100%; height: 3px;
+    background: var(--border-light);
+    border-radius: 2px;
+    margin-bottom: 40px; overflow: hidden;
+  }
+  .q-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px; font-weight: 600;
+    text-align: center;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 320px;
+  }
+  .q-options { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .q-opt {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-light);
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+  .q-opt:active { transform: scale(0.98); }
+  .q-opt:hover { border-color: var(--accent-warm); background: var(--bg-warm); }
+
+  /* ===== LOADING ===== */
+  .load-text {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 32px;
+    line-height: 1.8;
+  }
+  .load-dots {
+    display: flex; gap: 8px;
+    margin-bottom: 32px;
+  }
+  .load-dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  .load-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .load-dots span:nth-child(3) { animation-delay: 0.4s; }
+  .load-dots span:nth-child(4) { animation-delay: 0.6s; }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  .load-steps {
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 2;
+  }
+
+  /* ===== RESULT ===== */
+  .r-screen { padding-top: 40px; }
+  .r-label {
+    font-size: 12px; letter-spacing: 4px;
+    color: var(--text-tertiary);
+    margin-bottom: 20px;
+  }
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md);
+    padding: 36px 28px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .r-icon { font-size: 56px; margin-bottom: 16px; }
+  .r-code {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-light);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    opacity: 0.6;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 10px;
+    margin-bottom: 6px;
+    text-indent: 10px;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 24px; font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px; letter-spacing: 1px; font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px; letter-spacing: 0.5px; font-weight: 500;
+  }
+  .r-divider { width: 30px; height: 1px; background: var(--border); margin: 0 auto 24px; }
+  .r-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 2;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    font-style: italic;
+    line-height: 1.8;
+    padding: 16px;
+    background: var(--bg-warm);
+    border-radius: 12px;
+    border-left: 3px solid var(--accent-soft);
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .r-dims {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .r-dim {
+    background: var(--bg-warm);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .r-dim-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .r-dim-bar-wrap {
+    width: 100%; height: 4px;
+    background: var(--border-light);
+    border-radius: 2px; overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .r-dim-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .r-dim-val {
+    font-family: var(--serif);
+    font-size: 16px; font-weight: 700;
+    color: var(--accent);
+  }
+  .r-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 24px; }
+  .r-tag {
+    padding: 4px 10px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--accent);
+  }
+  .r-match {
+    display: flex; gap: 12px;
+    margin-bottom: 16px; width: 100%;
+  }
+  .r-match-card {
+    flex: 1;
+    background: var(--bg-warm);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .r-match-title {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .r-match-icon { font-size: 20px; }
+  .r-match-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .actions { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .act-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .act-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(226,88,34,0.25);
+  }
+  .act-btn.secondary {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .act-btn:active { transform: scale(0.97); }
+
+  .toast {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-primary);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 26px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 11px; }
+    .r-word { font-size: 36px; letter-spacing: 6px; }
+    .r-name { font-size: 20px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+
+<a class="back-btn" href="index.html">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 爆炸篇</div>
+    <div class="landing-icon">💣</div>
+    <div class="landing-logo">你是什么炸弹</div>
+    <div class="landing-logo-sub">生 气 模 式 鉴 定</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      每个人都会炸，但炸的方式千差万别。<br>
+      有人是核弹，有人是哑炮，<br>
+      有人炸完自己先哭了。<br><br>
+      10 道题，测测你的专属爆炸方式。
+    </div>
+    <div class="landing-meta">
+      <div class="landing-meta-item">
+        <div class="num">10</div>
+        <div class="label">导火索</div>
+      </div>
+      <div class="landing-meta-item">
+        <div class="num">12</div>
+        <div class="label">炸弹类型</div>
+      </div>
+      <div class="landing-meta-item">
+        <div class="num">2</div>
+        <div class="label">分钟引爆</div>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startTest()">点燃导火索 →</button>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen" id="screen-question">
+    <div class="q-progress" id="q-progress"></div>
+    <div class="q-bar-wrap"><div class="q-bar" id="q-bar"></div></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-options" id="q-options"></div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen" id="screen-loading">
+    <div class="load-text">正在计算你的爆炸当量...</div>
+    <div class="load-dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的爆炸鉴定结果</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-match" id="r-match"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  你是什么炸弹 — 生气模式鉴定
+  
+  四维框架 B-O-O-M：
+  B — 爆发力 (Blast)：生气时的瞬间强度
+  O — 波及面 (Outreach)：炸到多少无辜群众
+  O2 — 持续度 (Overtime)：气多久才能消
+  M — 杀伤方式 (Method)：用什么方式伤害（高=嘴炮 低=冷暴力）
+*/
+
+const questions = [
+  {
+    text: "朋友迟到了40分钟，\n你等得已经快石化了。\n你的第一反应是？",
+    options: [
+      { text: "微笑着说「没事没事」，但已经在心里写了一篇3000字的控诉文", scores: { B: -1, M: -1 } },
+      { text: "打电话过去：「你再不来我就走了啊？？？」声音大到隔壁桌都听到了", scores: { B: 2, O: 1, M: 1 } },
+      { text: "不打电话，直接走，然后发一条朋友圈「人间清醒：不等了」", scores: { B: 1, O: 2, M: -1 } },
+      { text: "见到对方后疯狂输出：「你知道我等了多久吗」持续念叨至少20分钟", scores: { B: 1, O2: 2, M: 2 } }
+    ]
+  },
+  {
+    text: "同事甩锅甩到你头上了。\n老板还信了。\n你的内心活动是？",
+    options: [
+      { text: "表面冷静，但下班后在家对着空气开始自言自语模拟吵架", scores: { B: -1, O2: 2, M: -1 } },
+      { text: "当场指出来：「这不是我负责的，麻烦确认一下」声音平稳但杀气很重", scores: { B: 1, M: 1 } },
+      { text: "回到工位开始打字，一份详细的邮件CC全组，证据链完整，人狠话不多", scores: { B: 1, O: 2, M: -1 } },
+      { text: "直接爆：「你说什么？！这明明是你做的！」全办公室安静三秒", scores: { B: 2, O: 2, M: 2 } }
+    ]
+  },
+  {
+    text: "网购到手的东西\n和图片完全不一样。\n你会？",
+    options: [
+      { text: "默默退货，给差评的时候字数超过800字，配图12张，堪比论文答辩", scores: { O2: 2, M: 1, O: 1 } },
+      { text: "直接打客服电话，用一种很有礼貌但让人害怕的语气说「麻烦你跟我解释一下」", scores: { B: 1, M: 2 } },
+      { text: "拍个对比视频发社交平台，@官方账号，让全世界来评评理", scores: { B: 2, O: 2, M: 1 } },
+      { text: "算了算了不想生气了……然后一个人在沙发上越想越气越想越气", scores: { B: -1, O2: 2, M: -1 } }
+    ]
+  },
+  {
+    text: "有人在公共场合\n大声外放短视频。\n你？",
+    options: [
+      { text: "用比TA更大的声音放一首「请闭嘴」类型的歌曲", scores: { B: 2, M: 2, O: 1 } },
+      { text: "走过去轻轻说「不好意思请戴耳机」但全身发抖", scores: { B: -1, M: 1 } },
+      { text: "不说话，但疯狂盯着对方看，用眼神传递杀意", scores: { B: 1, M: -1 } },
+      { text: "戴上自己的降噪耳机，在心里把对方骂了800遍", scores: { B: -1, O2: 1, M: -1 } }
+    ]
+  },
+  {
+    text: "你精心准备的方案\n被领导一句「重做」打回。\n你的反应是？",
+    options: [
+      { text: "嗯嗯好的没问题（回到工位后疯狂喝水防止自己哭出来）", scores: { B: -1, O2: 2, M: -1 } },
+      { text: "当场追问：「请问具体是哪里需要调整？」语气礼貌但内含火药", scores: { B: 1, M: 1 } },
+      { text: "回去重做，但在方案每一页的角落都藏了一个很小的吐槽", scores: { B: -1, O2: 1, M: -1 } },
+      { text: "回到家跟朋友吐槽两小时，把领导从小学到退休的槽点都安排了", scores: { B: 1, O: 1, O2: 2, M: 2 } }
+    ]
+  },
+  {
+    text: "排队30分钟，\n马上到你了，\n有人突然插队。\n你会？",
+    options: [
+      { text: "大声说「不好意思请排队」确保方圆10米都听到了", scores: { B: 2, O: 2, M: 2 } },
+      { text: "轻轻拍TA肩膀：「后面排的」微笑但不到达眼底", scores: { B: 1, M: 1 } },
+      { text: "不说话但身体前倾，用物理方式把队伍位置夺回来", scores: { B: 1, M: -1 } },
+      { text: "算了别吵了……然后回家跟对象复述这件事复述到对象睡着", scores: { B: -1, O2: 2, M: 1 } }
+    ]
+  },
+  {
+    text: "对象/好朋友\n忘了你的生日。\n你？",
+    options: [
+      { text: "不说，等TA想起来——如果想不起来就记一辈子", scores: { B: -1, O2: 2, M: -1 } },
+      { text: "直接说「你是不是忘了什么」然后开始念经念到TA后悔出生", scores: { B: 1, O2: 2, M: 2 } },
+      { text: "发一条状态：「有些事不需要别人记得，自己给自己过吧」阴阳怪气拉满", scores: { B: 1, O: 2, M: -1 } },
+      { text: "气到直接买了一堆东西：「行，我自己对自己好」然后边吃蛋糕边哭", scores: { B: 2, M: -1 } }
+    ]
+  },
+  {
+    text: "生气之后，\n你通常多久能消气？",
+    options: [
+      { text: "5分钟。炸完就忘了，甚至自己先笑出来", scores: { O2: -2, B: 2 } },
+      { text: "几个小时。需要独处一会儿，吃点东西就好了", scores: { O2: 0 } },
+      { text: "好几天。表面恢复了但心里还在反复回放", scores: { O2: 2, M: -1 } },
+      { text: "几周到几个月。不是记仇，是选择性记忆太好", scores: { O2: 3, B: -1 } }
+    ]
+  },
+  {
+    text: "如果你的生气有一种颜色，\n你觉得是？",
+    options: [
+      { text: "鲜红色——热烈、直接、来得快去得也快", scores: { B: 2, M: 2, O2: -1 } },
+      { text: "深紫色——闷闷的、暗暗的、看不出来但很浓", scores: { B: -1, M: -1, O2: 2 } },
+      { text: "荧光橙——炸裂、醒目、方圆百里都知道我在气", scores: { B: 2, O: 2, M: 2 } },
+      { text: "冰蓝色——冷、安静、但让人脊背发凉", scores: { B: 1, M: -2, O2: 1 } }
+    ]
+  },
+  {
+    text: "你生气的时候\n最常说的一句话是？",
+    options: [
+      { text: "「没事没事」（有事有事有大事）", scores: { B: -2, M: -2, O2: 2 } },
+      { text: "「你说什么？？你再说一遍？？」", scores: { B: 2, M: 2 } },
+      { text: "「行，可以，好的」（三连阴阳怪气）", scores: { B: 1, M: -1, O: 1 } },
+      { text: "（什么也不说，直接走，留一个让人害怕的背影）", scores: { B: 1, M: -2 } }
+    ]
+  }
+];
+
+// ===== 12 BOMB TYPES =====
+const resultTypes = {
+  "nuclear": {
+    icon: "☢️", code: "BOOM-01", name: "核弹级选手",
+    word: "全场蒸发",
+    label: "爆炸界天花板", rare: "TOP 0.5%",
+    desc: "你生气的时候就像核弹发射——没有预警，没有协商，直接蘑菇云。你的愤怒是全方位、无差别的，一炸就是方圆百里，无论路人、同事、朋友还是外卖小哥都可能被波及。好消息是你炸完就忘了，坏消息是别人不会忘。你的怒吼可以当防空警报用，你的摔门声可以当地震预警。但你也是所有炸弹里最真实的——起码你从不憋着。",
+    dims: { B: 95, O: 92, O2: 30, M: 88 },
+    tags: ["#人形核弹", "#无差别爆炸", "#炸完就忘", "#全场蒸发"],
+    quote: "「我不是针对谁，我是说在座的各位——算了我都针对。」",
+    bestMatch: { icon: "💨", name: "哑炮选手" },
+    worstMatch: { icon: "🧊", name: "冰系杀手" }
+  },
+  "sniper": {
+    icon: "🎯", code: "BOOM-02", name: "精准狙击手",
+    word: "一击必杀",
+    label: "冷静到可怕", rare: "TOP 1.0%",
+    desc: "你生气的方式是——不吵不闹，平静地说出一句能让对方失眠三天的话。你是所有炸弹类型里最危险的，因为你从不浪费弹药。你的愤怒不是火山爆发，而是手术刀。你清楚地知道对方的弱点在哪，然后精准地、优雅地、带着微笑地——扎进去。被你怼过的人事后回想起来都会冒冷汗。",
+    dims: { B: 75, O: 40, O2: 60, M: 95 },
+    tags: ["#精准打击", "#微笑杀人", "#一句话致命", "#冷暴力鼻祖"],
+    quote: "「我不跟你吵，我只说事实——但事实比吵架更痛。」",
+    bestMatch: { icon: "☢️", name: "核弹级选手" },
+    worstMatch: { icon: "💣", name: "延时炸弹" }
+  },
+  "delayed": {
+    icon: "💣", code: "BOOM-03", name: "延时炸弹",
+    word: "秋后算账",
+    label: "记忆力惊人", rare: "TOP 1.2%",
+    desc: "你的愤怒不会当场爆发——它会被你小心翼翼地收好、归档、编号、存入大脑的「仇恨数据库」。可能三天后、三个月后甚至三年后，在某个看似无关的场景里，你会突然冷不丁地来一句「对了，上次那件事……」。你从不忘记任何一笔账。你的记仇能力可以用来当会议纪要员。",
+    dims: { B: 30, O: 35, O2: 98, M: 50 },
+    tags: ["#延时引爆", "#三年后翻旧账", "#人形记仇本", "#从不真正消气"],
+    quote: "「我没有生气。我只是在等一个合适的时机。」",
+    bestMatch: { icon: "🌋", name: "沉默火山" },
+    worstMatch: { icon: "🎆", name: "仙女棒选手" }
+  },
+  "volcano": {
+    icon: "🌋", code: "BOOM-04", name: "沉默火山",
+    word: "憋到喷发",
+    label: "压力锅本锅", rare: "TOP 0.8%",
+    desc: "你是那种平时怎么惹都不生气的人——不是因为你脾气好，而是因为你在攒怒气值。你的愤怒像岩浆一样在地底下默默翻涌，外面看着一片祥和。直到某天有人做了一件微不足道的小事（比如没盖牙膏盖），你就突然爆发了，把过去三年的所有委屈一次性喷出来。旁边的人都惊了：「不就是个牙膏盖吗？」",
+    dims: { B: 90, O: 70, O2: 85, M: 60 },
+    tags: ["#平时好说话", "#攒怒气值", "#终极爆发", "#牙膏盖事件"],
+    quote: "「不是因为牙膏盖。是因为牙膏盖加上你之前做的387件事。」",
+    bestMatch: { icon: "🎯", name: "精准狙击手" },
+    worstMatch: { icon: "😢", name: "自爆选手" }
+  },
+  "fireworks": {
+    icon: "🎆", code: "BOOM-05", name: "烟花型选手",
+    word: "灿烂但短暂",
+    label: "来去如风", rare: "TOP 2.0%",
+    desc: "你生气的样子像放烟花——又大又响又好看，但持续时间大概30秒。你是所有炸弹类型里最没有杀伤力的，因为你炸完自己就先笑了。你会大喊大叫、会摔东西（通常是不值钱的东西）、会说一些狠话，但五分钟后你就开始说「刚才我是不是太过分了」然后主动道歉。你的愤怒来得快去得更快，像一场暴雨——猛烈但短暂。",
+    dims: { B: 92, O: 55, O2: 10, M: 85 },
+    tags: ["#五分钟消气", "#炸完先道歉", "#雷声大雨点小", "#心软本软"],
+    quote: "「我刚才说的都不算！我不是那个意思！别生气啊你别生气！」",
+    bestMatch: { icon: "🧊", name: "冰系杀手" },
+    worstMatch: { icon: "💣", name: "延时炸弹" }
+  },
+  "ice": {
+    icon: "🧊", code: "BOOM-06", name: "冰系杀手",
+    word: "无声冻结",
+    label: "冷到结霜", rare: "TOP 1.5%",
+    desc: "你生气的方式是——不说话。不是「我不想说」，是「我决定让你在我的沉默里反省」。你的冷暴力可以让室温下降10度。你不吵不闹，但你的「嗯」「哦」「随便」三连combo比任何一句脏话都有杀伤力。跟你吵架最可怕的不是你说了什么，而是你什么都不说。对方会开始疯狂猜测：「TA到底在想什么？」答案是：在想怎么让你猜更久。",
+    dims: { B: 25, O: 30, O2: 80, M: 10 },
+    tags: ["#冷暴力宗师", "#嗯哦随便", "#沉默是最大的武器", "#让你自己悟"],
+    quote: "「我没有生气。（但你最好自己想想你做了什么。）」",
+    bestMatch: { icon: "🎆", name: "烟花型选手" },
+    worstMatch: { icon: "☢️", name: "核弹级选手" }
+  },
+  "self_destruct": {
+    icon: "😢", code: "BOOM-07", name: "自爆选手",
+    word: "炸到自己",
+    label: "先伤己再伤人", rare: "TOP 1.0%",
+    desc: "你生气的时候最先受伤的人是——你自己。你的愤怒不是向外爆炸，而是向内坍缩。你会先红眼眶，然后开始想「是不是我的问题」，然后越想越委屈，最后变成一边哭一边骂对方一边骂自己的混乱状态。你的杀伤力其实很强，因为看到你哭的人都会产生巨大的内疚感——比被骂一顿还难受。",
+    dims: { B: 45, O: 20, O2: 75, M: 15 },
+    tags: ["#气哭选手", "#先委屈后生气", "#眼泪是武器", "#自我消耗型"],
+    quote: "「我不是在生你的气，我是在生自己的气——为什么我又生气了。」",
+    bestMatch: { icon: "🌋", name: "沉默火山" },
+    worstMatch: { icon: "🎯", name: "精准狙击手" }
+  },
+  "social_bomb": {
+    icon: "📱", code: "BOOM-08", name: "社交平台轰炸机",
+    word: "发圈控诉",
+    label: "让全世界评理", rare: "TOP 1.8%",
+    desc: "你生气的第一反应不是跟当事人说——是打开社交媒体。你会发一条精心构造的朋友圈/微博，不点名但所有人都知道在说谁，配上一段似乎很有哲理的文字和一首伤感的歌。你的愤怒需要观众，你的委屈需要被看见。你不在乎能不能解决问题，你在乎的是「全世界都知道我受了委屈」。",
+    dims: { B: 60, O: 98, O2: 65, M: 55 },
+    tags: ["#朋友圈阴阳师", "#全世界都知道", "#不点名但你懂", "#让公众评理"],
+    quote: "「今天学到了一个道理。有些人真的不值得。（配图：一杯咖啡加一首伤感音乐）」",
+    bestMatch: { icon: "💣", name: "延时炸弹" },
+    worstMatch: { icon: "💨", name: "哑炮选手" }
+  },
+  "dud": {
+    icon: "💨", code: "BOOM-09", name: "哑炮选手",
+    word: "算了算了",
+    label: "佛系到极致", rare: "TOP 2.5%",
+    desc: "你是「炸弹」里最特殊的类型——因为你根本炸不响。不是你不生气，是你生气到一半会突然觉得「好累啊算了吧」。你的怒气会在到达嘴边的时候自动打折，说出来的永远是「没事没事」「算了算了」「都行都行」。你是朋友眼中的好脾气天花板，但你自己知道，你只是觉得生气太累了。",
+    dims: { B: 8, O: 10, O2: 40, M: 12 },
+    tags: ["#算了算了", "#没事没事", "#佛系到底", "#生气好累"],
+    quote: "「我本来想炸的，但想了想还是省点力气吧。」",
+    bestMatch: { icon: "☢️", name: "核弹级选手" },
+    worstMatch: { icon: "📱", name: "社交平台轰炸机" }
+  },
+  "nagging": {
+    icon: "🔁", code: "BOOM-10", name: "复读机轰炸",
+    word: "说到你怕",
+    label: "唐僧本僧", rare: "TOP 2.0%",
+    desc: "你生气的方式不是一次性爆炸——而是持续的、不间断的、像念经一样的反复输出。同一件事你能翻来覆去说50遍，每次都加一个新的角度、新的细节、新的控诉。对方已经道歉了30次，你还在说。不是你不想停，是你的嘴一旦打开就关不上了。你的杀伤力不在于单次伤害，而在于DPS——持续输出伤害。",
+    dims: { B: 55, O: 50, O2: 90, M: 95 },
+    tags: ["#复读机模式", "#同一件事说50遍", "#唐僧附体", "#持续输出"],
+    quote: "「而且你知道吗，上次那件事，还有上上次，还有去年那次——」",
+    bestMatch: { icon: "🧊", name: "冰系杀手" },
+    worstMatch: { icon: "🎆", name: "烟花型选手" }
+  },
+  "passive": {
+    icon: "🙂", code: "BOOM-11", name: "阴阳怪气大师",
+    word: "笑里藏刀",
+    label: "表面和气", rare: "TOP 1.5%",
+    desc: "你从不「生气」——你只是「有点想法」。你的愤怒全部藏在微笑和礼貌的措辞后面：「行，可以，好的，都听你的，没问题，随便你」。每一个字都不带脏字，但每一个字都在杀人。你是语言艺术的大师，你的阴阳怪气能力可以开个培训班。跟你吵架最恐怖的是——你全程都在笑。",
+    dims: { B: 40, O: 55, O2: 70, M: 30 },
+    tags: ["#行可以好的", "#阴阳怪气", "#微笑杀人", "#你品你细品"],
+    quote: "「没关系呀，我完全理解你的选择。（但你最好也理解一下后果。）」",
+    bestMatch: { icon: "😢", name: "自爆选手" },
+    worstMatch: { icon: "🔁", name: "复读机轰炸" }
+  },
+  "sparkler": {
+    icon: "✨", code: "BOOM-12", name: "仙女棒选手",
+    word: "气成可爱",
+    label: "生气都在撒娇", rare: "TOP 3.0%",
+    desc: "你生气的样子不但没有攻击力——反而让人觉得可爱。你会跺脚、会嘟嘴、会说「哼！不理你了！」但30秒后就自己凑过来了。你是所有炸弹类型里最没有杀伤力的，你的「爆炸」就像仙女棒——闪闪亮亮的，完全不危险，看着还挺好看。你的朋友们已经学会了在你生气的时候递上一杯奶茶，然后一切问题解决。",
+    dims: { B: 20, O: 15, O2: 5, M: 40 },
+    tags: ["#气成撒娇", "#奶茶能解决一切", "#毫无杀伤力", "#可爱到犯规"],
+    quote: "「哼！我生气了！……好啦好啦那个奶茶是给我的吗？」",
+    bestMatch: { icon: "🔁", name: "复读机轰炸" },
+    worstMatch: { icon: "🌋", name: "沉默火山" }
+  }
+};
+
+// ===== ENGINE =====
+let currentQ = 0;
+let scores = { B: 0, O: 0, O2: 0, M: 0 };
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { B: 0, O: 0, O2: 0, M: 0 };
+  showQuestion();
+}
+
+function showQuestion() {
+  show('screen-question');
+  const q = questions[currentQ];
+  document.getElementById('q-progress').textContent = `${String(currentQ + 1).padStart(2, '0')} / ${String(questions.length).padStart(2, '0')}`;
+  document.getElementById('q-bar').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+  document.getElementById('q-text').textContent = q.text;
+  const optC = document.getElementById('q-options');
+  optC.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(i);
+    optC.appendChild(btn);
+  });
+}
+
+function selectOption(i) {
+  const opt = questions[currentQ].options[i];
+  for (const [k, v] of Object.entries(opt.scores || {})) {
+    scores[k] = (scores[k] || 0) + v;
+  }
+  currentQ++;
+  if (currentQ < questions.length) {
+    showQuestion();
+  } else {
+    showLoading();
+  }
+}
+
+function showLoading() {
+  show('screen-loading');
+  const steps = [
+    "检测你的怒气值...",
+    "分析你的爆炸半径...",
+    "计算你的冷暴力指数...",
+    "评估你的消气速度...",
+    "匹配你的炸弹类型...",
+    "⚠️ 危险等级评估完毕"
+  ];
+  const stepsEl = document.getElementById('load-steps');
+  stepsEl.innerHTML = '';
+  steps.forEach((s, i) => {
+    setTimeout(() => {
+      stepsEl.innerHTML += s + '<br>';
+    }, i * 500);
+  });
+  setTimeout(showResult, 3200);
+}
+
+function showResult() {
+  const { B, O, O2, M } = scores;
+  const total = B + O + O2 + M;
+
+  let resultKey;
+
+  // All high — nuclear
+  if (B >= 5 && O >= 5 && M >= 5) {
+    resultKey = 'nuclear';
+  }
+  // All low — dud
+  else if (total <= 0) {
+    resultKey = 'dud';
+  }
+  // High B, low O2 — fireworks
+  else if (B >= 4 && O2 <= 1) {
+    resultKey = 'fireworks';
+  }
+  // Low B, low M — ice
+  else if (B <= 0 && M <= 0) {
+    resultKey = 'ice';
+  }
+  // Low B, high O2 — delayed
+  else if (B <= 1 && O2 >= 5) {
+    resultKey = 'delayed';
+  }
+  // High O2, low B — volcano
+  else if (O2 >= 4 && B <= 2 && B >= 1) {
+    resultKey = 'volcano';
+  }
+  // Low B, negative M — self_destruct
+  else if (B <= 1 && M <= -1) {
+    resultKey = 'self_destruct';
+  }
+  // High O — social_bomb
+  else if (O >= 5) {
+    resultKey = 'social_bomb';
+  }
+  // High M, high O2 — nagging
+  else if (M >= 4 && O2 >= 3) {
+    resultKey = 'nagging';
+  }
+  // Mid range, negative M — passive
+  else if (M <= 0 && O2 >= 2) {
+    resultKey = 'passive';
+  }
+  // High M, low B — sniper
+  else if (M >= 3 && B <= 2) {
+    resultKey = 'sniper';
+  }
+  // Low everything — sparkler
+  else if (total <= 4 && B <= 2) {
+    resultKey = 'sparkler';
+  }
+  // Fallback
+  else {
+    const keys = Object.keys(resultTypes);
+    // Weighted random based on scores
+    if (B >= O && B >= O2 && B >= M) resultKey = M >= 3 ? 'nuclear' : 'fireworks';
+    else if (O2 >= B && O2 >= O && O2 >= M) resultKey = B >= 3 ? 'volcano' : 'delayed';
+    else if (O >= B && O >= O2 && O >= M) resultKey = 'social_bomb';
+    else if (M >= B && M >= O && M >= O2) resultKey = B >= 3 ? 'sniper' : 'nagging';
+    else resultKey = 'passive';
+  }
+
+  const r = resultTypes[resultKey];
+  show('screen-result');
+
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = r.code;
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { B: '爆发力', O: '波及面', O2: '持续度', M: '嘴炮值' };
+  const dimsEl = document.getElementById('r-dims');
+  dimsEl.innerHTML = '';
+  for (const [k, label] of Object.entries(dimLabels)) {
+    const v = r.dims[k];
+    dimsEl.innerHTML += `
+      <div class="r-dim">
+        <div class="r-dim-label">${label}</div>
+        <div class="r-dim-bar-wrap"><div class="r-dim-bar" style="width:0%"></div></div>
+        <div class="r-dim-val">${v}</div>
+      </div>`;
+  }
+  setTimeout(() => {
+    dimsEl.querySelectorAll('.r-dim-bar').forEach((bar, i) => {
+      bar.style.width = Object.values(r.dims)[i] + '%';
+    });
+  }, 200);
+
+  const tagsEl = document.getElementById('r-tags');
+  tagsEl.innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  const matchEl = document.getElementById('r-match');
+  matchEl.innerHTML = `
+    <div class="r-match-card">
+      <div class="r-match-title">最佳灭火器</div>
+      <div class="r-match-icon">${r.bestMatch.icon}</div>
+      <div class="r-match-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="r-match-card">
+      <div class="r-match-title">火上浇油</div>
+      <div class="r-match-icon">${r.worstMatch.icon}</div>
+      <div class="r-match-name">${r.worstMatch.name}</div>
+    </div>`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: '你是什么炸弹 — 生气模式鉴定',
+      text: `我的爆炸类型是：${document.getElementById('r-word').textContent} ${document.getElementById('r-name').textContent}！来测测你生气时会怎么炸 💣`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\n你是什么炸弹 — 每个人都会炸，但炸的方式千差万别';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+</script>
+</body>
+</html>

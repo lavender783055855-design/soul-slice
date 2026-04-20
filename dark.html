@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DARK 心之暗面</title>
+<meta name="description" content="DARK — Devil's Adorable Rascal Kit — 你内心住着哪只小恶魔？可爱的那种。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FFF5F0;
+    --bg-card: #FFFFFF;
+    --bg-warm: #FDE8DF;
+    --bg-tag: #FDDDD1;
+    --accent: #C75C3A;
+    --accent-light: #D97B5A;
+    --accent-warm: #E8A088;
+    --accent-soft: #F0C4B5;
+    --text-primary: #2C2220;
+    --text-secondary: #6B5650;
+    --text-tertiary: #9E8A82;
+    --text-light: #B8AAA2;
+    --border: #F0DDD5;
+    --border-light: #F5E8E2;
+    --shadow-sm: 0 1px 3px rgba(120,50,30,0.04);
+    --shadow-md: 0 4px 20px rgba(120,50,30,0.06);
+    --shadow-lg: 0 8px 40px rgba(120,50,30,0.08);
+    --radius: 16px;
+    --serif: 'Noto Serif SC', 'Georgia', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .bg-texture {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F0C4B5' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ===== LANDING ===== */
+  .landing-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .landing-logo {
+    font-family: var(--serif);
+    font-size: 76px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .landing-logo-sub {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 8px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .landing-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .landing-desc {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .landing-tagline {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 56px;
+    font-style: italic;
+  }
+
+  .landing-meta {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+  .meta-item { text-align: center; }
+  .meta-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .meta-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .btn-start {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px 32px;
+    background: var(--accent);
+    border: none;
+    border-radius: 100px;
+    color: #FFF5F0;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-start:active { transform: translateY(0); }
+
+  .landing-note {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== QUESTION ===== */
+  .q-screen {
+    justify-content: flex-start;
+    padding-top: 48px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .progress-idx {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+  }
+  .progress-pct {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .progress-track {
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .q-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-sm);
+    animation: cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-emoji { font-size: 36px; margin-bottom: 20px; }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-opt {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .q-opt:hover {
+    background: var(--bg-warm);
+    border-color: var(--accent-soft);
+    color: var(--text-primary);
+    transform: translateX(4px);
+  }
+  .q-opt:active { transform: translateX(2px); }
+  .q-opt.selected {
+    background: var(--bg-warm);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .q-opt-idx {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .q-opt:hover .q-opt-idx { opacity: 1; }
+
+  /* ===== LOADING ===== */
+  .load-screen { text-align: center; }
+
+  .load-indicator {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .load-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+  .load-dot:nth-child(1) { top: 0; left: 20px; animation-delay: 0s; }
+  .load-dot:nth-child(2) { top: 20px; right: 0; animation-delay: 0.2s; }
+  .load-dot:nth-child(3) { bottom: 0; left: 20px; animation-delay: 0.4s; }
+  .load-dot:nth-child(4) { top: 20px; left: 0; animation-delay: 0.6s; }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; background: var(--accent-soft); }
+    50% { transform: scale(1.5); opacity: 1; background: var(--accent); }
+  }
+
+  .load-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .load-sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+  .load-steps {
+    text-align: left;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .load-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    opacity: 0;
+    animation: stepIn 0.4s ease forwards;
+  }
+  .load-step .icon {
+    color: var(--accent);
+    font-size: 11px;
+  }
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESULT ===== */
+  .r-screen {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .r-label {
+    display: inline-flex;
+    padding: 5px 14px;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .r-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    animation: resultIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  @keyframes resultIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .r-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    animation: gentleBob 3s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .r-code {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .r-word {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+    opacity: 0.85;
+    text-indent: 12px;
+  }
+  .r-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .r-rarity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .r-label-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .r-rare-text {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .r-divider {
+    width: 32px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 24px;
+  }
+  .r-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: left;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+  }
+
+  .r-dims { width: 100%; margin-bottom: 28px; }
+  .dim-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dim-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    width: 56px;
+    text-align: right;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+  .dim-track {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tag);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .dim-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0;
+  }
+  .dim-val {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    width: 28px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .r-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .r-tag {
+    padding: 5px 14px;
+    background: var(--bg-tag);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  .r-quote {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-tertiary);
+    padding: 20px 24px;
+    border-left: 2px solid var(--accent-soft);
+    margin-bottom: 28px;
+    text-align: left;
+    line-height: 1.9;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .r-compat {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+  }
+  .compat-card {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .compat-label {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .compat-emoji { font-size: 28px; margin-bottom: 6px; }
+  .compat-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .act-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+  .act-btn.primary {
+    background: var(--accent);
+    color: #FFF5F0;
+  }
+  .act-btn.secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .act-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .act-btn:active { transform: translateY(0); }
+
+  .toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text-primary);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--bg);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .confetti-piece {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+    opacity: 0.6;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+  }
+
+  @media (max-width: 375px) {
+    .landing-logo { font-size: 56px; }
+    .q-text { font-size: 16px; }
+    .r-code { font-size: 28px; }
+    .r-word { font-size: 40px; letter-spacing: 8px; }
+    .app { padding: 0 20px; }
+  }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<a class="back-btn" href="index.html" title="返回首页">←</a>
+
+<div class="app">
+
+  <!-- ===== LANDING ===== -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-label">人类灵魂切片馆 · 第四弹</div>
+    <div class="landing-logo">DARK</div>
+    <div class="landing-logo-sub">心之暗面</div>
+    <div class="landing-divider"></div>
+    <div class="landing-desc">
+      Devil's Adorable Rascal Kit<br>
+      每个人心里都住着一只小恶魔<br>
+      它不坏，只是有点调皮
+    </div>
+    <div class="landing-tagline">"你的善良我们都知道了，现在聊聊你那些小心思吧"</div>
+    <div class="landing-meta">
+      <div class="meta-item">
+        <div class="meta-num">10</div>
+        <div class="meta-label">灵魂拷问</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">12</div>
+        <div class="meta-label">小恶魔</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">4</div>
+        <div class="meta-label">暗面维度</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startTest()">唤醒小恶魔</button>
+    <div class="landing-note">本测试不含真正的恶意 · 如有被冒犯 · 那说明测得挺准</div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div class="screen q-screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-idx" id="progress-idx">01 / 10</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-emoji" id="q-emoji"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="screen load-screen" id="screen-loading">
+    <div class="load-indicator">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+    <div class="load-title">正在召唤你心里的小恶魔</div>
+    <div class="load-sub">别紧张，它很可爱的（大概）</div>
+    <div class="load-steps" id="load-steps"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen r-screen" id="screen-result">
+    <div class="r-label">你的 DARK 鉴定结果</div>
+    <div class="r-card" id="r-card">
+      <div class="r-icon" id="r-icon"></div>
+      <div class="r-code" id="r-code"></div>
+      <div class="r-word" id="r-word"></div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-rarity" id="r-rarity"></div>
+      <div class="r-divider"></div>
+      <div class="r-desc" id="r-desc"></div>
+      <div class="r-dims" id="r-dims"></div>
+      <div class="r-tags" id="r-tags"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="r-compat" id="r-compat"></div>
+    </div>
+    <div class="actions">
+      <button class="act-btn primary" onclick="shareResult()">保存结果图分享</button>
+      <button class="act-btn secondary" onclick="retakeTest()">重新测试</button>
+      <button class="act-btn secondary" onclick="copyLink()">复制链接</button>
+      <button class="act-btn secondary" onclick="location.href='index.html'">← 返回切片馆</button>
+    </div>
+
+    <!-- 作者信息 -->
+    <div style="width:100%;margin-top:40px;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-family:var(--serif);font-size:14px;color:var(--text-secondary);line-height:2.2;margin-bottom:8px;">最治愈当代人的，往往不是弗洛伊德，<br>而是一句「原来你也是个废物」。</p>
+      <p style="font-size:13px;color:var(--text-tertiary);line-height:2;margin-bottom:24px;">喜欢研究心理学和哲学的设计师一枚，<br>如果某句话恰好戳中了你，<br>让你在无聊的工位上笑出了声，<br>那我也会很开心。</p>
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 24px;"></div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">☕️ 欢迎长按下方赞赏码<br>请这个熬夜发电的打工人喝杯咖啡</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:20px;">你的每一份打赏，都是我抵抗这个荒诞世界的弹药。</p>
+      <img src="IMG_5903.jpg" alt="赞赏码" style="width:180px;height:180px;border-radius:12px;margin:0 auto 24px;display:block;">
+      <div style="width:32px;height:1px;background:var(--border);margin:0 auto 20px;"></div>
+      <p style="font-size:12px;color:var(--text-tertiary);line-height:2;">✉️ 品牌定制 / 商业合作请联系微信<br><span style="color:var(--accent);font-weight:500;">783055855@qq.com</span></p>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;letter-spacing:0.5px;">（接不无聊的品牌，做不无聊的测试）</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  DARK — Devil's Adorable Rascal Kit
+  心之暗面 · 你心里住着哪只小恶魔
+  
+  四维框架：
+  D — Drama 戏精值：内心戏/制造小混乱的倾向
+  A — Avoidance 逃避力：拖延/回避/假装没看到
+  R — Revenge 腹黑值：嘴上不说心里记账/小报复
+  K — Kleptopleasure 偷快感：偷偷做的让自己爽的事
+*/
+
+const questions = [
+  {
+    emoji: "📱",
+    text: "同事发了条朋友圈，配文很矫情，你的第一反应是？",
+    options: [
+      { text: "截图发给好朋友，配文「来鉴赏一下」——嘴上说不好，手很诚实", scores: { R: 3, K: 1 } },
+      { text: "默默点个赞，心里疯狂吐槽——维持表面和平是成年人的基本素养", scores: { R: 2, A: 1 } },
+      { text: "当没看到，划走——我对别人的生活真的没有那么多意见（真的吗？）", scores: { A: 3 } },
+      { text: "在评论区真诚回复「说得真好」，然后在小群里复述给大家听", scores: { D: 3, R: 2 } }
+    ]
+  },
+  {
+    emoji: "⏰",
+    text: "闹钟响了，但你不想起床。你对闹钟做了什么？",
+    options: [
+      { text: "设了8个闹钟，然后一个一个关掉——这是我和闹钟之间的日常拉锯战", scores: { A: 3, K: 1 } },
+      { text: "关掉之后假装睡着了——这样迟到就不是我的错，是闹钟的错", scores: { A: 3, D: 1 } },
+      { text: "起来了，但会用极慢的速度做每一件事——用磨蹭对抗不想上班的命运", scores: { A: 2, K: 2 } },
+      { text: "不仅自己不起，还会把室友/伴侣的闹钟也关了——要睡一起睡", scores: { D: 2, R: 1, K: 2 } }
+    ]
+  },
+  {
+    emoji: "🍰",
+    text: "冰箱里有室友/家人的零食，你？",
+    options: [
+      { text: "偷吃一点点，但会把包装整理好让对方发现不了——偷吃界的完美犯罪", scores: { K: 3, R: 1 } },
+      { text: "看一眼，关上冰箱，再看一眼，再关上——和欲望做了六轮谈判", scores: { D: 3, K: 1 } },
+      { text: "绝对不碰。但会在心里记下他们有什么好吃的，等下次一起买", scores: { R: 2, A: 1 } },
+      { text: "直接问能不能吃——想吃就说嘛，不偷不抢光明正大", scores: { D: -1, K: -1 } }
+    ]
+  },
+  {
+    emoji: "💬",
+    text: "有人在群里说了一个你觉得很蠢的观点，你？",
+    options: [
+      { text: "打了一大段反驳，然后删掉，发了个「哈哈」——键盘侠在发送前阵亡了", scores: { D: 3, A: 2 } },
+      { text: "用非常友善的语气说出了非常犀利的反驳——杀人于无形", scores: { R: 3, D: 2 } },
+      { text: "直接退出群聊界面假装没看到——眼不见心不烦", scores: { A: 3 } },
+      { text: "转发到另一个群吐槽，然后回来点了个「1」表示赞同", scores: { R: 2, K: 2, D: 1 } }
+    ]
+  },
+  {
+    emoji: "🛒",
+    text: "超市排队，前面的人翻遍了钱包找零钱，特别慢。你？",
+    options: [
+      { text: "微笑等待，但在心里编了一整个关于「为什么不用手机支付」的吐槽段子", scores: { D: 3, R: 1 } },
+      { text: "发出「不经意」的叹气声，叹得很有艺术感——让对方自己领悟", scores: { R: 3, D: 1 } },
+      { text: "掏出手机看短视频，进入「物理在场但精神逃离」模式", scores: { A: 3, K: 1 } },
+      { text: "内心已经帮对方付完钱了——用「如果我是好人我会怎么做」安慰自己没动手的良心", scores: { D: 2, A: 2, K: 1 } }
+    ]
+  },
+  {
+    emoji: "🔕",
+    text: "朋友发来一条很长的语音消息，你？",
+    options: [
+      { text: "已读，过了两小时回一个「抱歉刚看到」——时间管理大师的标准操作", scores: { A: 3, K: 1 } },
+      { text: "倍速听完，然后回复一个字「嗯」——用最低成本维持社交", scores: { A: 2, R: 2 } },
+      { text: "不仅听了，还在听的过程中模仿对方说话语气——独自享受这个乐趣", scores: { K: 3, D: 2 } },
+      { text: "认真听完，认真回复——但内心的弹幕全是「这说的什么东西」", scores: { D: 3, R: 1 } }
+    ]
+  },
+  {
+    emoji: "🎁",
+    text: "有人送了你一个你完全不喜欢的礼物，你？",
+    options: [
+      { text: "表情管理拉满：「天哪我太喜欢了！」——奥斯卡欠你一座小金人", scores: { D: 3, K: 1 } },
+      { text: "收下后转手送给了别人——垃圾是放错位置的资源，你只是帮它找到了归宿", scores: { K: 3, R: 1 } },
+      { text: "放在角落吃灰，但对方问起来就说「一直在用呢」——善意的谎言", scores: { A: 3, D: 1 } },
+      { text: "婉转暗示了一下自己其实更喜欢别的——用高情商的方式拒绝低品味", scores: { R: 2, D: 2 } }
+    ]
+  },
+  {
+    emoji: "🏃",
+    text: "约好了运动/学习/早起，但时间到了你完全不想动，你的内心戏是？",
+    options: [
+      { text: "「今天状态不好，强迫自己反而适得其反」——为摆烂找到了科学依据", scores: { A: 3, D: 2 } },
+      { text: "打开健身视频/课程，看了30秒，然后点了外卖——精神上已经运动了", scores: { K: 3, A: 2 } },
+      { text: "发了条朋友圈「今天也在努力」配了张旧图——你在朋友圈活得最健康", scores: { D: 3, K: 2 } },
+      { text: "真的去了，但全程带着怨气——身体在动灵魂在骂", scores: { R: 2, D: 1 } }
+    ]
+  },
+  {
+    emoji: "😇",
+    text: "做了一件好事，但没人看到。你？",
+    options: [
+      { text: "默默做完，什么都不说——但内心的道德优越感已经涨满了进度条", scores: { K: 3, D: 1 } },
+      { text: "不经意地提了一嘴：「对了今天我帮了个忙——算了没什么大事」——欲拒还迎", scores: { D: 3, K: 2 } },
+      { text: "发了条若有所指的朋友圈：「做好事不留名，但可以发朋友圈」", scores: { D: 3, K: 1, R: 1 } },
+      { text: "记在心里，下次和对方发生矛盾的时候当底牌打出来——善意储蓄卡", scores: { R: 3, A: 1 } }
+    ]
+  },
+  {
+    emoji: "😈",
+    text: "最后一题。如果你的小恶魔能说话，它会对你说什么？",
+    options: [
+      { text: "「你装好人装得真辛苦，其实你心里的吐槽比任何人都精彩」", scores: { D: 3, R: 2, K: 1 } },
+      { text: "「没关系，先摆着吧，明天再说，后天也行——反正还有大后天」", scores: { A: 3, K: 1 } },
+      { text: "「嘿嘿，你做的那些小坏事只有我知道——但承认吧，你很享受」", scores: { K: 3, D: 1 } },
+      { text: "「放心，你不会报复的——你只会在心里默默记账，到死都不结算」", scores: { R: 3, A: 2 } }
+    ]
+  }
+];
+
+// ===== 12 DARK TYPES =====
+const resultTypes = {
+  "FULL": {
+    icon: "👿", code: "DARK", name: "全属性小恶魔",
+    word: "CHAOS",
+    label: "四维暗面全开", rare: "TOP 0.5%",
+    desc: "CHAOS——混沌本体。你心里住的不是一只小恶魔，是一个恶魔天团。戏精、拖延、腹黑、偷着乐——四维全开，样样在行。但你的可怕之处不在于你做了什么，而在于你能把这一切伪装成「可爱」。你是那种表面阳光温暖、内心小剧场24小时不停歇的人。别人觉得你人好，其实你只是把恶魔养得太可爱了。",
+    dims: { D: 92, A: 88, R: 90, K: 95 },
+    tags: ["#四维暗面全开", "#恶魔天团", "#可爱的危险", "#表里不一MVP"],
+    quote: "「我不是坏人，我只是一个内心戏特别丰富的好人。」",
+    bestMatch: { icon: "😴", name: "拖延小魔王" },
+    worstMatch: { icon: "🧸", name: "无害小白兔" }
+  },
+  "DRAMA": {
+    icon: "🎭", code: "DA", name: "内心戏影帝",
+    word: "OSCAR",
+    label: "戏精本精", rare: "TOP 1.2%",
+    desc: "OSCAR——欠你一座小金人。你的内心戏丰富到可以出一部8季连续剧。别人说了句普通的话，你已经在脑子里排练了三种回应方式并预演了对方的反应。你还特别擅长逃避——把「不想面对」包装成「给自己空间」，把「摆烂」说成「顺其自然」。你不是不行动，你是在行动之前先在脑子里演了一百遍。",
+    dims: { D: 92, A: 85, R: 30, K: 40 },
+    tags: ["#脑内编剧", "#逃避型演员", "#表情管理10级", "#已读不回艺术家"],
+    quote: "「我的人生不需要编剧，因为我自己就是。而且还一人分饰多角。」",
+    bestMatch: { icon: "🎪", name: "社交表演家" },
+    worstMatch: { icon: "🗡️", name: "微笑记仇师" }
+  },
+  "SNAKE": {
+    icon: "🗡️", code: "DR", name: "微笑记仇师",
+    word: "SMIRK",
+    label: "笑着把你记住了", rare: "TOP 1.0%",
+    desc: "SMIRK——那种嘴角微微上扬的笑。你是DARK体系中情商最高也最「危险」的类型：表面全是戏，背后全是账。你不会直接报复，但你的记忆力惊人——三年前谁在背后说了你什么，你记得一字不差。你的报复方式是润物细无声的：不声不响地比对方过得好，然后在恰当的时机让对方知道。",
+    dims: { D: 85, A: 25, R: 92, K: 45 },
+    tags: ["#高情商腹黑", "#笑里藏记性", "#三年不晚", "#优雅复仇"],
+    quote: "「我从不报复，我只是让时间替我说话——然后确保对方听到。」",
+    bestMatch: { icon: "🎭", name: "内心戏影帝" },
+    worstMatch: { icon: "🌸", name: "偷偷快乐精" }
+  },
+  "THIEF": {
+    icon: "🌸", code: "DK", name: "偷偷快乐精",
+    word: "SNEAK",
+    label: "独享快乐的天才", rare: "TOP 1.5%",
+    desc: "SNEAK——偷偷摸摸的快乐。你内心戏很足，而且你的小恶魔最大的特点是——享受那些「不能被别人知道」的小快乐。偷吃室友零食、背地里模仿老板说话、假装不在意其实疯狂截图分享——你的快乐来源于小小的、无害的「偷」。你不伤害任何人，你只是在没人看到的角落偷偷享受生活。",
+    dims: { D: 80, A: 35, R: 30, K: 92 },
+    tags: ["#偷吃大师", "#地下快乐家", "#完美犯罪", "#无害型小坏蛋"],
+    quote: "「我做的那些小坏事，如果被发现了，别人也只会觉得可爱吧。大概。」",
+    bestMatch: { icon: "👿", name: "全属性恶魔" },
+    worstMatch: { icon: "😴", name: "拖延小魔王" }
+  },
+  "SLOTH": {
+    icon: "😴", code: "AK", name: "拖延小魔王",
+    word: "LATER",
+    label: "明天的明天再说", rare: "TOP 0.8%",
+    desc: "LATER——等一下，等一下，再等一下。你心里的小恶魔只有一个技能：让你推迟一切。不是不做，是晚做。不是逃避，是「时机未到」。你为拖延找的理由比任何人写的论文都严谨：「今天状态不好」「月初不适合开始新事物」「这个点吃完饭容易犯困」。而且你在拖延的时候偷偷做了很多让自己开心的事——所以拖延其实是一种快乐管理。",
+    dims: { D: 35, A: 95, R: 20, K: 85 },
+    tags: ["#拖延哲学家", "#明天再说", "#为摆烂正名", "#快乐型逃避"],
+    quote: "「不是我在拖延，是这件事还没有准备好被我完成。」",
+    bestMatch: { icon: "👿", name: "全属性恶魔" },
+    worstMatch: { icon: "🗡️", name: "微笑记仇师" }
+  },
+  "GHOST": {
+    icon: "👻", code: "AR", name: "消失术大师",
+    word: "GHOST",
+    label: "人间蒸发专家", rare: "TOP 1.8%",
+    desc: "GHOST——突然消失，音讯全无。你的小恶魔最大的能力是让你「消失」。已读不回、电话不接、约会当天突然身体不舒服——你用回避解决了80%的社交问题。而且你会在心里默默记住谁在你消失的时候说了什么——逃避归逃避，账本还是要记的。你不是不关心，你只是需要一个谁都找不到你的空间来处理你的关心。",
+    dims: { D: 25, A: 90, R: 78, K: 35 },
+    tags: ["#已读不回专家", "#社交蒸发", "#逃避型记仇", "#找不到的人"],
+    quote: "「我没有消失，我只是去了一个你打字打不到的地方。」",
+    bestMatch: { icon: "🎭", name: "内心戏影帝" },
+    worstMatch: { icon: "🎪", name: "社交表演家" }
+  },
+  "SWEET": {
+    icon: "🍬", code: "RK", name: "蜜糖小毒蛇",
+    word: "SWEET",
+    label: "嘴甜心黑", rare: "TOP 1.2%",
+    desc: "SWEET——甜甜的，带一点点毒。你是DARK体系中最「甜」也最「毒」的类型。你的小恶魔不演戏、不逃避，但它有两个绝活：在心里记账，和偷偷享受报复的快感。你会用最温柔的语气说出最扎心的话，用最关心的方式让对方意识到自己的问题。你不是坏人——你只是把「坏」包装成了「为你好」。",
+    dims: { D: 30, A: 20, R: 90, K: 88 },
+    tags: ["#蜜糖炸弹", "#温柔一刀", "#为你好大师", "#甜蜜腹黑"],
+    quote: "「我说的每句话都是真心的——真心希望你能自己意识到问题。」",
+    bestMatch: { icon: "🗡️", name: "微笑记仇师" },
+    worstMatch: { icon: "😴", name: "拖延小魔王" }
+  },
+  "CLOWN": {
+    icon: "🎪", code: "D_solo", name: "社交表演家",
+    word: "CLOWN",
+    label: "人前演员人后瘫", rare: "TOP 2.0%",
+    desc: "CLOWN——小丑不是贬义，是你的表演天赋。你心里的小恶魔只有一个特点：戏精。你的腹黑、逃避、偷乐都不突出，但你的「表演」天赋是全场最佳。你能在不喜欢的饭局上表现得如沐春风，能在讨厌的人面前笑得比谁都真诚。你不是虚伪——你是情绪管理10级。当然，表演结束回到家你会立刻瘫掉，因为好人也是需要充电的。",
+    dims: { D: 95, A: 30, R: 25, K: 30 },
+    tags: ["#戏精之王", "#表情管理", "#回家就瘫", "#社交耗电型"],
+    quote: "「我不是虚伪，我只是在不同场合加载了不同的人格皮肤。」",
+    bestMatch: { icon: "👻", name: "消失术大师" },
+    worstMatch: { icon: "🗡️", name: "微笑记仇师" }
+  },
+  "NINJA": {
+    icon: "🥷", code: "R_solo", name: "无声记账人",
+    word: "NINJA",
+    label: "沉默的审判者", rare: "TOP 1.5%",
+    desc: "NINJA——忍者，无声出手。你的小恶魔不演戏、不拖延、不偷乐，但有一项满级技能：记账。谁欠你的人情、谁说过什么、谁的承诺没兑现——你的心里有一本账本，条目清晰、日期精确。你不会主动报复，但你的沉默本身就是一种态度。当有一天你不再沉默的时候，翻出来的账本会让对方怀疑你是不是装了监控。",
+    dims: { D: 25, A: 30, R: 95, K: 25 },
+    tags: ["#心理记账师", "#沉默审判者", "#忍术满级", "#账本比日记详细"],
+    quote: "「我不记仇，我记事实。事实是你三年前说过的那句话，我一字不差地记得。」",
+    bestMatch: { icon: "🍬", name: "蜜糖小毒蛇" },
+    worstMatch: { icon: "🎪", name: "社交表演家" }
+  },
+  "HIDE": {
+    icon: "🐚", code: "A_solo", name: "鸵鸟快乐星人",
+    word: "NOPE",
+    label: "当没看到", rare: "TOP 2.5%",
+    desc: "NOPE——不、不行、不要、不知道、没看到。你的小恶魔只有一个口头禅：「当我没看到。」消息太长不想读？没看到。同事在群里@你？没看到。deadline在催？没看到。你把逃避发展成了一门艺术——不是逃避问题，是给问题空间让它自己解决。神奇的是，有些问题还真的自己解决了。所以谁说逃避不是一种策略呢？",
+    dims: { D: 20, A: 95, R: 20, K: 30 },
+    tags: ["#假装没看到", "#逃避型选手", "#问题自愈论", "#佛系鸵鸟"],
+    quote: "「世界上没有解决不了的问题——只要你不去面对它。」",
+    bestMatch: { icon: "😴", name: "拖延小魔王" },
+    worstMatch: { icon: "🥷", name: "无声记账人" }
+  },
+  "GRIN": {
+    icon: "😏", code: "K_solo", name: "暗爽收集者",
+    word: "GRIN",
+    label: "偷偷爽到", rare: "TOP 2.0%",
+    desc: "GRIN——嘿嘿一笑。你心里的小恶魔不演戏、不逃避、不记仇，它只做一件事：让你偷偷爽到。在没人的时候偷吃零食、假装在开会其实在刷手机、拿到好消息先憋着不说享受独知的快感——你的快乐来源于那些「只有你知道」的小秘密。你的小恶魔是最无害的那种，它只是让你的生活多了一些只属于自己的小确幸。",
+    dims: { D: 20, A: 25, R: 20, K: 95 },
+    tags: ["#独享型快乐", "#秘密收集者", "#偷偷开心", "#最无害恶魔"],
+    quote: "「你们不知道我偷偷做的那些事。不知道就对了，因为知道了就不好玩了。」",
+    bestMatch: { icon: "🌸", name: "偷偷快乐精" },
+    worstMatch: { icon: "🥷", name: "无声记账人" }
+  },
+  "ANGEL": {
+    icon: "🧸", code: "none", name: "无害小白兔",
+    word: "ANGEL",
+    label: "你的恶魔在放假", rare: "TOP 3.5%",
+    desc: "ANGEL——天使。你心里的小恶魔可能去度假了。你几乎没有腹黑、不太拖延、不演戏也不偷乐——你就是传说中的「好人」。但等等……真的有人完全没有暗面吗？也许你的暗面就是：你太好了，好到有时候自己也觉得累。你的小恶魔不是不存在，它只是被你关在了一个很深很深的地方。偶尔放它出来透透气吧——有点小坏的你，也很可爱。",
+    dims: { D: 15, A: 15, R: 15, K: 20 },
+    tags: ["#真·好人", "#恶魔去度假了", "#好到心累", "#需要学坏"],
+    quote: "「大家都说我人好。有时候我也想坏一次——但不知道从哪里开始。」",
+    bestMatch: { icon: "👿", name: "全属性恶魔" },
+    worstMatch: { icon: "🎭", name: "内心戏影帝" }
+  }
+};
+
+// ===== STATE =====
+let currentQ = 0;
+let scores = { D: 0, A: 0, R: 0, K: 0 };
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = { D: 0, A: 0, R: 0, K: 0 };
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('q-options').innerHTML = q.options.map((opt, i) =>
+    `<button class="q-opt" onclick="selectOption(${i})">
+      ${opt.text}
+      <span class="q-opt-idx">${labels[i]}</span>
+    </button>`
+  ).join('');
+
+  const pct = Math.round((currentQ / questions.length) * 100);
+  const num = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('progress-idx').textContent = `${num} / ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  for (const [dim, val] of Object.entries(q.options[idx].scores)) {
+    scores[dim] = (scores[dim] || 0) + val;
+  }
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add('selected');
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+function showLoading() {
+  showScreen('screen-loading');
+  const steps = [
+    { text: "扫描内心阴暗角落", delay: 400 },
+    { text: "捕获逃跑的小恶魔", delay: 900 },
+    { text: "分析腹黑浓度", delay: 1400 },
+    { text: "测量偷快感指数", delay: 1900 },
+    { text: "正在给你的恶魔画像", delay: 2400 },
+  ];
+  const container = document.getElementById('load-steps');
+  container.innerHTML = '';
+  steps.forEach(step => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'load-step';
+      div.innerHTML = `<span class="icon">◆</span> ${step.text}`;
+      container.appendChild(div);
+    }, step.delay);
+  });
+  setTimeout(calcResult, 3200);
+}
+
+function calcResult() {
+  const dimArr = [
+    { dim: 'D', val: scores.D },
+    { dim: 'A', val: scores.A },
+    { dim: 'R', val: scores.R },
+    { dim: 'K', val: scores.K }
+  ].sort((a, b) => b.val - a.val);
+
+  const allHigh = dimArr.every(d => d.val > 3);
+  const allLow = dimArr.every(d => d.val <= 2);
+
+  let resultKey;
+
+  if (allHigh) {
+    resultKey = 'FULL';
+  } else if (allLow) {
+    resultKey = 'ANGEL';
+  } else {
+    const top1 = dimArr[0];
+    const top2 = dimArr[1];
+
+    if (top1.dim === 'D' && top1.val > 3) {
+      if (top2.dim === 'A' && top2.val > 2) resultKey = 'DRAMA';
+      else if (top2.dim === 'R' && top2.val > 2) resultKey = 'SNAKE';
+      else if (top2.dim === 'K' && top2.val > 2) resultKey = 'THIEF';
+      else resultKey = 'CLOWN';
+    } else if (top1.dim === 'A' && top1.val > 3) {
+      if (top2.dim === 'K' && top2.val > 2) resultKey = 'SLOTH';
+      else if (top2.dim === 'R' && top2.val > 2) resultKey = 'GHOST';
+      else resultKey = 'HIDE';
+    } else if (top1.dim === 'R' && top1.val > 3) {
+      if (top2.dim === 'K' && top2.val > 2) resultKey = 'SWEET';
+      else if (top2.dim === 'D' && top2.val > 2) resultKey = 'SNAKE';
+      else resultKey = 'NINJA';
+    } else if (top1.dim === 'K' && top1.val > 3) {
+      if (top2.dim === 'D' && top2.val > 2) resultKey = 'THIEF';
+      else if (top2.dim === 'A' && top2.val > 2) resultKey = 'SLOTH';
+      else resultKey = 'GRIN';
+    } else {
+      // Medium values
+      if (scores.D >= scores.A && scores.D >= scores.R && scores.D >= scores.K) resultKey = 'CLOWN';
+      else if (scores.A >= scores.D && scores.A >= scores.R && scores.A >= scores.K) resultKey = 'HIDE';
+      else if (scores.R >= scores.D && scores.R >= scores.A && scores.R >= scores.K) resultKey = 'NINJA';
+      else resultKey = 'GRIN';
+    }
+  }
+
+  const result = resultTypes[resultKey] || resultTypes['GRIN'];
+  showScreen('screen-result');
+  renderResult(result);
+  launchConfetti();
+}
+
+function renderResult(r) {
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-code').textContent = r.code;
+  document.getElementById('r-word').textContent = r.word;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-rarity').innerHTML = `<span class="r-label-text">${r.label}</span><span class="r-rare-text">稀有指数 ${r.rare}</span>`;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-quote').textContent = r.quote;
+
+  const dimLabels = { D: '戏精值', A: '逃避力', R: '腹黑值', K: '偷快感' };
+  const dimColors = {
+    D: '#C75C3A', A: '#D97B5A', R: '#B04828', K: '#E8A088'
+  };
+
+  document.getElementById('r-dims').innerHTML = Object.entries(r.dims).map(([dim, val]) => `
+    <div class="dim-row">
+      <span class="dim-label">${dimLabels[dim]}</span>
+      <div class="dim-track">
+        <div class="dim-fill" style="background: ${dimColors[dim]}" data-w="${val}%"></div>
+      </div>
+      <span class="dim-val">${val}</span>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.dim-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('r-tags').innerHTML = r.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
+
+  document.getElementById('r-compat').innerHTML = `
+    <div class="compat-card">
+      <div class="compat-label">最佳搭子</div>
+      <div class="compat-emoji">${r.bestMatch.icon}</div>
+      <div class="compat-name">${r.bestMatch.name}</div>
+    </div>
+    <div class="compat-card">
+      <div class="compat-label">天生克星</div>
+      <div class="compat-emoji">${r.worstMatch.icon}</div>
+      <div class="compat-name">${r.worstMatch.name}</div>
+    </div>
+  `;
+}
+
+function launchConfetti() {
+  const colors = ['#E8A088', '#F0C4B5', '#D97B5A', '#C75C3A', '#F0DDD5'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'DARK 心之暗面',
+      text: `我心里住着的小恶魔是：${document.getElementById('r-word').textContent} ${document.getElementById('r-name').textContent}！来测测你的心之暗面 👉`,
+      url: window.location.href
+    }).catch(() => showToast('长按截图保存分享'));
+  } else {
+    showToast('长按截图保存分享给朋友');
+  }
+}
+
+function retakeTest() { startTest(); }
+
+function copyLink() {
+  const text = window.location.href + '\n\nDARK 心之暗面 — 你心里住着哪只小恶魔？';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('链接已复制'));
+  } else {
+    showToast('请手动复制地址栏链接');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.ceil(target / 25);
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  });
+  document.querySelectorAll('.meta-num').forEach(el => {
+    el.dataset.target = el.textContent;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>
